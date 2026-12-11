@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { AlertTriangle, CalendarClock, CheckCircle2, Loader2, RefreshCw, ShieldAlert } from "lucide-react";
-import * as cloud from "./cloud";
+import * as cloud from "../../cloud";
 import { resumirTime } from "./lib/painel";
 import { categoriaMeta } from "./lib/requisitos";
 

@@ -7,16 +7,16 @@ import {
   Monitor, Cpu, Bot, Crosshair, ScanSearch, Link2, MessageSquare, ShieldOff,
 } from "lucide-react";
 import * as cloud from "../../cloud";
-import { download, toCSV } from "../../lib/stats";
-import { montarBiblioteca, ehBlocoPadrao, personalizacoesLocais, esquecerBibliotecaLocal, novoItemVazio, novoBlocoVazio, ORDEM_SUGERIDA, RESPOSTAS, respostaDe, opcoesDe, CATEGORIAS, CATEGORIA_PADRAO, CATEGORIA_LEGADA_SEM_ID, categoriaMeta, EQUIPES, equipeMeta, equipeDaCategoria, FASES_MISSAO, novaLinhaPlanilha } from "../../lib/requisitos";
-import { camposFaltandoNoAviso, montarAviso, assinaturaDoAviso, lerListaDeMembros, DURACAO_PADRAO_MIN, FUSO } from "../../lib/aviso";
-import AnalisarDados from "../../AnalisarDados";
-import TesteVacuo from "../../TesteVacuo";
-import { Comentarios, Historico } from "../../ColaboracaoExperimento";
-import { resumoMudancas } from "../../lib/historico";
-import Finalizar from "../../Finalizar";
-import { gerarPdfFolha } from "../../lib/folhaPdf";
-import PlanilhaCampo, { CampoHora } from "../../PlanilhaCampo";
+import { download, toCSV } from "./lib/stats";
+import { montarBiblioteca, ehBlocoPadrao, personalizacoesLocais, esquecerBibliotecaLocal, novoItemVazio, novoBlocoVazio, ORDEM_SUGERIDA, RESPOSTAS, respostaDe, opcoesDe, CATEGORIAS, CATEGORIA_PADRAO, CATEGORIA_LEGADA_SEM_ID, categoriaMeta, EQUIPES, equipeMeta, equipeDaCategoria, FASES_MISSAO, novaLinhaPlanilha } from "./lib/requisitos";
+import { camposFaltandoNoAviso, montarAviso, assinaturaDoAviso, lerListaDeMembros, DURACAO_PADRAO_MIN, FUSO } from "./lib/aviso";
+import AnalisarDados from "./AnalisarDados";
+import TesteVacuo from "./TesteVacuo";
+import { Comentarios, Historico } from "./ColaboracaoExperimento";
+import { resumoMudancas } from "./lib/historico";
+import Finalizar from "./Finalizar";
+import { gerarPdfFolha } from "./lib/folhaPdf";
+import PlanilhaCampo, { CampoHora } from "./PlanilhaCampo";
 import { VACUO_DEF, exigeTesteVacuo, migrarCategoria, statusEstanqueidade, quedaPressao, ROTULO_STATUS, UNIDADE_PRESSAO, num } from "../../lib/vacuo";
 
 // Data local: toISOString é UTC e, depois das 21h no Brasil, já devolve o dia seguinte.

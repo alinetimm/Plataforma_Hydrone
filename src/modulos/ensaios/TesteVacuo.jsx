@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Timer, Play, RotateCcw, ShieldCheck, ShieldAlert, ShieldQuestion, Droplets } from "lucide-react";
 import {
   VACUO_DEF, UNIDADE_PRESSAO, quedaPressao, statusEstanqueidade, ROTULO_STATUS, num,
-} from "./lib/vacuo";
+} from "../../lib/vacuo";
 
 const CORES = {
   aprovado:  { card: "border-emerald-200 bg-emerald-50/40", pill: "bg-emerald-600 text-white",  Icone: ShieldCheck },

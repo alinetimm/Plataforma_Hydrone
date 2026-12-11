@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { MessageSquare, History, Send, Trash2, Loader2 } from "lucide-react";
-import * as cloud from "./cloud";
+import * as cloud from "../../cloud";
 
 const quando = (t) => {
   const d = t?.toDate ? t.toDate() : t instanceof Date ? t : null;

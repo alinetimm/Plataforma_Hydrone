@@ -3,7 +3,7 @@ import {
   Images, FileVideo, FileText, Activity, Folder, FolderOpen, CloudUpload, CheckCircle2, Loader2, Circle,
   AlertCircle, ExternalLink, Trash2, Download, FileJson, Upload, Plus,
 } from "lucide-react";
-import * as cloud from "./cloud";
+import * as cloud from "../../cloud";
 import { gerarPdfFolha } from "./lib/folhaPdf";
 
 const tamanho = (b) => {
