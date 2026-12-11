@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Regras do Planejador de Experimentos — Hydrone
+// Regras da Plataforma Hydrone (herdadas do Planejador de Experimentos)
 //
 // Modelo: só MEMBROS (lista membros/) e GESTORES leem; escrever um experimento
 // exige ser dono, editor (por uid ou por e-mail) ou gestor. `role`, `ownerId`,
@@ -66,6 +66,16 @@ service cloud.firestore {
       // O cliente atualiza nome/email/foto; `role` só muda por custom claim/console.
       allow update: if autenticado() && uid == eu()
                     && request.resource.data.role == resource.data.role;
+      allow delete: if gestor();
+    }
+
+    // Progresso da trilha de Primeiros passos: cada pessoa grava só o próprio documento.
+    // As respostas dos quizzes estão no código (público): o quiz é material de estudo, não prova.
+    match /progresso/{uid} {
+      allow read: if autenticado() && (uid == eu() || gestor());
+      allow create, update: if autenticado() && uid == eu()
+                            && request.resource.data.uid == eu()
+                            && request.resource.data.fases is map;
       allow delete: if gestor();
     }
 

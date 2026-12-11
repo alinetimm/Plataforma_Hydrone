@@ -1,0 +1,107 @@
+// Confere o conteúdo da trilha antes do build ou de um pull request.
+// Uso: npm run validar-conteudo
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { lerEtapa, TIPOS, TIPOS_COM_QUIZ } from "../src/conteudo/frontmatter.js";
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "conteudo");
+const erros = [];
+const erro = (msg) => erros.push(msg);
+const lerJson = (caminho) => {
+  try { return JSON.parse(readFileSync(caminho, "utf8")); }
+  catch (e) { erro(`${caminho}: JSON inválido (${e.message})`); return null; }
+};
+
+const trilha = lerJson(join(raiz, "trilha.json")) || { fases: [], mensagens: {} };
+
+// Ids de etapa, na ordem em que aparecem em trilha.json.
+const ids = [];
+for (const fase of trilha.fases || []) {
+  if (Array.isArray(fase.nos)) ids.push(...fase.nos);
+  for (const [grupo, def] of Object.entries(fase.grupos || {})) {
+    if (!Array.isArray(def.nos) || !def.nos.length) erro(`trilha.json: o grupo "${grupo}" não tem etapas`);
+    else ids.push(...def.nos);
+  }
+}
+if (!ids.length) erro("trilha.json: nenhuma etapa encontrada");
+for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) erro(`trilha.json: a etapa "${id}" aparece mais de uma vez`);
+for (const id of ["trip", "final"]) if (!ids.includes(id)) erro(`trilha.json: falta a etapa "${id}", que as travas usam`);
+
+// Mensagens que a interface usa.
+const msg = trilha.mensagens || {};
+for (const chave of ["avisoQuiz", "faltando", "bloqueado", "semTripulante", "respostaCerta", "respostaErrada"]) {
+  if (typeof msg[chave] !== "string" || !msg[chave].trim()) erro(`trilha.json: falta mensagens.${chave}`);
+}
+for (const chave of ["erro", "acerto"]) {
+  if (!Array.isArray(msg[chave]) || msg[chave].length !== 3) erro(`trilha.json: mensagens.${chave} precisa ter 3 frases`);
+}
+
+// Cada etapa: .md com frontmatter válido e, se for leitura ou vídeo, quiz válido.
+for (const id of ids) {
+  const md = join(raiz, "trilha", `${id}.md`);
+  if (!existsSync(md)) { erro(`trilha/${id}.md não existe`); continue; }
+  let etapa;
+  try { etapa = lerEtapa(readFileSync(md, "utf8"), `trilha/${id}.md`); }
+  catch (e) { erro(e.message); continue; }
+
+  if (etapa.id !== id) erro(`trilha/${id}.md: o id do frontmatter é "${etapa.id}", deveria ser "${id}"`);
+  if (!etapa.titulo) erro(`trilha/${id}.md: falta titulo`);
+  if (!etapa.piada) erro(`trilha/${id}.md: falta piada`);
+  if (!TIPOS.includes(etapa.tipo)) erro(`trilha/${id}.md: tipo "${etapa.tipo}" inválido (use ${TIPOS.join(", ")})`);
+  if (etapa.tipo === "video" && !etapa.video?.url) erro(`trilha/${id}.md: etapa de vídeo sem video.url`);
+  if (etapa.video && !/^https:\/\//.test(etapa.video.url || "")) erro(`trilha/${id}.md: video.url precisa começar com https://`);
+  if (etapa.link && !/^https:\/\//.test(etapa.link.url || "")) erro(`trilha/${id}.md: link.url precisa começar com https://`);
+
+  const caminhoQuiz = join(raiz, "quizzes", `${id}.json`);
+  if (!TIPOS_COM_QUIZ.includes(etapa.tipo)) continue;
+  if (!existsSync(caminhoQuiz)) { erro(`quizzes/${id}.json não existe (etapa de ${etapa.tipo} precisa de quiz)`); continue; }
+  const quiz = lerJson(caminhoQuiz);
+  if (!quiz) continue;
+  if (!Array.isArray(quiz) || quiz.length !== 3) { erro(`quizzes/${id}.json: precisa ter 3 perguntas`); continue; }
+  quiz.forEach((p, i) => {
+    const onde = `quizzes/${id}.json, pergunta ${i + 1}`;
+    if (!p.id) erro(`${onde}: falta id`);
+    if (!p.pergunta) erro(`${onde}: falta o texto da pergunta`);
+    if (!Array.isArray(p.opcoes) || p.opcoes.length !== 4 || p.opcoes.some((o) => typeof o !== "string" || !o.trim())) {
+      erro(`${onde}: precisa de 4 opções preenchidas`);
+    }
+    if (!Number.isInteger(p.correta) || p.correta < 0 || p.correta > 3) erro(`${onde}: "correta" precisa ser 0, 1, 2 ou 3`);
+  });
+  const idsPerguntas = quiz.map((p) => p.id);
+  if (new Set(idsPerguntas).size !== idsPerguntas.length) erro(`quizzes/${id}.json: ids de pergunta repetidos`);
+}
+
+// Arquivos soltos que nenhuma etapa usa (provável erro de digitação no id).
+for (const pasta of ["trilha", "quizzes"]) {
+  for (const arq of readdirSync(join(raiz, pasta))) {
+    const id = arq.replace(/\.(md|json)$/, "");
+    if (!ids.includes(id)) erro(`${pasta}/${arq} não corresponde a nenhuma etapa de trilha.json`);
+  }
+}
+
+// Foto interativa.
+const anatomia = lerJson(join(raiz, "anatomia.json"));
+if (anatomia) {
+  if (!anatomia.imagem) erro("anatomia.json: falta imagem");
+  else if (!existsSync(join(raiz, "..", "..", "public", anatomia.imagem))) erro(`anatomia.json: a imagem ${anatomia.imagem} não existe em public/`);
+  if (!anatomia.alt) erro("anatomia.json: falta alt (texto alternativo da imagem)");
+  const pontos = Array.isArray(anatomia.pontos) ? anatomia.pontos : [];
+  if (!pontos.length) erro("anatomia.json: nenhum ponto");
+  for (const p of pontos) {
+    for (const eixo of ["x", "y"]) {
+      if (typeof p[eixo] !== "number" || p[eixo] < 0 || p[eixo] > 100) erro(`anatomia.json, ponto "${p.id}": ${eixo} precisa estar entre 0 e 100`);
+    }
+    if (!p.id || !p.nome || !p.texto) erro(`anatomia.json: ponto ${JSON.stringify(p.id)} sem id, nome ou texto`);
+  }
+  const idsPontos = pontos.map((p) => p.id);
+  if (!Array.isArray(anatomia.desafio) || !anatomia.desafio.length) erro("anatomia.json: falta a lista desafio");
+  for (const alvo of anatomia.desafio || []) if (!idsPontos.includes(alvo)) erro(`anatomia.json: o desafio pede "${alvo}", que não é um ponto`);
+}
+
+if (erros.length) {
+  console.error(`Conteúdo com ${erros.length} problema(s):\n`);
+  for (const e of erros) console.error(`  ✗ ${e}`);
+  process.exit(1);
+}
+console.log(`Conteúdo ok: ${ids.length} etapas, ${ids.filter((id) => existsSync(join(raiz, "quizzes", `${id}.json`))).length} quizzes e ${anatomia?.pontos?.length ?? 0} pontos na foto.`);

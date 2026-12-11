@@ -56,7 +56,15 @@ Detalhes do módulo Ensaios (Drive, Agenda, teste de vácuo, schema dos experime
 
 ## Editar a trilha
 
-Os textos ficam em `src/conteudo/`: `trilha.json` define fases, etapas e mensagens, cada etapa tem um `trilha/<id>.md` e cada quiz um `quizzes/<id>.json`. Para mudar a trilha, edite esses arquivos e abra um pull request.
+Os textos ficam em `src/conteudo/`: `trilha.json` define fases, etapas e mensagens, cada etapa tem um `trilha/<id>.md` e cada quiz um `quizzes/<id>.json`. A foto interativa fica em `anatomia.json`. Para mudar a trilha, edite esses arquivos, rode o validador e abra um pull request:
+
+```bash
+npm run validar-conteudo
+```
+
+Ele confere se toda etapa tem o seu `.md`, se os quizzes têm 3 perguntas com 4 opções e `correta` entre 0 e 3, se os pontos da foto estão entre 0 e 100 e se as peças do desafio existem.
+
+O progresso de cada pessoa fica em `progresso/{uid}` no Firestore. As respostas dos quizzes estão no código, que é público: o quiz é material de estudo, não prova.
 
 ## Regras do Firestore
 

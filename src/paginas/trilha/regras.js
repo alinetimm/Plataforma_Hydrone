@@ -1,0 +1,105 @@
+// Regras do jogo da trilha, sem React nem Firebase (fáceis de testar).
+// `progresso` é o mapa `fases` do Firestore: { [idDaEtapa]: { estrelas, tentativas, concluidaEm } }.
+
+/** Monta a estrutura da trilha a partir de trilha.json e das etapas carregadas. */
+export function montarTrilha(fases, etapas) {
+  const [ceu, superficie, fundo] = fases;
+  const grupos = Object.entries(superficie.grupos).map(([id, g]) => ({ id, label: g.label, nos: g.nos }));
+  return { ceu, superficie: { ...superficie, grupos }, fundo, etapas };
+}
+
+export const feita = (progresso, id) => !!progresso?.[id]?.estrelas;
+
+/** Em qual fase (e grupo) fica a etapa. */
+export function localizar(trilha, id) {
+  if (trilha.ceu.nos.includes(id)) return { fase: trilha.ceu, grupo: null, indice: trilha.ceu.nos.indexOf(id) };
+  for (const g of trilha.superficie.grupos) {
+    if (g.nos.includes(id)) return { fase: trilha.superficie, grupo: g, indice: g.nos.indexOf(id) };
+  }
+  if (trilha.fundo.nos.includes(id)) return { fase: trilha.fundo, grupo: null, indice: trilha.fundo.nos.indexOf(id) };
+  return null;
+}
+
+/** Último nó do grupo: o selo dele. */
+const seloDoGrupo = (trilha, grupoId) => {
+  const g = trilha.superficie.grupos.find((x) => x.id === grupoId);
+  return g ? g.nos[g.nos.length - 1] : null;
+};
+
+/**
+ * Etapa liberada?
+ * - Céu: a primeira está sempre aberta; cada uma libera a seguinte.
+ * - Superfície: tudo travado até o selo de `superficie.requer` (trip); dentro do grupo, em sequência.
+ * - Fundo: libera com o selo do grupo escolhido.
+ */
+export function liberada(trilha, progresso, grupoId, id) {
+  const onde = localizar(trilha, id);
+  if (!onde) return false;
+  if (onde.fase === trilha.ceu) return onde.indice === 0 || feita(progresso, trilha.ceu.nos[onde.indice - 1]);
+  if (onde.fase === trilha.superficie) {
+    if (!feita(progresso, trilha.superficie.requer)) return false;
+    return onde.indice === 0 || feita(progresso, onde.grupo.nos[onde.indice - 1]);
+  }
+  if (onde.indice > 0) return feita(progresso, trilha.fundo.nos[onde.indice - 1]);
+  return feita(progresso, seloDoGrupo(trilha, grupoId));
+}
+
+/** Caminho atual: base comum, grupo escolhido e final. */
+export function caminho(trilha, grupoId) {
+  const g = trilha.superficie.grupos.find((x) => x.id === grupoId) || trilha.superficie.grupos[0];
+  return [...trilha.ceu.nos, ...g.nos, ...trilha.fundo.nos];
+}
+
+/** Próxima etapa disponível no caminho (ganha o balão "Começar"), ou null se acabou. */
+export function proximaDisponivel(trilha, progresso, grupoId) {
+  return caminho(trilha, grupoId).find((id) => !feita(progresso, id) && liberada(trilha, progresso, grupoId, id)) ?? null;
+}
+
+/** Etapa seguinte no caminho, para o botão "Próxima fase". */
+export function seguinte(trilha, grupoId, id) {
+  const c = caminho(trilha, grupoId);
+  const i = c.indexOf(id);
+  return i >= 0 && i < c.length - 1 ? c[i + 1] : null;
+}
+
+/** Placar: estrelas das etapas comuns e quantidade de selos. */
+export function placar(trilha, progresso) {
+  let estrelas = 0;
+  let selos = 0;
+  for (const [id, f] of Object.entries(progresso || {})) {
+    const etapa = trilha.etapas[id];
+    if (!etapa || !f?.estrelas) continue;
+    if (etapa.tipo === "selo") selos += 1;
+    else estrelas += f.estrelas;
+  }
+  return { estrelas, selos };
+}
+
+/** Barra "N de M fases" do caminho atual. */
+export function andamento(trilha, progresso, grupoId) {
+  const c = caminho(trilha, grupoId);
+  const feitas = c.filter((id) => feita(progresso, id)).length;
+  return { feitas, total: c.length };
+}
+
+/** Estrelas do mini-quiz: 3 na 1ª tentativa, 2 na 2ª, 1 depois disso. */
+export const estrelasDoQuiz = (tentativas) => (tentativas <= 1 ? 3 : tentativas === 2 ? 2 : 1);
+
+/** Estrelas do desafio da foto: 0 erros dá 3, até 2 dá 2, mais que isso dá 1. */
+export const estrelasDoDesafio = (erros) => (erros === 0 ? 3 : erros <= 2 ? 2 : 1);
+
+export const ROTULO_TIPO = {
+  leitura: "Leitura + mini-quiz",
+  video: "Vídeo + mini-quiz",
+  foto: "Foto interativa + desafio",
+  selo: "Selo",
+};
+
+/** Rótulo "Fase N · …" do painel. */
+export function rotuloFase(trilha, id) {
+  const onde = localizar(trilha, id);
+  if (!onde) return "";
+  if (onde.fase === trilha.ceu) return "Fase 1 · Céu";
+  if (onde.fase === trilha.superficie) return `Fase 2 · ${onde.grupo.label}`;
+  return "Fase 3 · Fundo";
+}

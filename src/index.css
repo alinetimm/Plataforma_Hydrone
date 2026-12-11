@@ -8,3 +8,8 @@
   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-nunito: "Nunito", ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Etapas da trilha: sobem um pouco ao passar o mouse (como no protótipo). */
+.no-trilha { transition: transform .15s; }
+.no-trilha:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .no-trilha, .no-trilha:hover { transition: none; transform: none; } }
