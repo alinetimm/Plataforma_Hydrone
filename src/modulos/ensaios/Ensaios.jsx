@@ -6,18 +6,18 @@ import {
   Megaphone, CalendarClock, ExternalLink, UserPlus, Loader2, Send, CheckCircle2, Circle,
   Monitor, Cpu, Bot, Crosshair, ScanSearch, Link2, MessageSquare, ShieldOff,
 } from "lucide-react";
-import * as cloud from "./cloud";
-import { download, toCSV } from "./lib/stats";
-import { montarBiblioteca, ehBlocoPadrao, personalizacoesLocais, esquecerBibliotecaLocal, novoItemVazio, novoBlocoVazio, ORDEM_SUGERIDA, RESPOSTAS, respostaDe, opcoesDe, CATEGORIAS, CATEGORIA_PADRAO, CATEGORIA_LEGADA_SEM_ID, categoriaMeta, EQUIPES, equipeMeta, equipeDaCategoria, FASES_MISSAO, novaLinhaPlanilha } from "./lib/requisitos";
-import { camposFaltandoNoAviso, montarAviso, assinaturaDoAviso, lerListaDeMembros, DURACAO_PADRAO_MIN, FUSO } from "./lib/aviso";
-import AnalisarDados from "./AnalisarDados";
-import TesteVacuo from "./TesteVacuo";
-import { Comentarios, Historico } from "./ColaboracaoExperimento";
-import { resumoMudancas } from "./lib/historico";
-import Finalizar from "./Finalizar";
-import { gerarPdfFolha } from "./lib/folhaPdf";
-import PlanilhaCampo, { CampoHora } from "./PlanilhaCampo";
-import { VACUO_DEF, exigeTesteVacuo, migrarCategoria, statusEstanqueidade, quedaPressao, ROTULO_STATUS, UNIDADE_PRESSAO, num } from "./lib/vacuo";
+import * as cloud from "../../cloud";
+import { download, toCSV } from "../../lib/stats";
+import { montarBiblioteca, ehBlocoPadrao, personalizacoesLocais, esquecerBibliotecaLocal, novoItemVazio, novoBlocoVazio, ORDEM_SUGERIDA, RESPOSTAS, respostaDe, opcoesDe, CATEGORIAS, CATEGORIA_PADRAO, CATEGORIA_LEGADA_SEM_ID, categoriaMeta, EQUIPES, equipeMeta, equipeDaCategoria, FASES_MISSAO, novaLinhaPlanilha } from "../../lib/requisitos";
+import { camposFaltandoNoAviso, montarAviso, assinaturaDoAviso, lerListaDeMembros, DURACAO_PADRAO_MIN, FUSO } from "../../lib/aviso";
+import AnalisarDados from "../../AnalisarDados";
+import TesteVacuo from "../../TesteVacuo";
+import { Comentarios, Historico } from "../../ColaboracaoExperimento";
+import { resumoMudancas } from "../../lib/historico";
+import Finalizar from "../../Finalizar";
+import { gerarPdfFolha } from "../../lib/folhaPdf";
+import PlanilhaCampo, { CampoHora } from "../../PlanilhaCampo";
+import { VACUO_DEF, exigeTesteVacuo, migrarCategoria, statusEstanqueidade, quedaPressao, ROTULO_STATUS, UNIDADE_PRESSAO, num } from "../../lib/vacuo";
 
 // Data local: toISOString é UTC e, depois das 21h no Brasil, já devolve o dia seguinte.
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -67,7 +67,7 @@ function ItemCompacto({ item, aberto, tecAberto, onToggleExplicacao, onToggleDet
   );
 }
 
-export default function App() {
+export default function Ensaios() {
   const [currentUser, setCurrentUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [cloudList, setCloudList] = useState([]);
