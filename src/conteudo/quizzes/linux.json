@@ -1,0 +1,35 @@
+[
+  {
+    "id": "l1",
+    "pergunta": "Qual comando abre uma conexão remota pelo terminal?",
+    "opcoes": [
+      "ftp usuario@ip",
+      "ssh usuario@ip",
+      "telnet usuario@ip",
+      "ping usuario@ip"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "l2",
+    "pergunta": "Qual comando muda as permissões de um arquivo?",
+    "opcoes": [
+      "chown",
+      "chmod",
+      "mv",
+      "cat"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "l3",
+    "pergunta": "Como ver o endereço IP da sua máquina?",
+    "opcoes": [
+      "ip a",
+      "git status",
+      "ls -la",
+      "pip list"
+    ],
+    "correta": 0
+  }
+]

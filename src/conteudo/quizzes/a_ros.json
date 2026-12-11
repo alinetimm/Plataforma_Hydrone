@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ar1",
+    "pergunta": "Qual a principal diferença entre ROS 1 e ROS 2?",
+    "opcoes": [
+      "O ROS 2 usa Python 2",
+      "O ROS 2 elimina o ROS Master e usa DDS descentralizado",
+      "O ROS 2 só funciona no Windows",
+      "O ROS 2 não suporta simulação"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "ar2",
+    "pergunta": "Qual comando compila um workspace ROS 2?",
+    "opcoes": [
+      "colcon build",
+      "make ros",
+      "catkin_make",
+      "pip install ros"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ar3",
+    "pergunta": "Qual ferramenta mostra o grafo de nós e tópicos?",
+    "opcoes": [
+      "rqt_graph",
+      "htop",
+      "git log",
+      "nano"
+    ],
+    "correta": 0
+  }
+]

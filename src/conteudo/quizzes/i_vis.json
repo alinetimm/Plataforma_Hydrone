@@ -1,0 +1,35 @@
+[
+  {
+    "id": "iv1",
+    "pergunta": "Quais são os desafios da visão subaquática?",
+    "opcoes": [
+      "Câmeras mais caras",
+      "Baixa visibilidade, atenuação de cor, partículas e distorção da luz",
+      "Peixes rápidos demais",
+      "Não existem datasets"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "iv2",
+    "pergunta": "Canny é um algoritmo de…",
+    "opcoes": [
+      "detecção de bordas",
+      "compressão de vídeo",
+      "controle PID",
+      "comunicação MAVLink"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "iv3",
+    "pergunta": "Para detectar um objeto pela cor, qual espaço de cor costuma ajudar?",
+    "opcoes": [
+      "HSV",
+      "MP3",
+      "CSV",
+      "NED"
+    ],
+    "correta": 0
+  }
+]

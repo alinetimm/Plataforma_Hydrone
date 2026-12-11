@@ -1,0 +1,197 @@
+# Plataforma Hydrone: instruções para o Claude Code
+
+Este repositório é a **Plataforma Hydrone**, a evolução do Planejador de Experimentos (`alinetimm/planejador-experimentos`). Ele começou como um clone do planejador, com o histórico preservado, e a plataforma é construída em cima desse código. A plataforma junta três áreas num app só:
+
+1. **Sobre nós**: página pública e sóbria sobre o projeto, os veículos, os grupos e a equipe.
+2. **Primeiros passos**: trilha de aprendizado gamificada para novos membros, com mini-quizzes que liberam a fase seguinte.
+3. **Ensaios**: o Planejador de Experimentos atual, migrado para dentro da plataforma sem perder nenhuma função.
+
+O projeto Hydrone é financiado pela FINEP e executado pela FURG (NAUTEC), em parceria com UFMG, UFPel e IFSul. A interface é toda em português do Brasil.
+
+## Decisões já tomadas (não reabrir sem perguntar)
+
+- Repositório novo, com o mesmo backend Firebase do planejador (`hydrone-6ca76`).
+- A trilha tem só conteúdo e mini-quizzes. Não há exercícios com entregável nem revisão de líder.
+- Visual de jogo na trilha. Visual sóbrio no Sobre nós.
+- Sobre nós é público (sem login). O direito de imagem de todas as pessoas das fotos já está garantido.
+- O conteúdo usa ROS 2 **Jazzy** e **pymavlink**. Não mencionar MAVROS.
+- Há uma fase de treinamento no Taiga do projeto (https://taigac3.furg.br/).
+- Terminologia: sempre "ensaio", nunca "corrida".
+
+## Como trabalhar comigo (Aline)
+
+- Trabalhe **uma fase de cada vez** (lista em "Fases de implementação"). Ao fim de cada fase, pare, mostre o que mudou e como testar, e espere meu OK antes de seguir.
+- Qualquer decisão estrutural que não esteja aqui: proponha com prós e contras e pergunte antes de implementar.
+- Remotes: `origin` é o repositório novo, onde vão todos os pushes. `planejador` é o repositório antigo, só para consulta, e **nunca recebe push**.
+- Código, comentários, mensagens de commit e interface em português.
+- **Nunca se adicione aos commits.** Os commits e PRs não podem ter:
+  - trailer `Co-Authored-By: Claude`;
+  - linha "Generated with Claude Code";
+  - link de sessão do claude.ai;
+  - qualquer outra menção ao Claude, seja na mensagem do commit, na descrição do PR, no autor ou no committer.
+
+  Os commits saem só no nome de quem usa o repositório. O arquivo `.claude/settings.json` deste repositório já desliga a atribuição automática (`"attribution": { "commit": "", "pr": "" }`). Mesmo assim, confira a mensagem antes de cada commit e não mude esse arquivo.
+- O repositório é público: nada de segredo no código. A lista de membros fica no Firestore, nunca no repositório.
+- Antes de encerrar cada fase: `npm run build` sem erro, `npm run validar-conteudo` sem erro e teste na largura de celular (390 px no DevTools).
+
+## Stack
+
+Mesma do planejador, para a migração ser direta:
+
+- Vite 6, React 19, Tailwind CSS v4 (`@tailwindcss/vite`), `vite-plugin-pwa`
+- Firebase 12: Auth (Google e link por e-mail) e Firestore com cache local persistente. Plano Spark: **sem** Storage e **sem** Cloud Functions.
+- `lucide-react`, `recharts`, `papaparse`, `jspdf`, `jspdf-autotable` (usados pelo módulo Ensaios)
+- Novas dependências: `react-router` (v7) para rotas, `react-markdown` para o conteúdo da trilha e `yaml` para ler o frontmatter
+- Deploy na Vercel, em projeto novo
+
+## Backend: o mesmo projeto Firebase
+
+- `src/firebase.js` já está no repositório. Mantenha como está: ele liga o cache persistente do Firestore (modo offline).
+- `src/cloud.js` também já está aqui, com login, perfis, membros, gestor, Drive, Agenda, biblioteca e experimentos. Ele fica em `src/cloud.js` e é compartilhado pela autenticação e pelo módulo Ensaios.
+- **Regras do Firestore: atenção.** Um projeto Firebase tem um único conjunto de regras. Este repositório passa a ser o **dono** de `firestore.rules` (o arquivo já veio do planejador). Acrescente a coleção nova abaixo. A partir do primeiro deploy feito daqui, ninguém publica regras pelo repositório antigo. Me avise antes do primeiro `firebase deploy --only firestore:rules`.
+- Domínio novo: o domínio da Vercel precisa entrar em Firebase Console › Authentication › Settings › Authorized domains. Sem isso, o login Google, o link por e-mail e os popups de acesso ao Drive e à Agenda falham.
+- Variável `VITE_DRIVE_FOLDER_ID`: a mesma do planejador, configurada também no projeto novo da Vercel.
+
+### Coleção nova: `progresso/{uid}`
+
+```js
+{
+  uid, nome,
+  grupo: "prototipacao" | "autonomia" | "inspecao" | null,
+  fases: { "<idDaFase>": { estrelas: 1 | 2 | 3, tentativas: Number, concluidaEm: Timestamp } },
+  atualizadoEm: serverTimestamp(),
+}
+```
+
+Os selos são fases do tipo `selo`: entram em `fases` como as outras.
+
+```
+match /progresso/{uid} {
+  allow read: if autenticado() && (uid == eu() || gestor());
+  allow create, update: if autenticado() && uid == eu()
+                        && request.resource.data.uid == eu()
+                        && request.resource.data.fases is map;
+  allow delete: if gestor();
+}
+```
+
+As respostas dos quizzes ficam no código, que é público. Tudo bem: o quiz é material de estudo, não prova. Não crie validação no servidor (exigiria Cloud Functions e plano Blaze).
+
+## Estrutura sugerida
+
+```
+src/
+  main.jsx
+  App.jsx                  rotas
+  firebase.js, cloud.js    copiados do planejador
+  auth/                    AuthProvider (contexto), RotaDeMembro, Entrar.jsx, SemAcesso.jsx
+  layout/                  Cabecalho.jsx, Rodape.jsx
+  paginas/
+    Sobre.jsx
+    trilha/                Trilha.jsx, Mapa.jsx, BotaoFase.jsx, PainelFase.jsx,
+                           MiniQuiz.jsx, FotoInterativa.jsx, Selo.jsx, regras.js, useProgresso.js
+  modulos/ensaios/         planejador migrado
+  conteudo/                trilha.json, trilha/*.md, quizzes/*.json, anatomia.json, carregar.js
+scripts/validar-conteudo.mjs
+public/img/                fotos em WebP
+.claude/settings.json      desliga a atribuição do Claude nos commits e PRs (versionar, não alterar)
+```
+
+O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no pacote inicial. A pasta `referencia/` tem os protótipos aprovados.
+
+## Rotas
+
+| Rota | Acesso | Conteúdo |
+|---|---|---|
+| `/` | público | redireciona para `/sobre` |
+| `/sobre` | público | Sobre nós |
+| `/entrar` | público | login Google ou link por e-mail |
+| `/trilha` e `/trilha/:idDaFase` | membro | mapa da trilha e painel da fase aberta |
+| `/ensaios` | membro | planejador; `?exp=<id>` continua abrindo um experimento direto |
+
+"Membro" segue a regra que já existe: estar em `membros/{email}` ou ser gestor (`role: "admin"` ou claim `admin`). Quem entra com uma conta que não é membro vê a tela "Acesso só para membros", reaproveitada do planejador.
+
+## Trilha: regras do jogo
+
+**Conteúdo.** `src/conteudo/trilha.json` define as três fases, a ordem das etapas e as mensagens. Cada etapa tem um arquivo `src/conteudo/trilha/<id>.md`: frontmatter YAML (`id`, `titulo`, `tipo`, `piada` e, quando houver, `video`, `link` ou `fotoEquipe`), seguido do corpo em Markdown (parágrafo de introdução e lista de pontos). Os quizzes ficam em `src/conteudo/quizzes/<id>.json`, com `{ id, pergunta, opcoes[4], correta }`. A foto interativa fica em `src/conteudo/anatomia.json`. Carregue tudo com `import.meta.glob` (`eager`, `query: "?raw"` para os `.md`). Editar a trilha é editar esses arquivos e abrir um pull request.
+
+**Tipos de etapa.** `leitura` (texto e mini-quiz), `video` (texto, cartão do YouTube que abre em nova aba e mini-quiz), `foto` (foto interativa e desafio) e `selo` (botão "Resgatar selo").
+
+**Fases e travas.**
+- Fase 1, Céu (base comum): etapas em sequência; cada uma libera a seguinte.
+- Fase 2, Superfície: três abas de grupo (Prototipação, Autonomia, Inspeção). Tudo fica travado até o Selo Tripulante (`trip`). Dentro do grupo, a sequência continua. O grupo escolhido vai para `progresso.grupo`. Trocar de grupo é permitido, e o progresso fica salvo por etapa.
+- Fase 3, Fundo: a etapa `final` libera com o selo do grupo escolhido.
+- Clicar numa etapa travada abre o painel com a mensagem `mensagens.bloqueado`.
+- A próxima etapa disponível ganha o balão "Começar".
+
+**Mini-quiz.**
+- São 3 perguntas com 4 opções. O aviso `mensagens.avisoQuiz` fica sempre visível no topo.
+- "Conferir respostas" com pergunta em branco mostra `mensagens.faltando` e não conta tentativa.
+- Só passa quem acerta todas. Depois de conferir, a opção escolhida fica verde se está certa e vermelha se está errada. A resposta certa nunca é revelada.
+- Ao errar, mostra `mensagens.erro[(tentativa - 1) % 3]`. Trocar qualquer resposta limpa as marcações.
+- Ao passar, mostra `mensagens.acerto[...]`, registra as estrelas (3 na 1ª tentativa, 2 na 2ª, 1 depois disso) e aparece o botão "Próxima fase".
+- Etapa concluída mostra "Fase concluída com N estrelas" e o botão "Refazer quiz". Refazer zera as tentativas e guarda a melhor nota.
+
+**Foto interativa.**
+- Os pontos ficam em coordenadas percentuais (`x`, `y`) sobre a imagem, como botões de 44 px.
+- Modo Explorar: tocar num ponto mostra nome e explicação no painel.
+- Modo Desafio: pede as peças de `desafio` em ordem, sem mostrar nomes nos pontos. Acertar pinta o ponto de verde. Errar mostra "Aí é: <nome>. Tenta de novo!". Estrelas por erros: 0 dá 3, até 2 dá 2, mais que isso dá 1.
+- No computador, a foto abre grande no lugar do mapa, com o botão "Voltar ao mapa".
+
+**Placar (HUD).** No cabeçalho: total de estrelas e de selos. No topo da trilha: barra "N de M fases" do caminho atual (base, grupo escolhido e final).
+
+**Persistência.** O progresso fica em `progresso/{uid}` no Firestore, que já funciona offline pelo cache. Não use `localStorage` para o progresso.
+
+**Botões de protótipo** ("liberar todas as fases" e "zerar progresso") existem só no protótipo. Na versão real, o "zerar" fica disponível apenas para gestores, num painel futuro.
+
+## Visual
+
+Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html`. Eles estão no formato do canvas de design do Claude: leia o markup e os estilos para tirar layout, cores, textos e comportamento, mas não copie o formato nem o runtime.
+
+**Trilha (estilo jogo).**
+- Fundo `#0f1650`; cabeçalho `#12185a`; bordas e sombras `#0a0f3d`; destaque `#3a3ad8`; dourado `#ffb020` com sombra `#c77d00`; anel de seleção `#ff5a36`.
+- Faixas do mapa: céu `#8fd3ff`, superfície `#1f78c2`, fundo `#12306b`, separadas por ondas em SVG.
+- Fontes: Contrail One nos títulos e Nunito no texto.
+- Botões "grossos", com sombra sólida deslocada (`0 5px 0` a `0 7px 0`).
+- Etapas são círculos de 76×72 px em zigue-zague, com deslocamentos `[0, 90, 150, 90, 0, -90, -150, -90]` px.
+- Estados das etapas: concluída (dourado com ✓ ou medalha), disponível (branca com número), travada (cinza com cadeado).
+- Contraste de texto de pelo menos 4,5:1.
+
+**Sobre nós (sóbrio).** Fundo branco, Inter, títulos `#12185a`, destaque `#3a3ad8`, sem elementos de jogo. A Contrail One aparece só na marca "Plataforma Hydrone". Fotos em `public/img/`.
+
+**Celular.** O painel da fase desce para baixo do mapa, o menu quebra linha e todo alvo de toque tem pelo menos 44 px.
+
+## Migração do planejador (módulo Ensaios)
+
+1. O código do planejador já está neste repositório. Use `git mv` (para manter o histórico) e mova `src/App.jsx` para `src/modulos/ensaios/Ensaios.jsx`.
+2. Mova também os outros componentes (`AnalisarDados`, `AnaliseBancada`, `ColaboracaoExperimento`, `Finalizar`, `PainelTime`, `PlanilhaCampo`, `TesteVacuo`) para `src/modulos/ensaios/`. Para `src/lib/`, proponha antes onde cada arquivo fica: o que é só dos ensaios vai para `src/modulos/ensaios/lib/`, e o que for compartilhado fica em `src/lib/`.
+3. Tire do módulo a tela de login, o cabeçalho e o rodapé próprios. Use o `AuthProvider` e o layout da plataforma. Mantenha toda a lógica de experimentos igual.
+4. Ajuste o link direto para `/ensaios?exp=<id>`.
+5. Aceite da migração: tudo o que o planejador faz hoje funciona igual em `/ensaios`. Isso inclui criar, salvar e reabrir experimento, editar a biblioteca, compartilhar com editor, comentários e histórico, anexar ao Drive, aviso pela Agenda, teste de vácuo, planilha de campo, PDF, painel do time e análise de dados.
+
+## Fases de implementação
+
+- **F0, base.** Arrumação do repositório herdado:
+  - tirar `dist/` do versionamento (hoje está commitado) e pôr no `.gitignore`;
+  - `name` do `package.json` passa a ser `plataforma-hydrone`;
+  - README novo.
+
+  Depois disso: rotas, layout, `AuthProvider` com a regra de membros, PWA (nome "Plataforma Hydrone") e deploy de preview na Vercel. Até a F3, o planejador continua funcionando na rota `/ensaios` do jeito que está. Aceite: login funciona no domínio de preview, e quem não é membro vê a tela de bloqueio.
+- **F1, Sobre nós.** Página pública conforme `referencia/prototipo-sobre.dc.html`.
+- **F2, trilha.** `src/conteudo/carregar.js`, `scripts/validar-conteudo.mjs` (`npm run validar-conteudo`), mapa, painel, mini-quiz, foto interativa, selos, `progresso/{uid}` e a regra nova. Aceite: dá para ir da fase 1 ao `final` só passando nos quizzes, e o progresso volta depois de recarregar a página.
+- **F3, Ensaios.** Migração conforme a seção acima.
+- **F4, depois (pergunte antes).** Painel de progresso da trilha para gestores. Redirecionamento do domínio antigo do planejador para `/ensaios`, preservando `?exp=`.
+
+O validador de conteúdo confere:
+- toda etapa de `trilha.json` tem o seu `.md`;
+- toda etapa de tipo `leitura` ou `video` tem quiz com 3 perguntas, 4 opções cada e `correta` entre 0 e 3;
+- os pontos da anatomia estão entre 0 e 100;
+- os ids do `desafio` existem.
+
+## Pendências de conteúdo
+
+Marque como `TODO` no código e me pergunte:
+- ano de início do projeto e e-mail de contato (no Sobre nós);
+- como é o acesso ao Taiga (o texto supõe "peça ao líder do seu grupo para te adicionar");
+- confirmar "8 motores aéreos e 3 aquáticos" e a posição do ponto "Cabos da bateria" na foto;
+- a playlist de ROS 2 (Minicurso ROS2, de Ricardo Grando) não diz qual versão usa; o texto já orienta trocar a distro por `jazzy`.

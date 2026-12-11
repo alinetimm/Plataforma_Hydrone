@@ -1,0 +1,67 @@
+{
+  "imagem": "/img/anatomia_hydrone.webp",
+  "alt": "Hydrone na bancada do laboratório, com a cápsula de acrílico, os braços de fibra de carbono e o cabo umbilical",
+  "pontos": [
+    {
+      "id": "capsula",
+      "nome": "Cápsula de acrílico",
+      "x": 43.6,
+      "y": 14.1,
+      "texto": "Tubo de acrílico com tampas de alumínio que guarda a eletrônica de forma estanque."
+    },
+    {
+      "id": "penetr",
+      "nome": "Penetrators",
+      "x": 61.7,
+      "y": 18.3,
+      "texto": "Componentes de vedação que deixam os cabos passarem pela tampa sem deixar a água entrar."
+    },
+    {
+      "id": "plate",
+      "nome": "Plate",
+      "x": 50,
+      "y": 35.2,
+      "texto": "Base estrutural que acomoda e fixa a eletrônica embarcada."
+    },
+    {
+      "id": "potencia",
+      "nome": "Cabos da bateria",
+      "x": 63.8,
+      "y": 36.6,
+      "texto": "Levam a energia da bateria LiPo para a distribuição. Conectores XT-60 e XT-90 evitam ligar invertido."
+    },
+    {
+      "id": "frame",
+      "nome": "Frame",
+      "x": 28,
+      "y": 55.5,
+      "texto": "Chassi do drone em fibra de carbono, leve e rígido. Os braços levam os motores nas pontas."
+    },
+    {
+      "id": "umbil",
+      "nome": "Cabo umbilical",
+      "x": 50,
+      "y": 53.5,
+      "texto": "Conexão física de comunicação e energia entre o veículo submerso e a superfície."
+    },
+    {
+      "id": "motor",
+      "nome": "Motor brushless",
+      "x": 7.4,
+      "y": 77.5,
+      "texto": "Propulsor sem escovas, eficiente e com alta relação peso-potência. O Hydrone tem 8 motores aéreos e 3 aquáticos."
+    },
+    {
+      "id": "pouso",
+      "nome": "Trem de pouso",
+      "x": 39.4,
+      "y": 88.7,
+      "texto": "Pernas que sustentam o veículo no solo e protegem a cápsula no pouso."
+    }
+  ],
+  "desafio": [
+    "penetr",
+    "capsula",
+    "umbil"
+  ]
+}

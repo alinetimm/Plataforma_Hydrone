@@ -1,0 +1,35 @@
+[
+  {
+    "id": "pv1",
+    "pergunta": "Que firmware roda na Pixhawk do projeto?",
+    "opcoes": [
+      "ArduPilot",
+      "Windows",
+      "ROS 2",
+      "Android"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "pv2",
+    "pergunta": "Para que serve a telemetria?",
+    "opcoes": [
+      "Trocar dados entre o veículo e a estação de solo em tempo real",
+      "Carregar a bateria",
+      "Medir a profundidade",
+      "Gravar o vídeo da câmera"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "pv3",
+    "pergunta": "O que a IMU mede?",
+    "opcoes": [
+      "Acelerações e velocidades angulares",
+      "A corrente da bateria",
+      "A temperatura da água",
+      "A posição por satélite"
+    ],
+    "correta": 0
+  }
+]

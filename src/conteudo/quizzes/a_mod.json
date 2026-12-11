@@ -1,0 +1,35 @@
+[
+  {
+    "id": "am1",
+    "pergunta": "O que significa PID?",
+    "opcoes": [
+      "Proporcional (erro atual), Integral (acumula o erro), Derivativo (antecipa o erro)",
+      "Pressão, Inclinação, Direção",
+      "Programação Integrada de Drone",
+      "Potência, Impedância, Descarga"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "am2",
+    "pergunta": "No referencial NED, o eixo z aponta para…",
+    "opcoes": [
+      "cima",
+      "baixo",
+      "o norte",
+      "o leste"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "am3",
+    "pergunta": "A notação SNAME é usada para…",
+    "opcoes": [
+      "veículos marinhos",
+      "redes neurais",
+      "baterias LiPo",
+      "conectores elétricos"
+    ],
+    "correta": 0
+  }
+]

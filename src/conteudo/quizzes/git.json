@@ -1,0 +1,35 @@
+[
+  {
+    "id": "g1",
+    "pergunta": "Para que serve o .gitignore?",
+    "opcoes": [
+      "Listar os arquivos que vão no commit",
+      "Definir quais branches são permitidas",
+      "Dizer quais arquivos e pastas não devem ser versionados",
+      "Configurar o usuário do Git"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "g2",
+    "pergunta": "Qual comando cria uma branch nova e já muda para ela?",
+    "opcoes": [
+      "git branch -d nova",
+      "git checkout -b nova",
+      "git commit nova",
+      "git push nova"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "g3",
+    "pergunta": "Você e um colega mudaram a mesma linha do mesmo arquivo. O que acontece no merge?",
+    "opcoes": [
+      "O Git apaga as duas versões",
+      "Aparece um conflito para você resolver",
+      "O Git escolhe a versão mais nova sozinho",
+      "Nada, o Git junta tudo"
+    ],
+    "correta": 1
+  }
+]

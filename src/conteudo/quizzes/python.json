@@ -1,0 +1,35 @@
+[
+  {
+    "id": "p1",
+    "pergunta": "Qual estrutura guarda pares de chave e valor?",
+    "opcoes": [
+      "lista",
+      "tupla",
+      "dicionário",
+      "conjunto"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "p2",
+    "pergunta": "Para isolar as dependências de um projeto, você usa…",
+    "opcoes": [
+      "um ambiente virtual (venv)",
+      "sudo pip install",
+      "uma pasta chamada libs",
+      "o .gitignore"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "p3",
+    "pergunta": "Qual biblioteca é a base para vetores e matrizes no projeto?",
+    "opcoes": [
+      "Matplotlib",
+      "NumPy",
+      "Requests",
+      "Flask"
+    ],
+    "correta": 1
+  }
+]

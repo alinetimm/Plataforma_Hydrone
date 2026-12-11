@@ -1,0 +1,35 @@
+[
+  {
+    "id": "as1",
+    "pergunta": "O que é SITL?",
+    "opcoes": [
+      "Uma bateria de longa duração",
+      "Software-in-the-Loop: o firmware roda no PC, sem risco ao hardware",
+      "O nome do frame",
+      "Um editor de vídeo"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "as2",
+    "pergunta": "O que é o pymavlink?",
+    "opcoes": [
+      "Uma biblioteca Python que fala MAVLink com a controladora",
+      "Um modelo de hélice",
+      "Um simulador de ondas",
+      "Um conector elétrico"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "as3",
+    "pergunta": "Por que testar em SITL antes do campo?",
+    "opcoes": [
+      "Para achar erros sem arriscar o veículo",
+      "Porque no SITL o drone voa mais rápido",
+      "Para gastar bateria",
+      "Não precisa testar"
+    ],
+    "correta": 0
+  }
+]

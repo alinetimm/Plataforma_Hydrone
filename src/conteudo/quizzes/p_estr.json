@@ -1,0 +1,35 @@
+[
+  {
+    "id": "pe1",
+    "pergunta": "Por que o frame é de fibra de carbono?",
+    "opcoes": [
+      "É o material mais barato",
+      "Boa relação resistência-peso, rigidez e absorção de vibração",
+      "É impermeável e transparente",
+      "Conduz eletricidade melhor que cobre"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pe2",
+    "pergunta": "Qual o papel dos penetrators na cápsula?",
+    "opcoes": [
+      "Prender a cápsula ao frame",
+      "Passar cabos de forma vedada, mantendo a estanqueidade",
+      "Aumentar a flutuabilidade",
+      "Conectar o GPS à antena"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pe3",
+    "pergunta": "O que fica fixado na plate?",
+    "opcoes": [
+      "A eletrônica embarcada",
+      "As hélices",
+      "O cabo umbilical inteiro",
+      "A bateria do notebook"
+    ],
+    "correta": 0
+  }
+]

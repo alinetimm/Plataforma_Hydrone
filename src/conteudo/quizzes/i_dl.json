@@ -1,0 +1,35 @@
+[
+  {
+    "id": "id1",
+    "pergunta": "Qual a diferença entre detecção de objetos e segmentação semântica?",
+    "opcoes": [
+      "A detecção usa caixas; a segmentação classifica cada pixel",
+      "São a mesma coisa",
+      "A segmentação é sempre mais rápida",
+      "A detecção usa deep learning e a segmentação usa só filtros"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "id2",
+    "pergunta": "O que é mAP?",
+    "opcoes": [
+      "A velocidade de inferência",
+      "Uma métrica de detecção que combina precisão e recall em vários limiares",
+      "O tamanho máximo da imagem",
+      "A quantidade de parâmetros"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "id3",
+    "pergunta": "O que é transfer learning?",
+    "opcoes": [
+      "Treinar do zero com dados sintéticos",
+      "Usar pesos pré-treinados e ajustar para o nosso domínio",
+      "Copiar o modelo entre computadores",
+      "Usar o mesmo modelo em duas tarefas sem retreinar"
+    ],
+    "correta": 1
+  }
+]

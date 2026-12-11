@@ -1,0 +1,35 @@
+[
+  {
+    "id": "pn1",
+    "pergunta": "Qual a diferença entre ESC unidirecional e bidirecional?",
+    "opcoes": [
+      "O unidirecional gira num sentido (aéreos); o bidirecional inverte (aquáticos)",
+      "Não há diferença",
+      "O bidirecional é para motores menores",
+      "O bidirecional é mais barato"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "pn2",
+    "pergunta": "Qual a tensão nominal de uma célula LiPo?",
+    "opcoes": [
+      "1,5 V",
+      "3,7 V",
+      "5 V",
+      "12 V"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pn3",
+    "pergunta": "O que o conector XT-90S tem de especial?",
+    "opcoes": [
+      "É à prova d'água",
+      "Tem resistor anti-faísca",
+      "Serve para sinal de rádio",
+      "Só funciona com bateria 4S"
+    ],
+    "correta": 1
+  }
+]

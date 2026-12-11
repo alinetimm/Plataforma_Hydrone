@@ -1,0 +1,35 @@
+[
+  {
+    "id": "t1",
+    "pergunta": "No Taiga, uma história de usuário se divide em…",
+    "opcoes": [
+      "tarefas",
+      "sprints",
+      "páginas da Wiki",
+      "épicos"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "t2",
+    "pergunta": "O que é um sprint?",
+    "opcoes": [
+      "Um ciclo curto de trabalho com histórias escolhidas do backlog",
+      "Um tipo de motor brushless",
+      "Uma corrida em volta do laguinho",
+      "O relatório semestral da FINEP"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "t3",
+    "pergunta": "Você terminou uma tarefa. E agora?",
+    "opcoes": [
+      "Esperar alguém perceber",
+      "Apagar a tarefa para limpar o quadro",
+      "Mover para concluída e comentar o que foi feito",
+      "Criar outra tarefa igual, por garantia"
+    ],
+    "correta": 2
+  }
+]

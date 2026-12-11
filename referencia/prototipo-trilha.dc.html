@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Primeiros passos: trilha Hydrone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Contrail+One&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f1650}
+a{color:#3a3ad8}a:hover{color:#1e1b78}
+button{font-family:inherit;cursor:pointer}
+.no{transition:transform .15s}
+.no:hover{transform:translateY(-3px)}
+.op:hover{border-color:#3a3ad8}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0f1650; font-family: Nunito, system-ui, sans-serif; color: #12185a">
+
+<header style="background: #12185a; color: #ffffff; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 4px solid #0a0f3d">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="/hydrone-mark.png" alt="Marca Hydrone" style="width: 40px; height: 40px">
+<span style="font-family: 'Contrail One', sans-serif; font-size: 24px">Plataforma Hydrone</span>
+</div>
+<nav aria-label="Seções" style="display: flex; gap: 6px; flex-wrap: wrap">
+<a href="Sobre.dc.html" style="color: #c7d2fe; text-decoration: none; padding: 10px 14px; border-radius: 12px; font-weight: 700">Sobre nós</a>
+<span aria-current="page" style="background: #ffb020; color: #12185a; padding: 10px 14px; border-radius: 12px; font-weight: 800; box-shadow: 0 4px 0 #c77d00">Primeiros passos</span>
+<span style="color: #8f9bd6; padding: 10px 14px; font-weight: 700">Ensaios</span>
+</nav>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 6px; background: #1e2a7a; padding: 8px 12px; border-radius: 12px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#ffb020"></path></svg>{{totalStars}} estrelas</span>
+<span style="display: flex; align-items: center; gap: 6px; background: #1e2a7a; padding: 8px 12px; border-radius: 12px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 13.8L7 22l5-3 5 3-1.5-8.2"></path></svg>{{totalSelos}} selos</span>
+</div>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 28px 20px 8px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between; box-sizing: border-box">
+<div style="flex: 1 1 520px">
+<h1 style="margin: 0; font-family: 'Contrail One', sans-serif; font-size: 52px; line-height: 1.05; color: #ffffff">Primeiros passos</h1>
+<p style="margin: 8px 0 0; color: #c7d2fe; font-size: 18px; max-width: 640px">Do céu ao fundo do mar: complete cada fase, passe no mini-quiz e ganhe seus selos. Sem pressa e sem cola.</p>
+</div>
+<div style="flex: 0 1 380px; min-width: 260px">
+<div style="display: flex; justify-content: space-between; color: #ffffff; font-weight: 800; font-size: 15px; margin-bottom: 6px"><span>Sua trilha</span><span>{{feitos}} de {{total}} fases</span></div>
+<div style="height: 20px; background: #26307a; border-radius: 10px; border: 3px solid #0a0f3d; overflow: hidden"><div style="height: 100%; width: {{pct}}%; background: #ffb020"></div></div>
+</div>
+</section>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 16px 20px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; box-sizing: border-box">
+
+<div style="flex: 999 1 560px; min-width: 0; border-radius: 28px; overflow: hidden; border: 4px solid #0a0f3d">
+
+<sc-if value="{{showStage}}" hint-placeholder-val="{{false}}">
+<div style="background: #12185a; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px">
+<h2 style="margin: 0; font-family: 'Contrail One', sans-serif; color: #ffffff; font-size: 28px">Conheça o Hydrone</h2>
+<button onClick="{{fecharFoto}}" style="background: #ffffff; color: #12185a; border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 800; font-size: 15px; box-shadow: 0 4px 0 #8f9bd6">Voltar ao mapa</button>
+</div>
+<div style="position: relative; border-radius: 16px; overflow: hidden; border: 4px solid #0a0f3d">
+<img src="/img/anatomia_hydrone.webp" alt="Hydrone na bancada do laboratório, com a cápsula de acrílico, os braços de fibra de carbono e o cabo umbilical" style="display: block; width: 100%; height: auto">
+<sc-for list="{{hots}}" as="h" hint-placeholder-count="8">
+<button onClick="{{h.pick}}" aria-label="{{h.aria}}" style="position: absolute; left: {{h.left}}%; top: {{h.top}}%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; border: 3px solid #ffffff; background: {{h.bg}}; color: #ffffff; font-family: 'Contrail One', sans-serif; font-size: 18px; box-shadow: 0 4px 0 #0a0f3d; padding: 0">{{h.num}}</button>
+</sc-for>
+</div>
+<p style="color: #e0e7ff; margin: 12px 0 0; font-size: 16px; font-weight: 700">{{stageHint}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showMap}}" hint-placeholder-val="{{true}}">
+<div>
+<section style="background: #8fd3ff; padding: 28px 20px 36px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 6%; top: 90px; width: 140px; height: 44px; background: #ffffff; border-radius: 22px; opacity: 0.85"></div>
+<div aria-hidden="true" style="position: absolute; right: 8%; top: 260px; width: 180px; height: 52px; background: #ffffff; border-radius: 26px; opacity: 0.85"></div>
+<div aria-hidden="true" style="position: absolute; left: 10%; top: 520px; width: 120px; height: 40px; background: #ffffff; border-radius: 20px; opacity: 0.85"></div>
+<div aria-hidden="true" style="position: absolute; right: 12%; top: 700px; width: 150px; height: 46px; background: #ffffff; border-radius: 23px; opacity: 0.85"></div>
+<div style="position: relative; display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap">
+<span style="background: #ffffff; color: #12185a; font-family: 'Contrail One', sans-serif; font-size: 16px; padding: 6px 12px; border-radius: 10px; box-shadow: 0 4px 0 #5aa9de">Fase 1</span>
+<h2 style="margin: 0; font-family: 'Contrail One', sans-serif; font-size: 30px; color: #12185a">Céu · Base comum</h2>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<sc-for list="{{base}}" as="n" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translateX({{n.dx}}px)">
+<sc-if value="{{n.isNext}}" hint-placeholder-val="{{false}}"><span style="background: #ffffff; color: #3a3ad8; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 10px; border: 2px solid #3a3ad8">Começar</span></sc-if>
+<sc-if value="{{n.hasStars}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 2px"><sc-for list="{{n.stars}}" as="s" hint-placeholder-count="3"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="{{s.fill}}" stroke="#b7791f" stroke-width="1.2" stroke-linejoin="round"></path></svg></sc-for></div></sc-if>
+<button onClick="{{n.pick}}" aria-label="{{n.aria}}" class="no" style="width: 76px; height: 72px; border-radius: 50%; border: 4px solid {{n.ring}}; background: {{n.bg}}; box-shadow: 0 7px 0 {{n.shadow}}; display: flex; align-items: center; justify-content: center; padding: 0">
+<sc-if value="{{n.iconCheck}}" hint-placeholder-val="{{false}}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+<sc-if value="{{n.iconLock}}" hint-placeholder-val="{{false}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5b6b85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+<sc-if value="{{n.iconMedal}}" hint-placeholder-val="{{false}}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{n.medalCor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 13.8L7 22l5-3 5 3-1.5-8.2"></path></svg></sc-if>
+<sc-if value="{{n.iconNum}}" hint-placeholder-val="{{true}}"><span style="font-family: 'Contrail One', sans-serif; font-size: 30px; color: #3a3ad8">{{n.num}}</span></sc-if>
+</button>
+<span style="background: {{n.labelBg}}; color: #12185a; font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 10px; text-align: center; max-width: 190px">{{n.titulo}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<svg viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 40px; background: #8fd3ff"><path d="M0 22 Q50 2 100 22 T200 22 T300 22 T400 22 T500 22 T600 22 T700 22 T800 22 V40 H0 Z" fill="#1f78c2"></path></svg>
+
+<section style="background: #1f78c2; padding: 20px 20px 36px; position: relative">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap">
+<span style="background: #ffffff; color: #12185a; font-family: 'Contrail One', sans-serif; font-size: 16px; padding: 6px 12px; border-radius: 10px; box-shadow: 0 4px 0 #1b5f9e">Fase 2</span>
+<h2 style="margin: 0; font-family: 'Contrail One', sans-serif; font-size: 30px; color: #ffffff">Superfície · Trilha do grupo</h2>
+</div>
+<div role="group" aria-label="Escolha o grupo" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.pick}}" aria-pressed="{{g.ativo}}" style="background: {{g.bg}}; color: {{g.cor}}; border: 0; border-radius: 14px; padding: 12px 18px; font-weight: 800; font-size: 16px; box-shadow: 0 5px 0 {{g.sombra}}">{{g.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{grupoTravado}}" hint-placeholder-val="{{true}}"><p style="margin: 0 0 12px; color: #ffffff; font-weight: 700; font-size: 15px">Ganhe o Selo Tripulante na Fase 1 para mergulhar aqui.</p></sc-if>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 12px">
+<sc-for list="{{grupoNodes}}" as="n" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translateX({{n.dx}}px)">
+<sc-if value="{{n.isNext}}" hint-placeholder-val="{{false}}"><span style="background: #ffffff; color: #3a3ad8; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 10px; border: 2px solid #3a3ad8">Começar</span></sc-if>
+<sc-if value="{{n.hasStars}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 2px"><sc-for list="{{n.stars}}" as="s" hint-placeholder-count="3"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="{{s.fill}}" stroke="#b7791f" stroke-width="1.2" stroke-linejoin="round"></path></svg></sc-for></div></sc-if>
+<button onClick="{{n.pick}}" aria-label="{{n.aria}}" class="no" style="width: 76px; height: 72px; border-radius: 50%; border: 4px solid {{n.ring}}; background: {{n.bg}}; box-shadow: 0 7px 0 {{n.shadow}}; display: flex; align-items: center; justify-content: center; padding: 0">
+<sc-if value="{{n.iconCheck}}" hint-placeholder-val="{{false}}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+<sc-if value="{{n.iconLock}}" hint-placeholder-val="{{false}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5b6b85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+<sc-if value="{{n.iconMedal}}" hint-placeholder-val="{{false}}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{n.medalCor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 13.8L7 22l5-3 5 3-1.5-8.2"></path></svg></sc-if>
+<sc-if value="{{n.iconNum}}" hint-placeholder-val="{{true}}"><span style="font-family: 'Contrail One', sans-serif; font-size: 30px; color: #3a3ad8">{{n.num}}</span></sc-if>
+</button>
+<span style="background: {{n.labelBg}}; color: #12185a; font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 10px; text-align: center; max-width: 190px">{{n.titulo}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<svg viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 40px; background: #1f78c2"><path d="M0 18 Q50 38 100 18 T200 18 T300 18 T400 18 T500 18 T600 18 T700 18 T800 18 V40 H0 Z" fill="#12306b"></path></svg>
+
+<section style="background: #12306b; padding: 20px 20px 28px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 12%; top: 70px; width: 18px; height: 18px; border: 2px solid #6f8fd8; border-radius: 50%"></div>
+<div aria-hidden="true" style="position: absolute; left: 15%; top: 110px; width: 10px; height: 10px; border: 2px solid #6f8fd8; border-radius: 50%"></div>
+<div aria-hidden="true" style="position: absolute; right: 14%; top: 90px; width: 24px; height: 24px; border: 2px solid #6f8fd8; border-radius: 50%"></div>
+<div aria-hidden="true" style="position: absolute; right: 18%; top: 140px; width: 12px; height: 12px; border: 2px solid #6f8fd8; border-radius: 50%"></div>
+<div style="position: relative; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap">
+<span style="background: #ffffff; color: #12185a; font-family: 'Contrail One', sans-serif; font-size: 16px; padding: 6px 12px; border-radius: 10px; box-shadow: 0 4px 0 #0a1a44">Fase 3</span>
+<h2 style="margin: 0; font-family: 'Contrail One', sans-serif; font-size: 30px; color: #ffffff">Fundo · Pronto para os ensaios</h2>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<sc-for list="{{finalNodes}}" as="n" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<sc-if value="{{n.isNext}}" hint-placeholder-val="{{false}}"><span style="background: #ffffff; color: #3a3ad8; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 10px; border: 2px solid #3a3ad8">Começar</span></sc-if>
+<button onClick="{{n.pick}}" aria-label="{{n.aria}}" class="no" style="width: 92px; height: 88px; border-radius: 50%; border: 4px solid {{n.ring}}; background: {{n.bg}}; box-shadow: 0 7px 0 {{n.shadow}}; display: flex; align-items: center; justify-content: center; padding: 0">
+<sc-if value="{{n.iconLock}}" hint-placeholder-val="{{true}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5b6b85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+<sc-if value="{{n.iconMedal}}" hint-placeholder-val="{{false}}"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="{{n.medalCor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 13.8L7 22l5-3 5 3-1.5-8.2"></path></svg></sc-if>
+</button>
+<span style="background: {{n.labelBg}}; color: #12185a; font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 10px">{{n.titulo}}</span>
+</div>
+</sc-for>
+</div>
+<div style="position: relative; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 28px; padding-top: 16px; border-top: 2px dashed #2c4a8f">
+<button onClick="{{alternarDemo}}" style="background: transparent; color: #c7d2fe; border: 2px solid #4a64b0; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px">{{demoLabel}}</button>
+<button onClick="{{zerar}}" style="background: transparent; color: #c7d2fe; border: 2px solid #4a64b0; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px">Protótipo: zerar progresso</button>
+</div>
+</section>
+</div>
+</sc-if>
+</div>
+
+<aside aria-label="Fase selecionada" style="flex: 1 1 420px; min-width: 0; background: #ffffff; border-radius: 24px; border: 4px solid #0a0f3d; box-shadow: 0 8px 0 #0a0f3d; padding: 24px; box-sizing: border-box">
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px">
+<span style="background: #e0e7ff; color: #1e1b78; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px">{{faseLabel}}</span>
+<span style="background: #fff3d6; color: #8a5300; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px">{{tipoLabel}}</span>
+</div>
+<h2 style="margin: 0 0 12px; font-family: 'Contrail One', sans-serif; font-size: 32px; line-height: 1.1; color: #12185a">{{curTitulo}}</h2>
+
+<sc-if value="{{showLocked}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 12px; align-items: center; background: #eef2f8; border-radius: 16px; padding: 16px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5b6b85" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #334155">Calma, piloto! Termine a fase anterior antes de decolar.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showBody}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; background: #fff8e6; border: 2px dashed #f0b44c; border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; color: #6b4200">{{piada}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #1e293b">{{intro}}</p>
+<sc-if value="{{hasPontos}}" hint-placeholder-val="{{true}}">
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: #334155">
+<sc-for list="{{pontos}}" as="p" hint-placeholder-count="4"><li>{{p.t}}</li></sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{hasFotoEquipe}}" hint-placeholder-val="{{false}}">
+<img src="/img/equipe_workshop.webp" alt="Equipe do Hydrone reunida no workshop do projeto" style="width: 100%; height: auto; border-radius: 16px; border: 3px solid #0a0f3d">
+</sc-if>
+<sc-if value="{{hasVideo}}" hint-placeholder-val="{{false}}">
+<a href="{{videoUrl}}" target="_blank" rel="noopener" style="display: flex; gap: 14px; align-items: center; background: #12185a; color: #ffffff; border-radius: 16px; padding: 14px; text-decoration: none; box-shadow: 0 5px 0 #0a0f3d">
+<span style="flex: 0 0 52px; height: 52px; border-radius: 14px; background: #ff3b30; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#ffffff"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 16px">{{videoTitulo}}</span><span style="font-size: 14px; color: #c7d2fe">{{videoCanal}} · abre no YouTube</span></span>
+</a>
+<p style="margin: 0; font-size: 14px; color: #475569; font-style: italic">{{videoNota}}</p>
+</sc-if>
+<sc-if value="{{hasLink}}" hint-placeholder-val="{{false}}">
+<a href="{{linkUrl}}" target="_blank" rel="noopener" style="display: flex; gap: 14px; align-items: center; background: #12185a; color: #ffffff; border-radius: 16px; padding: 14px; text-decoration: none; box-shadow: 0 5px 0 #0a0f3d">
+<span style="flex: 0 0 52px; height: 52px; border-radius: 14px; background: #1fa37a; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 16px">{{linkTitulo}}</span><span style="font-size: 14px; color: #c7d2fe">{{linkSub}}</span></span>
+</a>
+</sc-if>
+
+<sc-if value="{{isFoto}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div role="group" aria-label="Modo da foto" style="display: flex; gap: 8px">
+<button onClick="{{modoExplorar}}" aria-pressed="{{explorando}}" style="flex: 1; background: {{btnExplorarBg}}; color: {{btnExplorarCor}}; border: 3px solid #12185a; border-radius: 12px; padding: 10px; font-weight: 800; font-size: 15px">Explorar</button>
+<button onClick="{{modoDesafio}}" aria-pressed="{{desafiando}}" style="flex: 1; background: {{btnDesafioBg}}; color: {{btnDesafioCor}}; border: 3px solid #12185a; border-radius: 12px; padding: 10px; font-weight: 800; font-size: 15px">Desafio</button>
+</div>
+<sc-if value="{{explorando}}" hint-placeholder-val="{{true}}">
+<div style="background: #eef2ff; border-radius: 16px; padding: 14px">
+<sc-if value="{{temHot}}" hint-placeholder-val="{{false}}"><div><div style="font-family: 'Contrail One', sans-serif; font-size: 22px; color: #1e1b78">{{hotTitulo}}</div><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #1e293b">{{hotTexto}}</p></div></sc-if>
+<sc-if value="{{semHot}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 15px; color: #334155">Toque nos números da foto para ver o que é cada peça. Quando se sentir pronto, encare o desafio.</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{desafiando}}" hint-placeholder-val="{{false}}">
+<div style="background: #12185a; color: #ffffff; border-radius: 16px; padding: 16px">
+<div style="font-size: 14px; font-weight: 700; color: #c7d2fe">Peça {{chalTxt}}</div>
+<div style="font-family: 'Contrail One', sans-serif; font-size: 24px; margin-top: 2px">{{alvoTxt}}</div>
+<sc-if value="{{temChalMsg}}" hint-placeholder-val="{{false}}"><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; color: #ffd27a">{{chalMsg}}</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{showAbrirFoto}}" hint-placeholder-val="{{false}}">
+<button onClick="{{abrirFoto}}" style="background: #3a3ad8; color: #ffffff; border: 0; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 16px; box-shadow: 0 5px 0 #1e1b78">Abrir a foto interativa</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isSelo}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; background: #12185a; border-radius: 20px; padding: 24px; text-align: center">
+<div style="width: 120px; height: 120px; border-radius: 50%; background: {{seloBg}}; border: 6px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 0 #0a0f3d">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="{{seloTraco}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 13.8L7 22l5-3 5 3-1.5-8.2"></path></svg>
+</div>
+<sc-if value="{{seloPendente}}" hint-placeholder-val="{{true}}"><button onClick="{{resgatar}}" style="background: #ffb020; color: #12185a; border: 0; border-radius: 14px; padding: 14px 22px; font-weight: 800; font-size: 17px; box-shadow: 0 5px 0 #c77d00">Resgatar selo</button></sc-if>
+<sc-if value="{{seloFeito}}" hint-placeholder-val="{{false}}"><p style="margin: 0; color: #ffd27a; font-weight: 800; font-size: 17px">Selo conquistado!</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{hasQuiz}}" hint-placeholder-val="{{true}}">
+<div style="border-top: 3px dashed #cbd5e1; padding-top: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+<h3 style="margin: 0; font-family: 'Contrail One', sans-serif; font-size: 24px; color: #12185a">Mini-quiz</h3>
+<span style="background: #ffe4e0; color: #9f1d10; font-weight: 800; font-size: 13px; padding: 6px 10px; border-radius: 10px">Não pesquise na IA, hein! A gente vê no log.</span>
+</div>
+<sc-if value="{{quizFeitoBanner}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #dcfce7; border-radius: 14px; padding: 12px 14px">
+<span style="font-weight: 800; color: #14532d; font-size: 15px">Fase concluída com {{estrelasTxt}}.</span>
+<button onClick="{{refazer}}" style="background: #ffffff; color: #14532d; border: 2px solid #16a34a; border-radius: 10px; padding: 10px 12px; font-weight: 800; font-size: 14px">Refazer quiz</button>
+</div>
+</sc-if>
+<sc-if value="{{showQuiz}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{perguntas}}" as="q" hint-placeholder-count="3">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-weight: 800; font-size: 16px; color: #12185a; margin-bottom: 8px; padding: 0">{{q.num}}. {{q.p}}</legend>
+<sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.pick}}" aria-pressed="{{o.escolhida}}" class="op" style="text-align: left; background: {{o.bg}}; border: 3px solid {{o.bd}}; border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #1e293b; display: flex; gap: 10px; align-items: flex-start"><span style="font-family: 'Contrail One', sans-serif; color: #3a3ad8">{{o.letra}}</span><span>{{o.t}}</span></button>
+</sc-for>
+<sc-if value="{{q.showFb}}" hint-placeholder-val="{{false}}"><span style="font-weight: 800; font-size: 14px; color: {{q.fbCor}}">{{q.fb}}</span></sc-if>
+</fieldset>
+</sc-for>
+<sc-if value="{{showMsg}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0; background: {{msgBg}}; color: {{msgCor}}; border-radius: 12px; padding: 12px 14px; font-weight: 800; font-size: 15px">{{msgTxt}}</p></sc-if>
+<sc-if value="{{showConferir}}" hint-placeholder-val="{{true}}"><button onClick="{{conferir}}" style="background: #3a3ad8; color: #ffffff; border: 0; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 17px; box-shadow: 0 5px 0 #1e1b78">Conferir respostas</button></sc-if>
+<sc-if value="{{showProxima}}" hint-placeholder-val="{{false}}"><button onClick="{{proxima}}" style="background: #ffb020; color: #12185a; border: 0; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 17px; box-shadow: 0 5px 0 #c77d00">Próxima fase</button></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2550}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'boas', grupo: 'autonomia', done: {}, tent: {}, ans: {}, checked: false, result: null, refazendo: false, stage: false, modo: 'explorar', hot: null, chal: 0, chalErr: 0, chalMsg: '', demo: false };
+  }
+
+  dados() {
+    if (this._d) return this._d;
+    const PY = 'https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6';
+    const ROS = 'https://www.youtube.com/playlist?list=PLhxZVyws6Ytssb_CJA5cKxY5IxecOvJao';
+    const base = [
+      { id: 'boas', num: 1, titulo: 'Bem-vindo a bordo', tipo: 'leitura', fotoEquipe: true,
+        piada: 'Aqui a gente voa, mergulha e, às vezes, procura parafuso no chão do lab.',
+        intro: 'O Hydrone é financiado pela FINEP e executado pela FURG, em parceria com UFMG, UFPel e IFSul. O projeto desenvolve dois veículos que trabalham juntos: o Hydrone, um drone híbrido que voa e mergulha, e o WhiteBoat, uma base móvel de superfície. O foco são missões offshore de inspeção subsea e monitoramento ambiental.',
+        pontos: ['Prototipação: projeto mecânico, montagem, eletrônica e sistemas embarcados.', 'Autonomia: modelagem, controle, planejamento, navegação e software embarcado.', 'Inspeção e Monitoramento: visão computacional, deep learning e percepção subaquática.'],
+        quiz: [
+          { id: 'b1', p: 'O que o projeto Hydrone desenvolve?', o: ['Robôs terrestres para mineração', 'Um veículo aéreo-subaquático e uma base móvel de superfície', 'Submarinos de carga', 'Satélites e boias oceânicas'], c: 1 },
+          { id: 'b2', p: 'Como se chama a base móvel de superfície do projeto?', o: ['WhiteBoat', 'BiguaSim', 'Pixhawk', 'QGroundControl'], c: 0 },
+          { id: 'b3', p: 'Em qual grupo fica a visão computacional?', o: ['Prototipação', 'Autonomia', 'Inspeção e Monitoramento', 'Financeiro'], c: 2 } ] },
+      { id: 'anatomia', num: 2, titulo: 'Conheça o Hydrone', tipo: 'foto',
+        piada: 'Quem achar o penetrator de primeira ganha respeito eterno no lab.',
+        intro: 'Explore a foto e descubra as peças do Hydrone. Depois encare o desafio: encontrar três peças sem dica.', pontos: [] },
+      { id: 'taiga', num: 3, titulo: 'Taiga: nossas tarefas', tipo: 'leitura',
+        piada: 'Regra do lab: se não está no Taiga, não aconteceu.',
+        intro: 'O Taiga é onde o time organiza e acompanha o trabalho do projeto. É lá que você vai encontrar as suas tarefas e registrar o andamento delas toda semana.',
+        pontos: ['Entre em taigac3.furg.br e peça ao líder do seu grupo para te adicionar ao projeto do Hydrone', 'O trabalho fica no backlog e nos sprints (Scrum) ou no quadro Kanban', 'Histórias de usuário se dividem em tarefas, e cada tarefa tem um responsável', 'Para mudar o status, arraste o cartão para a coluna certa', 'Comente, anexe arquivos e marque colegas com @', 'Issues registram problemas e bugs; a Wiki guarda a documentação', 'Atualize suas tarefas pelo menos uma vez por semana'],
+        link: { url: 'https://taigac3.furg.br/', titulo: 'Abrir o Taiga do projeto', sub: 'taigac3.furg.br · abre em outra aba' },
+        quiz: [
+          { id: 't1', p: 'No Taiga, uma história de usuário se divide em…', o: ['tarefas', 'sprints', 'páginas da Wiki', 'épicos'], c: 0 },
+          { id: 't2', p: 'O que é um sprint?', o: ['Um ciclo curto de trabalho com histórias escolhidas do backlog', 'Um tipo de motor brushless', 'Uma corrida em volta do laguinho', 'O relatório semestral da FINEP'], c: 0 },
+          { id: 't3', p: 'Você terminou uma tarefa. E agora?', o: ['Esperar alguém perceber', 'Apagar a tarefa para limpar o quadro', 'Mover para concluída e comentar o que foi feito', 'Criar outra tarefa igual, por garantia'], c: 2 } ] },
+      { id: 'git', num: 4, titulo: 'Git e GitHub', tipo: 'leitura',
+        piada: 'Commit com a mensagem "ajustes" é proibido por lei (do laboratório).',
+        intro: 'Todo o código do projeto vive no GitHub. Antes de qualquer atividade técnica, você precisa saber versionar o seu trabalho.',
+        pontos: ['Clonar repositórios, criar branches, fazer commits e pull requests', 'Resolver conflitos de merge', 'Escrever mensagens de commit claras', 'Usar o .gitignore direito'],
+        quiz: [
+          { id: 'g1', p: 'Para que serve o .gitignore?', o: ['Listar os arquivos que vão no commit', 'Definir quais branches são permitidas', 'Dizer quais arquivos e pastas não devem ser versionados', 'Configurar o usuário do Git'], c: 2 },
+          { id: 'g2', p: 'Qual comando cria uma branch nova e já muda para ela?', o: ['git branch -d nova', 'git checkout -b nova', 'git commit nova', 'git push nova'], c: 1 },
+          { id: 'g3', p: 'Você e um colega mudaram a mesma linha do mesmo arquivo. O que acontece no merge?', o: ['O Git apaga as duas versões', 'Aparece um conflito para você resolver', 'O Git escolhe a versão mais nova sozinho', 'Nada, o Git junta tudo'], c: 1 } ] },
+      { id: 'linux', num: 5, titulo: 'Linux e terminal', tipo: 'leitura',
+        piada: 'Dica de veterano: sudo resolve muita coisa. Não resolve tudo.',
+        intro: 'Raspberry Pi, Jetson e as estações do laboratório rodam Ubuntu. Você vai passar bastante tempo no terminal.',
+        pontos: ['Navegar pelo terminal: cd, ls, cp, mv, rm, chmod', 'Editar arquivos com nano, vim ou VS Code remoto', 'Instalar pacotes com apt e pip', 'Conectar em outra máquina por SSH', 'Redes básicas: IP, ping e portas'],
+        quiz: [
+          { id: 'l1', p: 'Qual comando abre uma conexão remota pelo terminal?', o: ['ftp usuario@ip', 'ssh usuario@ip', 'telnet usuario@ip', 'ping usuario@ip'], c: 1 },
+          { id: 'l2', p: 'Qual comando muda as permissões de um arquivo?', o: ['chown', 'chmod', 'mv', 'cat'], c: 1 },
+          { id: 'l3', p: 'Como ver o endereço IP da sua máquina?', o: ['ip a', 'git status', 'ls -la', 'pip list'], c: 0 } ] },
+      { id: 'python', num: 6, titulo: 'Python', tipo: 'video',
+        piada: 'Indentação errada é a principal causa de choro no laboratório.',
+        intro: 'Python é a linguagem principal do projeto. Assista ao Mundo 1 do Curso em Vídeo e depois prove que aprendeu.',
+        pontos: ['Listas, dicionários, tuplas e conjuntos', 'Funções, classes e orientação a objetos', 'NumPy e Matplotlib', 'Ler e escrever CSV, JSON e YAML', 'Ambientes virtuais (venv ou conda)'],
+        video: { url: PY, titulo: 'Curso de Python 3, Mundo 1: Fundamentos', canal: 'Curso em Vídeo, prof. Gustavo Guanabara', nota: 'Sim, são muitos vídeos. Não, assistir em 2x sem prestar atenção não conta.' },
+        quiz: [
+          { id: 'p1', p: 'Qual estrutura guarda pares de chave e valor?', o: ['lista', 'tupla', 'dicionário', 'conjunto'], c: 2 },
+          { id: 'p2', p: 'Para isolar as dependências de um projeto, você usa…', o: ['um ambiente virtual (venv)', 'sudo pip install', 'uma pasta chamada libs', 'o .gitignore'], c: 0 },
+          { id: 'p3', p: 'Qual biblioteca é a base para vetores e matrizes no projeto?', o: ['Matplotlib', 'NumPy', 'Requests', 'Flask'], c: 1 } ] },
+      { id: 'trip', num: 7, titulo: 'Selo Tripulante', tipo: 'selo',
+        piada: 'Selo desbloqueado! Pode colocar no currículo (brincadeira... ou não).',
+        intro: 'Você completou a base comum. Agora escolha o seu grupo e mergulhe na trilha dele.', pontos: [] } ];
+
+    const grupos = {
+      prototipacao: { label: 'Prototipação', nodes: [
+        { id: 'p_estr', num: 1, titulo: 'Estrutura e materiais', tipo: 'leitura',
+          piada: 'Fibra de carbono é leve. Derrubar no chão continua pesado (pro seu coração).',
+          intro: 'O frame, a plate e as cápsulas seguram e protegem tudo o que voa e mergulha.',
+          pontos: ['Frame: chassi em fibra de carbono', 'Plate: base que fixa a eletrônica', 'Cápsulas de acrílico com tampas de alumínio, estanques', 'Penetrators: passagem vedada de cabos', 'Impressão 3D para suportes e peças'],
+          quiz: [
+            { id: 'pe1', p: 'Por que o frame é de fibra de carbono?', o: ['É o material mais barato', 'Boa relação resistência-peso, rigidez e absorção de vibração', 'É impermeável e transparente', 'Conduz eletricidade melhor que cobre'], c: 1 },
+            { id: 'pe2', p: 'Qual o papel dos penetrators na cápsula?', o: ['Prender a cápsula ao frame', 'Passar cabos de forma vedada, mantendo a estanqueidade', 'Aumentar a flutuabilidade', 'Conectar o GPS à antena'], c: 1 },
+            { id: 'pe3', p: 'O que fica fixado na plate?', o: ['A eletrônica embarcada', 'As hélices', 'O cabo umbilical inteiro', 'A bateria do notebook'], c: 0 } ] },
+        { id: 'p_ener', num: 2, titulo: 'Propulsão e energia', tipo: 'leitura',
+          piada: 'LiPo estufada não é almofada. Chame o líder do grupo.',
+          intro: 'Motores brushless, ESCs e baterias LiPo: é aqui que mora a força (e o perigo) do veículo.',
+          pontos: ['8 motores aéreos e 3 aquáticos, todos brushless', 'ESC unidirecional nos aéreos, bidirecional nos aquáticos', 'LiPo: 3,7 V nominais por célula; olhe mAh, C e número de células (S)', 'XT-60 e XT-90 para alta corrente; o XT-90S é anti-faísca', 'Power Module alimenta a Pixhawk e mede o consumo'],
+          quiz: [
+            { id: 'pn1', p: 'Qual a diferença entre ESC unidirecional e bidirecional?', o: ['O unidirecional gira num sentido (aéreos); o bidirecional inverte (aquáticos)', 'Não há diferença', 'O bidirecional é para motores menores', 'O bidirecional é mais barato'], c: 0 },
+            { id: 'pn2', p: 'Qual a tensão nominal de uma célula LiPo?', o: ['1,5 V', '3,7 V', '5 V', '12 V'], c: 1 },
+            { id: 'pn3', p: 'O que o conector XT-90S tem de especial?', o: ['É à prova d\'água', 'Tem resistor anti-faísca', 'Serve para sinal de rádio', 'Só funciona com bateria 4S'], c: 1 } ] },
+        { id: 'p_voo', num: 3, titulo: 'Controle de voo', tipo: 'leitura',
+          piada: 'Calibrar a bússola do lado da caixa de ferramentas é receita de voo em círculos.',
+          intro: 'A Pixhawk é o cérebro do voo. Ela roda o ArduPilot e conversa com a estação de solo.',
+          pontos: ['Pixhawk: controladora com giroscópio, acelerômetro e magnetômetro', 'ArduPilot: firmware de código aberto', 'GPS, IMU e telemetria', 'QGroundControl ou Mission Planner na estação de solo'],
+          quiz: [
+            { id: 'pv1', p: 'Que firmware roda na Pixhawk do projeto?', o: ['ArduPilot', 'Windows', 'ROS 2', 'Android'], c: 0 },
+            { id: 'pv2', p: 'Para que serve a telemetria?', o: ['Trocar dados entre o veículo e a estação de solo em tempo real', 'Carregar a bateria', 'Medir a profundidade', 'Gravar o vídeo da câmera'], c: 0 },
+            { id: 'pv3', p: 'O que a IMU mede?', o: ['Acelerações e velocidades angulares', 'A corrente da bateria', 'A temperatura da água', 'A posição por satélite'], c: 0 } ] },
+        { id: 'p_selo', num: 4, titulo: 'Selo Mão na Massa', tipo: 'selo',
+          piada: 'Agora sim: pode pegar a chave de fenda (com o líder por perto).',
+          intro: 'Você conhece o hardware do Hydrone. Próxima parada: a bancada, com o líder do grupo.', pontos: [] } ] },
+      autonomia: { label: 'Autonomia', nodes: [
+        { id: 'a_mod', num: 1, titulo: 'Modelagem e controle', tipo: 'leitura',
+          piada: 'Ajustar PID na tentativa e erro é tradição. Anotar os ganhos também deveria ser.',
+          intro: 'A modelagem matemática é a base da simulação e do controle dos veículos.',
+          pontos: ['Referenciais do corpo, inercial e NED', 'Ângulos de Euler: roll, pitch e yaw', 'Newton-Euler em 6 graus de liberdade e notação SNAME', 'PID, controle adaptativo e índices ISE, IAE e ITAE'],
+          quiz: [
+            { id: 'am1', p: 'O que significa PID?', o: ['Proporcional (erro atual), Integral (acumula o erro), Derivativo (antecipa o erro)', 'Pressão, Inclinação, Direção', 'Programação Integrada de Drone', 'Potência, Impedância, Descarga'], c: 0 },
+            { id: 'am2', p: 'No referencial NED, o eixo z aponta para…', o: ['cima', 'baixo', 'o norte', 'o leste'], c: 1 },
+            { id: 'am3', p: 'A notação SNAME é usada para…', o: ['veículos marinhos', 'redes neurais', 'baterias LiPo', 'conectores elétricos'], c: 0 } ] },
+        { id: 'a_ros', num: 2, titulo: 'ROS 2 Jazzy', tipo: 'video',
+          piada: 'Se o nó não aparece no ros2 node list, ele não existe. Filosofia ROS.',
+          intro: 'O ROS 2 é o framework de software do projeto, na versão Jazzy. Assista ao minicurso e depois encare o quiz.',
+          pontos: ['Nós, tópicos, serviços e ações', 'Parâmetros e launch files', 'QoS: políticas de confiabilidade', 'Workspaces e colcon build', 'Ferramentas: ros2 topic, ros2 node, rqt_graph e RViz2'],
+          video: { url: ROS, titulo: 'Minicurso ROS2', canal: 'Ricardo Grando, 20 vídeos', nota: 'Se o vídeo usar outra versão do ROS 2, troque o nome da distro por jazzy nos comandos.' },
+          quiz: [
+            { id: 'ar1', p: 'Qual a principal diferença entre ROS 1 e ROS 2?', o: ['O ROS 2 usa Python 2', 'O ROS 2 elimina o ROS Master e usa DDS descentralizado', 'O ROS 2 só funciona no Windows', 'O ROS 2 não suporta simulação'], c: 1 },
+            { id: 'ar2', p: 'Qual comando compila um workspace ROS 2?', o: ['colcon build', 'make ros', 'catkin_make', 'pip install ros'], c: 0 },
+            { id: 'ar3', p: 'Qual ferramenta mostra o grafo de nós e tópicos?', o: ['rqt_graph', 'htop', 'git log', 'nano'], c: 0 } ] },
+        { id: 'a_sitl', num: 3, titulo: 'SITL e pymavlink', tipo: 'leitura',
+          piada: 'No SITL você pode bater o drone quantas vezes quiser. Aproveite.',
+          intro: 'Antes de voar de verdade, a gente voa no computador. E conversa com a Pixhawk em Python, pelo pymavlink.',
+          pontos: ['SITL: o firmware do ArduPilot rodando no PC', 'Gazebo e BiguaSim para simular o ambiente', 'MAVLink: o protocolo entre veículo e estação', 'pymavlink: biblioteca Python para mandar comandos e ler telemetria', 'mavlink-router para distribuir a conexão'],
+          quiz: [
+            { id: 'as1', p: 'O que é SITL?', o: ['Uma bateria de longa duração', 'Software-in-the-Loop: o firmware roda no PC, sem risco ao hardware', 'O nome do frame', 'Um editor de vídeo'], c: 1 },
+            { id: 'as2', p: 'O que é o pymavlink?', o: ['Uma biblioteca Python que fala MAVLink com a controladora', 'Um modelo de hélice', 'Um simulador de ondas', 'Um conector elétrico'], c: 0 },
+            { id: 'as3', p: 'Por que testar em SITL antes do campo?', o: ['Para achar erros sem arriscar o veículo', 'Porque no SITL o drone voa mais rápido', 'Para gastar bateria', 'Não precisa testar'], c: 0 } ] },
+        { id: 'a_selo', num: 4, titulo: 'Selo Piloto de SITL', tipo: 'selo',
+          piada: 'Piloto certificado de simulador. O mundo real fica para o próximo capítulo.',
+          intro: 'Você domina a base de modelagem, ROS 2 e SITL. Está pronto para as missões simuladas do grupo.', pontos: [] } ] },
+      inspecao: { label: 'Inspeção', nodes: [
+        { id: 'i_vis', num: 1, titulo: 'Visão computacional', tipo: 'leitura',
+          piada: 'Sim, aquela mancha verde é alga. Não, não é um tesouro.',
+          intro: 'Câmera embaixo d\'água sofre: pouca luz, cor que some e partícula por todo lado. Aqui você aprende a tratar isso.',
+          pontos: ['Pixels, canais e espaços de cor (RGB, HSV, cinza)', 'OpenCV para processar imagens em Python', 'Filtros gaussiano, bilateral e mediana', 'Bordas: Canny, Sobel e Laplaciano', 'Calibração de câmera'],
+          quiz: [
+            { id: 'iv1', p: 'Quais são os desafios da visão subaquática?', o: ['Câmeras mais caras', 'Baixa visibilidade, atenuação de cor, partículas e distorção da luz', 'Peixes rápidos demais', 'Não existem datasets'], c: 1 },
+            { id: 'iv2', p: 'Canny é um algoritmo de…', o: ['detecção de bordas', 'compressão de vídeo', 'controle PID', 'comunicação MAVLink'], c: 0 },
+            { id: 'iv3', p: 'Para detectar um objeto pela cor, qual espaço de cor costuma ajudar?', o: ['HSV', 'MP3', 'CSV', 'NED'], c: 0 } ] },
+        { id: 'i_dl', num: 2, titulo: 'Deep learning', tipo: 'leitura',
+          piada: 'Treinar 300 épocas sem olhar a validação é como voar sem telemetria.',
+          intro: 'Detecção, segmentação e estimativa de profundidade para inspeção subaquática, com PyTorch.',
+          pontos: ['CNNs, treinamento e regularização', 'Transfer learning com modelos pré-treinados', 'YOLOv8 para detecção', 'U-Net e SegFormer para segmentação', 'Métricas: precisão, recall, mAP e IoU'],
+          quiz: [
+            { id: 'id1', p: 'Qual a diferença entre detecção de objetos e segmentação semântica?', o: ['A detecção usa caixas; a segmentação classifica cada pixel', 'São a mesma coisa', 'A segmentação é sempre mais rápida', 'A detecção usa deep learning e a segmentação usa só filtros'], c: 0 },
+            { id: 'id2', p: 'O que é mAP?', o: ['A velocidade de inferência', 'Uma métrica de detecção que combina precisão e recall em vários limiares', 'O tamanho máximo da imagem', 'A quantidade de parâmetros'], c: 1 },
+            { id: 'id3', p: 'O que é transfer learning?', o: ['Treinar do zero com dados sintéticos', 'Usar pesos pré-treinados e ajustar para o nosso domínio', 'Copiar o modelo entre computadores', 'Usar o mesmo modelo em duas tarefas sem retreinar'], c: 1 } ] },
+        { id: 'i_selo', num: 3, titulo: 'Selo Olho Submarino', tipo: 'selo',
+          piada: 'Seus olhos agora enxergam através da turbidez. Mais ou menos.',
+          intro: 'Você conhece a base de visão e deep learning do grupo. Hora dos datasets de verdade.', pontos: [] } ] } };
+
+    const final = { id: 'final', num: 1, titulo: 'Pronto para os ensaios', tipo: 'selo',
+      piada: 'Agora é com você. Bom ensaio, e não esqueça o checklist de segurança!',
+      intro: 'Com o selo do seu grupo, você está liberado para participar dos ensaios no Planejador.', pontos: [] };
+
+    const hots = [
+      { id: 'capsula', nome: 'Cápsula de acrílico', x: 43.6, y: 14.1, texto: 'Tubo de acrílico com tampas de alumínio que guarda a eletrônica de forma estanque.' },
+      { id: 'penetr', nome: 'Penetrators', x: 61.7, y: 18.3, texto: 'Componentes de vedação que deixam os cabos passarem pela tampa sem deixar a água entrar.' },
+      { id: 'plate', nome: 'Plate', x: 50, y: 35.2, texto: 'Base estrutural que acomoda e fixa a eletrônica embarcada.' },
+      { id: 'potencia', nome: 'Cabos da bateria', x: 63.8, y: 36.6, texto: 'Levam a energia da bateria LiPo para a distribuição. Conectores XT-60 e XT-90 evitam ligar invertido.' },
+      { id: 'frame', nome: 'Frame', x: 28, y: 55.5, texto: 'Chassi do drone em fibra de carbono, leve e rígido. Os braços levam os motores nas pontas.' },
+      { id: 'umbil', nome: 'Cabo umbilical', x: 50, y: 53.5, texto: 'Conexão física de comunicação e energia entre o veículo submerso e a superfície.' },
+      { id: 'motor', nome: 'Motor brushless', x: 7.4, y: 77.5, texto: 'Propulsor sem escovas, eficiente e com alta relação peso-potência. O Hydrone tem 8 motores aéreos e 3 aquáticos.' },
+      { id: 'pouso', nome: 'Trem de pouso', x: 39.4, y: 88.7, texto: 'Pernas que sustentam o veículo no solo e protegem a cápsula no pouso.' } ];
+
+    this._d = { base, grupos, ordem: ['prototipacao', 'autonomia', 'inspecao'], final, hots, alvos: ['penetr', 'capsula', 'umbil'],
+      erro: ['Quase! Essa resposta faria o drone pousar no telhado.', 'Errou, mas sem pânico: até a Pixhawk erra de vez em quando.', 'Hmm, essa afundou mais rápido que cápsula sem penetrator.'],
+      acerto: ['Passou! Pode armar os motores.', 'Mandou bem, tripulante! Próxima fase liberada.', 'Aprovado com louvor (e sem ajuda da IA, né?).'] };
+    return this._d;
+  }
+
+  todos() { const d = this.dados(); return [...d.base, ...d.grupos.prototipacao.nodes, ...d.grupos.autonomia.nodes, ...d.grupos.inspecao.nodes, d.final]; }
+  achar(id) { return this.todos().find((n) => n.id === id) || this.dados().base[0]; }
+  trilha() { const d = this.dados(); return [...d.base, ...d.grupos[this.state.grupo].nodes, d.final]; }
+  feito(id) { return this.state.done[id] != null; }
+  liberado(id) {
+    if (this.state.demo) return true;
+    const d = this.dados();
+    const bi = d.base.findIndex((n) => n.id === id);
+    if (bi === 0) return true;
+    if (bi > 0) return this.feito(d.base[bi - 1].id);
+    for (const k of d.ordem) {
+      const ns = d.grupos[k].nodes; const i = ns.findIndex((n) => n.id === id);
+      if (i === 0) return this.feito('trip');
+      if (i > 0) return this.feito(ns[i - 1].id);
+    }
+    if (id === 'final') { const ns = d.grupos[this.state.grupo].nodes; return this.feito(ns[ns.length - 1].id); }
+    return false;
+  }
+  abrir(id) { this.setState({ sel: id, ans: {}, checked: false, result: null, refazendo: false, stage: id === 'anatomia', hot: null, chal: 0, chalErr: 0, chalMsg: '', modo: 'explorar' }); }
+  escolher(qid, i) { if (this.state.result === 'pass') return; this.setState({ ans: { ...this.state.ans, [qid]: i }, checked: false, result: null }); }
+  conferir() {
+    const n = this.achar(this.state.sel); const q = n.quiz || [];
+    if (q.some((x) => this.state.ans[x.id] == null)) { this.setState({ result: 'missing', checked: false }); return; }
+    const t = (this.state.tent[n.id] || 0) + 1;
+    const tent = { ...this.state.tent, [n.id]: t };
+    const ok = q.every((x) => this.state.ans[x.id] === x.c);
+    if (ok) {
+      const st = t === 1 ? 3 : t === 2 ? 2 : 1;
+      this.setState({ tent, checked: true, result: 'pass', done: { ...this.state.done, [n.id]: Math.max(this.state.done[n.id] || 0, st) } });
+    } else this.setState({ tent, checked: true, result: 'fail' });
+  }
+  proxima() { const tr = this.trilha(); const i = tr.findIndex((n) => n.id === this.state.sel); if (tr[i + 1]) this.abrir(tr[i + 1].id); }
+  tocar(id) {
+    const s = this.state; const d = this.dados();
+    if (s.modo === 'explorar') { this.setState({ hot: id }); return; }
+    if (s.chal >= 3) return;
+    const alvo = d.alvos[s.chal]; const h = d.hots.find((x) => x.id === id);
+    if (id === alvo) {
+      const c = s.chal + 1;
+      const upd = { chal: c, chalMsg: c < 3 ? 'Achou! Vamos para a próxima peça.' : 'Desafio completo! Você conhece o Hydrone por dentro.' };
+      if (c === 3) { const st = s.chalErr === 0 ? 3 : s.chalErr <= 2 ? 2 : 1; upd.done = { ...s.done, anatomia: Math.max(s.done.anatomia || 0, st) }; }
+      this.setState(upd);
+    } else this.setState({ chalErr: s.chalErr + 1, chalMsg: 'Aí é: ' + h.nome + '. Tenta de novo!' });
+  }
+
+  renderVals() {
+    const s = this.state; const d = this.dados();
+    const tr = this.trilha();
+    const prox = tr.find((n) => !this.feito(n.id) && this.liberado(n.id));
+    const proxId = prox ? prox.id : null;
+    const dxs = [0, 90, 150, 90, 0, -90, -150, -90];
+    const mk = (n, i) => {
+      const done = this.feito(n.id); const lib = this.liberado(n.id); const selo = n.tipo === 'selo';
+      let bg = '#ffffff'; let sh = '#3a3ad8';
+      if (done) { bg = '#ffb020'; sh = '#c77d00'; } else if (!lib) { bg = '#c9d3e3'; sh = '#8f9db5'; }
+      const nStars = s.done[n.id] || 0;
+      return {
+        id: n.id, titulo: n.titulo, num: n.num, dx: dxs[i % 8], bg, shadow: sh,
+        ring: s.sel === n.id ? '#ff5a36' : bg,
+        labelBg: lib ? '#ffffff' : '#e2e8f0',
+        iconCheck: done && !selo, iconLock: !done && !lib, iconMedal: selo && (done || lib), iconNum: !done && lib && !selo,
+        medalCor: done ? '#ffffff' : '#3a3ad8',
+        hasStars: done && !selo, stars: [0, 1, 2].map((k) => ({ fill: k < nStars ? '#ffb020' : '#e2e8f0' })),
+        isNext: n.id === proxId,
+        aria: n.titulo + (done ? ' (concluída)' : !lib ? ' (bloqueada)' : ''),
+        pick: () => this.abrir(n.id) };
+    };
+    const cur = this.achar(s.sel);
+    const curDone = this.feito(cur.id); const curLib = this.liberado(cur.id);
+    const tipoLabels = { leitura: 'Leitura + mini-quiz', video: 'Vídeo + mini-quiz', foto: 'Foto interativa + desafio', selo: 'Selo' };
+    let faseLabel = 'Fase 2 · ' + d.grupos[s.grupo].label;
+    if (d.base.some((n) => n.id === cur.id)) faseLabel = 'Fase 1 · Céu';
+    else if (cur.id === 'final') faseLabel = 'Fase 3 · Fundo';
+    else for (const k of d.ordem) if (d.grupos[k].nodes.some((n) => n.id === cur.id)) faseLabel = 'Fase 2 · ' + d.grupos[k].label;
+
+    const q = cur.quiz || [];
+    const perguntas = q.map((x, qi) => ({
+      num: qi + 1, p: x.p,
+      opts: x.o.map((t, i) => {
+        const ch = s.ans[x.id] === i; let bg = '#ffffff'; let bd = '#cbd5e1';
+        if (ch) { bg = '#e0e7ff'; bd = '#3a3ad8'; }
+        if (s.checked && ch) { if (i === x.c) { bg = '#dcfce7'; bd = '#16a34a'; } else { bg = '#fee2e2'; bd = '#dc2626'; } }
+        return { t, bg, bd, escolhida: ch, letra: 'abcd'[i], pick: () => this.escolher(x.id, i) };
+      }),
+      showFb: s.checked && s.ans[x.id] != null,
+      fb: s.ans[x.id] === x.c ? 'Certo!' : 'Ainda não. Troque a resposta e confira de novo.',
+      fbCor: s.ans[x.id] === x.c ? '#15803d' : '#b91c1c' }));
+    const t = s.tent[cur.id] || 1;
+    let msgTxt = ''; let msgBg = '#fef3c7'; let msgCor = '#92400e';
+    if (s.result === 'missing') msgTxt = 'Responda todas antes de conferir. Chutar vale, colar não.';
+    if (s.result === 'fail') { msgTxt = d.erro[(t - 1) % 3]; msgBg = '#fee2e2'; msgCor = '#991b1b'; }
+    if (s.result === 'pass') { msgTxt = d.acerto[(t - 1) % 3]; msgBg = '#dcfce7'; msgCor = '#14532d'; }
+    const hasQuiz = curLib && q.length > 0;
+    const trIdx = tr.findIndex((n) => n.id === cur.id);
+    const nStars = s.done[cur.id] || 0;
+
+    const explorando = s.modo === 'explorar';
+    const hotObj = d.hots.find((h) => h.id === s.hot);
+    const alvoObj = s.chal < 3 ? d.hots.find((h) => h.id === d.alvos[s.chal]) : null;
+    const hots = d.hots.map((h, i) => {
+      const achado = !explorando && d.alvos.indexOf(h.id) > -1 && d.alvos.indexOf(h.id) < s.chal;
+      return { left: h.x, top: h.y, num: i + 1, aria: explorando ? h.nome : 'Peça ' + (i + 1),
+        bg: achado ? '#16a34a' : (explorando && s.hot === h.id ? '#ff5a36' : '#3a3ad8'), pick: () => this.tocar(h.id) };
+    });
+    const somaEstrelas = Object.keys(s.done).filter((id) => this.achar(id).tipo !== 'selo').reduce((a, id) => a + s.done[id], 0);
+    const selos = Object.keys(s.done).filter((id) => this.achar(id).tipo === 'selo').length;
+    const feitos = tr.filter((n) => this.feito(n.id)).length;
+
+    return {
+      totalStars: somaEstrelas, totalSelos: selos, feitos, total: tr.length, pct: Math.round((feitos / tr.length) * 100),
+      showStage: s.stage, showMap: !s.stage,
+      fecharFoto: () => this.setState({ stage: false }), abrirFoto: () => this.setState({ stage: true }),
+      hots, stageHint: explorando ? 'Toque nos números para ver o que é cada peça.' : (alvoObj ? 'Desafio: encontre ' + alvoObj.nome + '.' : 'Desafio completo! Volte ao mapa para seguir a trilha.'),
+      base: d.base.map(mk), grupoNodes: d.grupos[s.grupo].nodes.map(mk), finalNodes: [d.final].map(mk),
+      grupos: d.ordem.map((k) => ({ label: d.grupos[k].label, ativo: s.grupo === k,
+        bg: s.grupo === k ? '#ffb020' : '#1f6fb5', cor: s.grupo === k ? '#12185a' : '#ffffff', sombra: s.grupo === k ? '#c77d00' : '#155289',
+        pick: () => { this.setState({ grupo: k }); this.abrir(d.grupos[k].nodes[0].id); } })),
+      grupoTravado: !this.feito('trip') && !s.demo,
+      demoLabel: s.demo ? 'Protótipo: voltar às travas' : 'Protótipo: liberar todas as fases',
+      alternarDemo: () => this.setState({ demo: !s.demo }),
+      zerar: () => this.setState({ done: {}, tent: {}, ans: {}, checked: false, result: null, demo: false, sel: 'boas', stage: false }),
+      faseLabel, tipoLabel: tipoLabels[cur.tipo], curTitulo: cur.titulo,
+      showLocked: !curLib, showBody: curLib,
+      piada: cur.piada, intro: cur.intro, hasPontos: (cur.pontos || []).length > 0, pontos: (cur.pontos || []).map((p) => ({ t: p })),
+      hasFotoEquipe: !!cur.fotoEquipe,
+      hasVideo: !!cur.video, videoUrl: cur.video ? cur.video.url : '', videoTitulo: cur.video ? cur.video.titulo : '', videoCanal: cur.video ? cur.video.canal : '', videoNota: cur.video ? cur.video.nota : '',
+      hasLink: !!cur.link, linkUrl: cur.link ? cur.link.url : '', linkTitulo: cur.link ? cur.link.titulo : '', linkSub: cur.link ? cur.link.sub : '',
+      isFoto: cur.tipo === 'foto', explorando, desafiando: !explorando,
+      modoExplorar: () => this.setState({ modo: 'explorar', hot: null, chalMsg: '' }),
+      modoDesafio: () => this.setState({ modo: 'desafio', hot: null, chal: 0, chalErr: 0, chalMsg: '', stage: true }),
+      btnExplorarBg: explorando ? '#12185a' : '#ffffff', btnExplorarCor: explorando ? '#ffffff' : '#12185a',
+      btnDesafioBg: explorando ? '#ffffff' : '#12185a', btnDesafioCor: explorando ? '#12185a' : '#ffffff',
+      temHot: !!hotObj, semHot: !hotObj, hotTitulo: hotObj ? hotObj.nome : '', hotTexto: hotObj ? hotObj.texto : '',
+      chalTxt: Math.min(s.chal + 1, 3) + ' de 3', alvoTxt: alvoObj ? 'Encontre: ' + alvoObj.nome : 'Achou as três!',
+      temChalMsg: !!s.chalMsg, chalMsg: s.chalMsg, showAbrirFoto: !s.stage,
+      isSelo: cur.tipo === 'selo', seloFeito: curDone, seloPendente: !curDone,
+      seloBg: curDone ? '#ffb020' : '#26307a', seloTraco: curDone ? '#ffffff' : '#8f9bd6',
+      resgatar: () => this.setState({ done: { ...s.done, [cur.id]: 3 } }),
+      hasQuiz, quizFeitoBanner: hasQuiz && curDone && !s.refazendo && s.result !== 'pass',
+      showQuiz: hasQuiz && (!curDone || s.refazendo || s.result === 'pass'),
+      estrelasTxt: nStars + (nStars === 1 ? ' estrela' : ' estrelas'),
+      refazer: () => this.setState({ refazendo: true, ans: {}, checked: false, result: null, tent: { ...s.tent, [cur.id]: 0 } }),
+      perguntas, showMsg: !!s.result, msgTxt, msgBg, msgCor,
+      conferir: () => this.conferir(), showConferir: s.result !== 'pass',
+      proxima: () => this.proxima(), showProxima: s.result === 'pass' && trIdx > -1 && trIdx < tr.length - 1 };
+  }
+}
+</script>
+</body>
+</html>

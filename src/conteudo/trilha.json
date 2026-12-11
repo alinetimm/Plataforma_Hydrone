@@ -1,0 +1,79 @@
+{
+  "fases": [
+    {
+      "id": "ceu",
+      "numero": 1,
+      "titulo": "Céu · Base comum",
+      "nos": [
+        "boas",
+        "anatomia",
+        "taiga",
+        "git",
+        "linux",
+        "python",
+        "trip"
+      ]
+    },
+    {
+      "id": "superficie",
+      "numero": 2,
+      "titulo": "Superfície · Trilha do grupo",
+      "requer": "trip",
+      "grupos": {
+        "prototipacao": {
+          "label": "Prototipação",
+          "nos": [
+            "p_estr",
+            "p_ener",
+            "p_voo",
+            "p_selo"
+          ]
+        },
+        "autonomia": {
+          "label": "Autonomia",
+          "nos": [
+            "a_mod",
+            "a_ros",
+            "a_sitl",
+            "a_selo"
+          ]
+        },
+        "inspecao": {
+          "label": "Inspeção",
+          "nos": [
+            "i_vis",
+            "i_dl",
+            "i_selo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fundo",
+      "numero": 3,
+      "titulo": "Fundo · Pronto para os ensaios",
+      "nos": [
+        "final"
+      ],
+      "requer": "selo do grupo escolhido"
+    }
+  ],
+  "mensagens": {
+    "avisoQuiz": "Não pesquise na IA, hein! A gente vê no log.",
+    "faltando": "Responda todas antes de conferir. Chutar vale, colar não.",
+    "bloqueado": "Calma, piloto! Termine a fase anterior antes de decolar.",
+    "semTripulante": "Ganhe o Selo Tripulante na Fase 1 para mergulhar aqui.",
+    "erro": [
+      "Quase! Essa resposta faria o drone pousar no telhado.",
+      "Errou, mas sem pânico: até a Pixhawk erra de vez em quando.",
+      "Hmm, essa afundou mais rápido que cápsula sem penetrator."
+    ],
+    "acerto": [
+      "Passou! Pode armar os motores.",
+      "Mandou bem, tripulante! Próxima fase liberada.",
+      "Aprovado com louvor (e sem ajuda da IA, né?)."
+    ],
+    "respostaCerta": "Certo!",
+    "respostaErrada": "Ainda não. Troque a resposta e confira de novo."
+  }
+}

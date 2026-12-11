@@ -1,0 +1,35 @@
+[
+  {
+    "id": "b1",
+    "pergunta": "O que o projeto Hydrone desenvolve?",
+    "opcoes": [
+      "Robôs terrestres para mineração",
+      "Um veículo aéreo-subaquático e uma base móvel de superfície",
+      "Submarinos de carga",
+      "Satélites e boias oceânicas"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "b2",
+    "pergunta": "Como se chama a base móvel de superfície do projeto?",
+    "opcoes": [
+      "WhiteBoat",
+      "BiguaSim",
+      "Pixhawk",
+      "QGroundControl"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "b3",
+    "pergunta": "Em qual grupo fica a visão computacional?",
+    "opcoes": [
+      "Prototipação",
+      "Autonomia",
+      "Inspeção e Monitoramento",
+      "Financeiro"
+    ],
+    "correta": 2
+  }
+]
