@@ -1,10 +1,12 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import { useAuth } from "../../auth/AuthProvider";
+import SemAcesso from "../../auth/SemAcesso";
 import {
   Waves, Gauge, Rocket, ClipboardList, ClipboardCheck, Plus, Trash2, ChevronDown,
-  User, LogOut, Save, FolderOpen, RotateCcw, AlertTriangle, X, FileText,
-  DownloadCloud, FunctionSquare, Pencil, ArrowLeft, LogIn, Users, Share2, Lock, Copy, CloudUpload, Menu,
+  User, Save, FolderOpen, RotateCcw, AlertTriangle, X, FileText,
+  DownloadCloud, FunctionSquare, Pencil, ArrowLeft, Users, Share2, Lock, Copy, CloudUpload, Menu,
   Megaphone, CalendarClock, ExternalLink, UserPlus, Loader2, Send, CheckCircle2, Circle,
-  Monitor, Cpu, Bot, Crosshair, ScanSearch, Link2, MessageSquare, ShieldOff,
+  Monitor, Cpu, Bot, Crosshair, ScanSearch, Link2, MessageSquare,
 } from "lucide-react";
 import * as cloud from "../../cloud";
 import { download, toCSV } from "./lib/stats";
@@ -68,8 +70,14 @@ function ItemCompacto({ item, aberto, tecAberto, onToggleExplicacao, onToggleDet
 }
 
 export default function Ensaios() {
-  const [currentUser, setCurrentUser] = useState(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  // Login e papel vêm da plataforma (AuthProvider). Gestor = claim `admin` ou role "admin",
+  // o mesmo critério das regras; aqui ele é o "admin" e o "gestor de membros" de antes.
+  const { usuario, gestor } = useAuth();
+  const currentUser = useMemo(() => usuario
+    ? { uid: usuario.uid, name: usuario.nome, email: usuario.email, photoURL: usuario.foto }
+    : null, [usuario]);
+  const isAdmin = gestor;
+  const gestorMembros = gestor;
   const [cloudList, setCloudList] = useState([]);
   // Leitura só para membros: quem não está na lista (nem é gestor) cai numa tela explicativa.
   const [semAcesso, setSemAcesso] = useState(false);
@@ -82,7 +90,6 @@ export default function Ensaios() {
   // null = lida sem erro; senão o código do erro do Firestore (ex.: "permission-denied").
   const [erroMembros, setErroMembros] = useState(null);
   const [showMembros, setShowMembros] = useState(false);
-  const [gestorMembros, setGestorMembros] = useState(false);
   const [listaColada, setListaColada] = useState("");
   const [showAviso, setShowAviso] = useState(false);
   const [publicandoAviso, setPublicandoAviso] = useState(false);
@@ -157,17 +164,6 @@ export default function Ensaios() {
   useEffect(() => { const h = (e) => { e.preventDefault(); setDeferred(e); }; window.addEventListener("beforeinstallprompt", h); return () => window.removeEventListener("beforeinstallprompt", h); }, []);
   const installApp = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; setDeferred(null); };
 
-  // ── AUTH (Google via Firebase) ──
-  useEffect(() => {
-    const unsub = cloud.watchAuth(async (user) => {
-      if (user) {
-        setCurrentUser({ uid: user.uid, name: user.displayName || (user.email || "").split("@")[0] || "Sem nome", email: user.email || "", photoURL: user.photoURL || "" });
-        // Gestor = custom claim admin ou role "admin" no perfil — o mesmo critério das regras.
-        try { const g = await cloud.podeGerenciarMembros(); setIsAdmin(g); setGestorMembros(g); } catch { setIsAdmin(false); setGestorMembros(false); }
-      } else { setCurrentUser(null); setIsAdmin(false); setGestorMembros(false); setCurrentExp(null); }
-    });
-    return unsub;
-  }, []);
 
   useEffect(() => {
     if (!currentUser) { setCloudList([]); setProfilesList([]); return; }
@@ -187,8 +183,6 @@ export default function Ensaios() {
     return cloud.watchMembros((lista) => { setMembros(lista); if (lista.length) setErroMembros(null); }, (e) => setErroMembros(e?.code || "erro"));
   }, [currentUser, gestorMembros]);
 
-  const doLogin = async () => { setBusy(true); try { await cloud.signInGoogle(); } catch { flash("Falha no login com Google"); } setBusy(false); };
-  const switchUser = async () => { try { await cloud.signOutUser(); } catch {} setCurrentExp(null); applyBundle(null); setStep(1); };
   const resetForm = () => { definirLink(null); ultimoSalvo.current = null; setCurrentExp(null); applyBundle({ meta: { ...META_DEF, responsavel: currentUser?.name || "" }, categoria: CATEGORIA_PADRAO }); setStep(1); flash("Novo rascunho"); };
 
   // ── Persistência na nuvem (Firestore), por pessoa ──
@@ -273,7 +267,7 @@ export default function Ensaios() {
     if (id) u.searchParams.set("exp", id); else u.searchParams.delete("exp");
     window.history.replaceState(null, "", u);
   };
-  const linkDoExperimento = (id) => `${window.location.origin}/?exp=${id}`;
+  const linkDoExperimento = (id) => `${window.location.origin}/ensaios?exp=${id}`;
   const copiarLink = async (id) => {
     try { await navigator.clipboard.writeText(linkDoExperimento(id)); flash("Link copiado — quem é membro abre direto neste experimento"); }
     catch { window.prompt("Copie o link:", linkDoExperimento(id)); }
@@ -310,7 +304,7 @@ export default function Ensaios() {
   const camposFaltando = camposFaltandoNoAviso(meta);
   const previaAviso = camposFaltando.length ? null : montarAviso(meta, {
     categoria: categoriaMeta(categoriaAtiva).label, modo: resumoModoFases(categoriaAtiva, meta),
-    responsavel: meta.responsavel, quemPublicou: currentUser?.name, link: window.location.origin,
+    responsavel: meta.responsavel, quemPublicou: currentUser?.name, link: `${window.location.origin}/ensaios`,
   });
   const abrirAviso = () => {
     if (!online) { flash("O convite precisa de internet. Salve agora e envie quando a conexão voltar.", 5000); return; }
@@ -605,64 +599,37 @@ export default function Ensaios() {
           {gestorMembros && itemMenu(UserPlus, "Membros do projeto", () => setShowMembros(true), { extra: <span className="text-xs text-slate-400">{membros.length}</span> })}
           {deferred && itemMenu(DownloadCloud, "Instalar app", installApp)}
         </nav>
-        <div className="border-t border-slate-100 py-2" style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}>
-          {itemMenu(LogOut, "Sair", switchUser, { perigo: true })}
-        </div>
       </aside>
     </div>
   );
 
   if (showAnalise) return <AnalisarDados blocos={blocos} onClose={() => setShowAnalise(false)} dadosIniciais={ensaioItems.length && ensaioRows.length ? { headers: ensaioItems.map(i => i.titulo), rows: ensaioRows.map(r => Object.fromEntries(ensaioItems.map(i => [i.titulo, r[i.id] ?? ""]))) } : null} />;
 
-  // LOGIN
-  if (!currentUser) {
-    return (<div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-blue-800 flex flex-col items-center justify-center p-4" style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
-      <img src="/hydrone-logo.png" alt="Hydrone" className="w-44 mb-6 drop-shadow-lg select-none" draggable="false" />
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
-        <h1 className="text-lg font-bold text-slate-800 mb-1">Planejador de Experimentos</h1>
-        <p className="text-sm text-slate-500 mb-5">Hydrone · entre com sua conta Google para montar e compartilhar protocolos de ensaio com o time.</p>
-        <button onClick={doLogin} disabled={busy} className="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-semibold px-4 py-2.5 rounded-lg text-sm"><LogIn size={16} /> {busy ? "Entrando…" : "Entrar com Google"}</button>
-        <p className="text-xs text-slate-400 mt-5">Seus protocolos ficam salvos na nuvem do projeto e acessíveis de qualquer dispositivo.</p>
-      </div>
-    </div>);
-  }
-
-  if (semAcesso && !gestorMembros) {
-    return (<div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-blue-800 flex flex-col items-center justify-center p-4" style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
-      <img src="/hydrone-logo.png" alt="Hydrone" className="w-40 mb-6 drop-shadow-lg select-none" draggable="false" />
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
-        <h1 className="text-lg font-bold text-slate-800 mb-1 flex items-center gap-2"><ShieldOff size={20} className="text-amber-600" /> Acesso só para membros</h1>
-        <p className="text-sm text-slate-600 mb-3">A conta <b>{currentUser.email}</b> não está na lista de membros do projeto Hydrone, então os experimentos não aparecem.</p>
-        <p className="text-sm text-slate-500 mb-5">Peça a um gestor do projeto para incluir este e-mail em <i>Membros do projeto</i>, ou entre com a conta Google que você usa no projeto.</p>
-        <button onClick={switchUser} className="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold px-4 py-2.5 rounded-lg text-sm"><LogOut size={16} /> Entrar com outra conta</button>
-      </div>
-    </div>);
-  }
+  // Quem não é membro já para no RotaDeMembro; isto cobre a lista recusada pelas regras depois disso.
+  if (semAcesso && !gestorMembros) return <SemAcesso />;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800" style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
-      <header className="bg-gradient-to-r from-[#12185a] via-[#1e1b78] to-[#3a3ad8] text-white">
-        {/* Grade: no celular as etapas ganham a linha inteira embaixo; a partir de sm,
-            ficam sob o título, com logo e menu ocupando as duas linhas. */}
-        <div className="max-w-6xl mx-auto px-4 py-3 grid grid-cols-[auto_1fr_auto] items-center gap-x-3 sm:gap-x-4 gap-y-2">
-          <img src="/hydrone-mark.png" alt="Hydrone" className="sm:row-span-2 h-14 w-14 sm:h-20 sm:w-20 shrink-0 -my-1 drop-shadow" />
-          <h1 className="min-w-0 font-titulo text-xl sm:text-3xl leading-tight">Planejador de Experimentos Hydrone</h1>
-          <button onClick={() => setMenuAberto(true)} aria-label="Abrir menu do usuário" aria-expanded={menuAberto}
-            className="sm:row-span-2 justify-self-end shrink-0 flex items-center gap-2 bg-white/10 hover:bg-white/20 rounded-full pl-1 pr-3 py-1 transition relative">
-            {avatar("w-8 h-8")}
-            <Menu size={20} />
-            {cloudList.length > 0 && <span className="absolute -top-1 -right-1 bg-amber-400 text-blue-950 text-[10px] font-bold rounded-full min-w-4 h-4 px-1 flex items-center justify-center">{cloudList.length}</span>}
-          </button>
-          <nav aria-label="Etapas" className="col-span-3 sm:col-span-1 sm:col-start-2 flex flex-wrap gap-2">
+    <div className="flex-1 flex flex-col bg-slate-50 text-slate-800" style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
+      {/* Barra do módulo: etapas do experimento e menu de ações (salvar, abrir, analisar...). */}
+      <div className="bg-white border-b border-slate-200">
+        <h1 className="sr-only">Ensaios</h1>
+        <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-2">
+          <nav aria-label="Etapas" className="flex flex-wrap gap-2 flex-1 min-w-0">
             {[[1, "Sobre"], [2, "Experimento"], [3, "Finalizar e enviar para o drive"]].map(([n, rotulo]) => (
               <button key={n} onClick={() => setStep(n)} aria-current={step === n ? "step" : undefined}
-                className={`font-titulo whitespace-nowrap text-sm sm:text-lg leading-none px-4 sm:px-6 py-1.5 rounded-full transition shadow-sm ${step === n ? "bg-red-600 text-white" : "bg-white text-slate-900 hover:bg-sky-100"}`}>
+                className={`font-titulo whitespace-nowrap text-sm sm:text-lg leading-none px-4 sm:px-6 min-h-11 rounded-full transition shadow-sm ${step === n ? "bg-red-600 text-white" : "bg-slate-100 text-slate-900 hover:bg-sky-100"}`}>
                 {rotulo}
               </button>
             ))}
           </nav>
+          <button onClick={() => setMenuAberto(true)} aria-label="Abrir menu dos ensaios" aria-expanded={menuAberto}
+            className="shrink-0 min-h-11 flex items-center gap-2 bg-[#12185a] hover:bg-[#1e1b78] text-white rounded-full pl-1.5 pr-4 transition relative">
+            {avatar("w-8 h-8")}
+            <Menu size={20} /> <span className="text-sm font-semibold">Menu</span>
+            {cloudList.length > 0 && <span className="absolute -top-1 -right-1 bg-amber-400 text-blue-950 text-[10px] font-bold rounded-full min-w-4 h-4 px-1 flex items-center justify-center">{cloudList.length}</span>}
+          </button>
         </div>
-      </header>
+      </div>
 
       <main className="w-full flex-1 max-w-6xl mx-auto px-4 py-6">
         {currentExp?.id && (
@@ -1005,11 +972,6 @@ export default function Ensaios() {
         </div>)}
       </main>
 
-      <footer className="bg-gradient-to-r from-[#12185a] via-[#1e1b78] to-[#3a3ad8] text-white/75">
-        <p className="max-w-6xl mx-auto px-4 py-1.5 font-titulo text-[11px] sm:text-xs">
-          Projeto Hydrone · Sistema de Planejamento e Ensaios de Campo <span className="hidden sm:inline">|</span><br className="sm:hidden" /> Desenvolvido por Aline Timm
-        </p>
-      </footer>
 
       {menuUsuario}
 

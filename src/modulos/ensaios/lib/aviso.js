@@ -47,7 +47,7 @@ export function montarAviso(meta, contexto) {
   if ((meta.equipamento || "").trim()) linhas.push("", `EQUIPAMENTO / VEÍCULO: ${meta.equipamento.trim()}`);
   if ((meta.orientacoes || "").trim()) linhas.push("", "PARA QUEM FOR ACOMPANHAR:", meta.orientacoes.trim());
   linhas.push("", `Responsável: ${contexto.responsavel || contexto.quemPublicou}`);
-  if (contexto.link) linhas.push("", `Planejador de Experimentos Hydrone: ${contexto.link}`);
+  if (contexto.link) linhas.push("", `Ensaios na Plataforma Hydrone: ${contexto.link}`);
   linhas.push("", "Você recebeu este aviso por fazer parte do projeto Hydrone. Não é preciso responder: o convite serve só para quem quiser ir assistir ou acompanhar.");
   return {
     titulo: `Ensaio Hydrone: ${meta.nome.trim()}`,

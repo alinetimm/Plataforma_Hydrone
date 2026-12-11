@@ -25,14 +25,9 @@ export default function App() {
           <Route element={<RotaDeMembro />}>
             <Route path="/trilha" element={<Trilha />} />
             <Route path="/trilha/:idDaFase" element={<Trilha />} />
+            <Route path="/ensaios" element={<Suspense fallback={<Carregando />}><Ensaios /></Suspense>} />
           </Route>
         </Route>
-        {/* Até a F3 o planejador segue com a própria tela, sem o layout da plataforma. */}
-        <Route path="/ensaios" element={
-          <RotaDeMembro>
-            <Suspense fallback={<Carregando />}><Ensaios /></Suspense>
-          </RotaDeMembro>
-        } />
         <Route path="*" element={<Navigate to="/sobre" replace />} />
       </Routes>
     </AuthProvider>
