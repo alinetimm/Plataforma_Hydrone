@@ -11,7 +11,7 @@ link:
 
 O Taiga é onde o time organiza e acompanha o trabalho do projeto. É lá que você vai encontrar as suas tarefas e registrar o andamento delas toda semana.
 
-- Entre em taigac3.furg.br e peça ao líder do seu grupo para te adicionar ao projeto do Hydrone
+- Crie sua conta em taigac3.furg.br e avise a Aline: ela te adiciona ao projeto do Hydrone
 - O trabalho fica no backlog e nos sprints (Scrum) ou no quadro Kanban
 - Histórias de usuário se dividem em tarefas, e cada tarefa tem um responsável
 - Para mudar o status, arraste o cartão para a coluna certa
