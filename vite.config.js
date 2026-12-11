@@ -13,12 +13,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'hydrone-logo.png', 'hydrone-mark.png'],
       manifest: {
-        name: 'Planejador de Experimentos Hydrone',
-        short_name: 'Experimentos',
-        description: 'Planejar, executar e registrar os ensaios do projeto Hydrone.',
+        name: 'Plataforma Hydrone',
+        short_name: 'Hydrone',
+        description: 'O projeto Hydrone, a trilha de primeiros passos e o planejador de ensaios.',
         lang: 'pt-BR',
-        theme_color: '#1e1b78',
-        background_color: '#0f172a',
+        theme_color: '#12185a',
+        background_color: '#0f1650',
         display: 'standalone',
         start_url: '/',
         icons: [
@@ -28,16 +28,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
         // O bundle principal passa de 1,5 MB (jsPDF, recharts, Firebase).
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/__\//, /^\/api\//],
         runtimeCaching: [
           {
-            // Fonte dos títulos (Contrail One): sem ela offline o app cai na fonte do sistema.
+            // Fontes (Contrail One, Inter, Nunito): sem elas offline o app cai na fonte do sistema.
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
             handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'google-fonts', expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 } },
+            options: { cacheName: 'google-fonts', expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 } },
           },
         ],
       },

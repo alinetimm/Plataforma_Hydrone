@@ -320,6 +320,22 @@ export async function adicionarMembros(lista) {
 
 export function removerMembro(email) { return deleteDoc(doc(db, "membros", email.toLowerCase())); }
 
+/**
+ * A conta logada está em membros/{email}? Mesmo critério de `membro()` nas regras.
+ * Quem não é membro nem consegue ler o próprio doc: as regras recusam, e isso vale "não".
+ * Outros erros (sem conexão e sem cache) sobem para quem chamou decidir.
+ */
+export async function souMembro() {
+  const email = auth.currentUser?.email?.toLowerCase();
+  if (!email) return false;
+  try {
+    return (await getDoc(doc(db, "membros", email))).exists();
+  } catch (e) {
+    if (e?.code === "permission-denied") return false;
+    throw e;
+  }
+}
+
 // ──────────────────────── AVISO NO GOOGLE CALENDAR ────────────────────────
 // O convite sai da agenda de quem publica, com os membros como convidados e
 // sendUpdates=all: o Google manda o e-mail e põe o ensaio na agenda de cada um.

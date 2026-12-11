@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
-/* Fonte dos títulos do cabeçalho e do rodapé. Sem rede, cai na fonte do sistema. */
+/* Fontes. Sem rede, caem na fonte do sistema.
+   titulo: Contrail One (marca e títulos da trilha); inter: Sobre nós e telas sóbrias;
+   nunito: texto da trilha. */
 @theme {
   --font-titulo: "Contrail One", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-nunito: "Nunito", ui-sans-serif, system-ui, sans-serif;
 }
