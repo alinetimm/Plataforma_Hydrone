@@ -1,9 +1,13 @@
 // Confere o conteúdo da trilha antes do build ou de um pull request.
 // Uso: npm run validar-conteudo
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lerEtapa, TIPOS, TIPOS_COM_QUIZ } from "../src/conteudo/frontmatter.js";
+import { PERGUNTAS_POR_RODADA } from "../src/paginas/trilha/regras.js";
+
+// Cada quiz é um banco: cada rodada sorteia PERGUNTAS_POR_RODADA perguntas dele.
+const MINIMO_NO_BANCO = Math.max(6, PERGUNTAS_POR_RODADA + 3);
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "conteudo");
 const erros = [];
@@ -58,13 +62,16 @@ for (const id of ids) {
   if (!existsSync(caminhoQuiz)) { erro(`quizzes/${id}.json não existe (etapa de ${etapa.tipo} precisa de quiz)`); continue; }
   const quiz = lerJson(caminhoQuiz);
   if (!quiz) continue;
-  if (!Array.isArray(quiz) || quiz.length !== 3) { erro(`quizzes/${id}.json: precisa ter 3 perguntas`); continue; }
+  if (!Array.isArray(quiz)) { erro(`quizzes/${id}.json: precisa ser uma lista de perguntas`); continue; }
+  if (quiz.length < MINIMO_NO_BANCO) erro(`quizzes/${id}.json: o banco tem ${quiz.length} perguntas, precisa de pelo menos ${MINIMO_NO_BANCO}`);
   quiz.forEach((p, i) => {
-    const onde = `quizzes/${id}.json, pergunta ${i + 1}`;
+    const onde = `quizzes/${id}.json, pergunta ${i + 1}${p?.id ? ` (${p.id})` : ""}`;
     if (!p.id) erro(`${onde}: falta id`);
     if (!p.pergunta) erro(`${onde}: falta o texto da pergunta`);
     if (!Array.isArray(p.opcoes) || p.opcoes.length !== 4 || p.opcoes.some((o) => typeof o !== "string" || !o.trim())) {
       erro(`${onde}: precisa de 4 opções preenchidas`);
+    } else if (new Set(p.opcoes.map((o) => o.trim().toLowerCase())).size !== 4) {
+      erro(`${onde}: as 4 opções precisam ser diferentes`);
     }
     if (!Number.isInteger(p.correta) || p.correta < 0 || p.correta > 3) erro(`${onde}: "correta" precisa ser 0, 1, 2 ou 3`);
   });
@@ -80,23 +87,56 @@ for (const pasta of ["trilha", "quizzes"]) {
   }
 }
 
-// Foto interativa.
+// Foto interativa: vistas, pontos e desafio sorteado.
 const anatomia = lerJson(join(raiz, "anatomia.json"));
 if (anatomia) {
-  if (!anatomia.imagem) erro("anatomia.json: falta imagem");
-  else if (!existsSync(join(raiz, "..", "..", "public", anatomia.imagem))) erro(`anatomia.json: a imagem ${anatomia.imagem} não existe em public/`);
-  if (!anatomia.alt) erro("anatomia.json: falta alt (texto alternativo da imagem)");
+  const vistas = Array.isArray(anatomia.vistas) ? anatomia.vistas : [];
+  if (!vistas.length) erro("anatomia.json: falta a lista vistas");
+  for (const v of vistas) {
+    const onde = `anatomia.json, vista ${JSON.stringify(v.id)}`;
+    for (const campo of ["id", "nome", "imagem", "alt"]) if (typeof v[campo] !== "string" || !v[campo].trim()) erro(`${onde}: falta ${campo}`);
+    for (const campo of ["largura", "altura"]) if (!Number.isInteger(v[campo]) || v[campo] <= 0) erro(`${onde}: ${campo} precisa ser um inteiro positivo`);
+    if (v.imagem && !existsSync(join(raiz, "..", "..", "public", v.imagem))) erro(`${onde}: a imagem ${v.imagem} não existe em public/`);
+  }
+  const idsVistas = vistas.map((v) => v.id);
+  if (new Set(idsVistas).size !== idsVistas.length) erro("anatomia.json: ids de vista repetidos");
+
   const pontos = Array.isArray(anatomia.pontos) ? anatomia.pontos : [];
   if (!pontos.length) erro("anatomia.json: nenhum ponto");
   for (const p of pontos) {
+    const onde = `anatomia.json, ponto ${JSON.stringify(p.id)}`;
+    if (!p.id || !p.nome || !p.texto) erro(`${onde}: falta id, nome ou texto`);
+    if (!idsVistas.includes(p.vista)) erro(`${onde}: a vista "${p.vista}" não existe`);
     for (const eixo of ["x", "y"]) {
-      if (typeof p[eixo] !== "number" || p[eixo] < 0 || p[eixo] > 100) erro(`anatomia.json, ponto "${p.id}": ${eixo} precisa estar entre 0 e 100`);
+      if (typeof p[eixo] !== "number" || p[eixo] < 0 || p[eixo] > 100) erro(`${onde}: ${eixo} precisa estar entre 0 e 100`);
     }
-    if (!p.id || !p.nome || !p.texto) erro(`anatomia.json: ponto ${JSON.stringify(p.id)} sem id, nome ou texto`);
   }
   const idsPontos = pontos.map((p) => p.id);
-  if (!Array.isArray(anatomia.desafio) || !anatomia.desafio.length) erro("anatomia.json: falta a lista desafio");
-  for (const alvo of anatomia.desafio || []) if (!idsPontos.includes(alvo)) erro(`anatomia.json: o desafio pede "${alvo}", que não é um ponto`);
+  for (const id of new Set(idsPontos.filter((id, i) => idsPontos.indexOf(id) !== i))) erro(`anatomia.json: o ponto "${id}" aparece mais de uma vez`);
+
+  const qtd = anatomia.desafio?.quantidade;
+  if (!Number.isInteger(qtd) || qtd < 1 || qtd > pontos.length) erro(`anatomia.json: desafio.quantidade precisa ser um inteiro entre 1 e ${pontos.length}`);
+}
+
+// Vídeos do Sobre nós (videos.json): lista que pode ficar vazia (a seção some).
+const MAX_VIDEO_MB = 25;
+const publico = (caminho) => join(raiz, "..", "..", "public", caminho);
+const videos = lerJson(join(raiz, "videos.json"));
+if (videos && !Array.isArray(videos)) erro("videos.json: precisa ser uma lista");
+for (const [i, v] of (Array.isArray(videos) ? videos : []).entries()) {
+  const onde = `videos.json, vídeo ${i + 1}`;
+  if (typeof v.titulo !== "string" || !v.titulo.trim()) erro(`${onde}: falta o título`);
+  if (v.descricao != null && typeof v.descricao !== "string") erro(`${onde}: "descricao" precisa ser texto`);
+  if (v.tipo === "arquivo") {
+    if (typeof v.arquivo !== "string" || !v.arquivo.startsWith("/")) erro(`${onde}: "arquivo" precisa ser um caminho começando com /`);
+    else if (!existsSync(publico(v.arquivo))) erro(`${onde}: o arquivo ${v.arquivo} não existe em public/`);
+    else if (statSync(publico(v.arquivo)).size > MAX_VIDEO_MB * 1024 * 1024) erro(`${onde}: ${v.arquivo} passa de ${MAX_VIDEO_MB} MB (publique no YouTube e use tipo "youtube")`);
+    if (v.poster != null && (typeof v.poster !== "string" || !existsSync(publico(v.poster)))) erro(`${onde}: o poster ${v.poster} não existe em public/`);
+  } else if (v.tipo === "youtube") {
+    if (typeof v.youtubeId !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId)) erro(`${onde}: "youtubeId" precisa ser o id de 11 caracteres do vídeo`);
+  } else {
+    erro(`${onde}: "tipo" precisa ser "arquivo" ou "youtube"`);
+  }
 }
 
 if (erros.length) {
@@ -104,4 +144,4 @@ if (erros.length) {
   for (const e of erros) console.error(`  ✗ ${e}`);
   process.exit(1);
 }
-console.log(`Conteúdo ok: ${ids.length} etapas, ${ids.filter((id) => existsSync(join(raiz, "quizzes", `${id}.json`))).length} quizzes e ${anatomia?.pontos?.length ?? 0} pontos na foto.`);
+console.log(`Conteúdo ok: ${ids.length} etapas, ${ids.filter((id) => existsSync(join(raiz, "quizzes", `${id}.json`))).length} quizzes e ${anatomia?.pontos?.length ?? 0} pontos em ${anatomia?.vistas?.length ?? 0} vistas na foto, ${Array.isArray(videos) ? videos.length : 0} vídeo(s) no Sobre nós.`);

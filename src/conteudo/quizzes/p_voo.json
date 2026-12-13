@@ -31,5 +31,71 @@
       "A posição por satélite"
     ],
     "correta": 0
+  },
+  {
+    "id": "pv4",
+    "pergunta": "Que programas de estação de solo servem para configurar e acompanhar o veículo?",
+    "opcoes": [
+      "Excel",
+      "OBS Studio",
+      "Blender",
+      "QGroundControl ou Mission Planner"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "pv5",
+    "pergunta": "Por que calibrar a bússola longe de objetos de metal?",
+    "opcoes": [
+      "O metal descarrega a bateria",
+      "O metal distorce o campo magnético e a direção fica errada",
+      "O metal bloqueia o Wi-Fi",
+      "Não faz diferença"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pv6",
+    "pergunta": "O que é armar o veículo?",
+    "opcoes": [
+      "Carregar a bateria",
+      "Liberar os motores para girar",
+      "Montar os braços no frame",
+      "Ligar o GPS"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pv7",
+    "pergunta": "Qual firmware do ArduPilot cuida da operação embaixo d'água?",
+    "opcoes": [
+      "AntennaTracker",
+      "ArduSub",
+      "ArduPlane",
+      "ArduRover"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pv8",
+    "pergunta": "Que protocolo a Pixhawk usa para falar com a estação de solo e com o computador de bordo?",
+    "opcoes": [
+      "FTP",
+      "Bluetooth Low Energy",
+      "MAVLink",
+      "HTTP"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "pv9",
+    "pergunta": "Por que o GPS não ajuda quando o Hydrone está submerso?",
+    "opcoes": [
+      "O sinal dos satélites não atravessa a água",
+      "O GPS só funciona à noite",
+      "A cápsula desliga o GPS",
+      "A água descalibra o GPS para sempre"
+    ],
+    "correta": 0
   }
 ]

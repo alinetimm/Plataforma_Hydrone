@@ -31,5 +31,71 @@
       "conectores elétricos"
     ],
     "correta": 0
+  },
+  {
+    "id": "am4",
+    "pergunta": "Na notação SNAME, o que são u, v e w?",
+    "opcoes": [
+      "As forças dos propulsores",
+      "As posições no referencial inercial",
+      "Os ângulos de Euler",
+      "As velocidades lineares no referencial do corpo"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "am5",
+    "pergunta": "Roll, pitch e yaw são rotações em torno de quais eixos do corpo?",
+    "opcoes": [
+      "x, y e z, nessa ordem",
+      "Nenhum eixo, são translações",
+      "y, x e z, nessa ordem",
+      "z, y e x, nessa ordem"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "am6",
+    "pergunta": "Quantos graus de liberdade tem um corpo rígido livre no espaço?",
+    "opcoes": [
+      "6",
+      "3",
+      "4",
+      "12"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "am7",
+    "pergunta": "O que o termo integral do PID corrige?",
+    "opcoes": [
+      "A saturação da bateria",
+      "O atraso de comunicação",
+      "O erro em regime permanente, acumulado ao longo do tempo",
+      "O ruído de alta frequência"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "am8",
+    "pergunta": "Qual índice integra o erro absoluto ao longo do tempo?",
+    "opcoes": [
+      "ITAE",
+      "RMS",
+      "ISE",
+      "IAE"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "am9",
+    "pergunta": "Por que o modelo do Hydrone muda quando ele entra na água?",
+    "opcoes": [
+      "O veículo perde massa",
+      "A gravidade deixa de agir",
+      "Aparecem empuxo, arrasto e massa adicionada",
+      "Os ângulos de Euler mudam de nome"
+    ],
+    "correta": 2
   }
 ]

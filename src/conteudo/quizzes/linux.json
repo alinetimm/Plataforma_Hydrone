@@ -31,5 +31,71 @@
       "pip list"
     ],
     "correta": 0
+  },
+  {
+    "id": "l4",
+    "pergunta": "Qual comando mostra em que pasta você está?",
+    "opcoes": [
+      "cd",
+      "rm",
+      "pwd",
+      "ls"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "l5",
+    "pergunta": "Como instalar um pacote do sistema no Ubuntu?",
+    "opcoes": [
+      "pip uninstall nome-do-pacote",
+      "sudo apt install nome-do-pacote",
+      "git add nome-do-pacote",
+      "chmod nome-do-pacote"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "l6",
+    "pergunta": "O que faz o comando rm -r pasta/?",
+    "opcoes": [
+      "Mostra o conteúdo da pasta",
+      "Apaga a pasta e tudo o que tem dentro",
+      "Copia a pasta",
+      "Renomeia a pasta"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "l7",
+    "pergunta": "Qual comando copia um arquivo da sua máquina para outra por SSH?",
+    "opcoes": [
+      "cat",
+      "cp",
+      "scp",
+      "mv"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "l8",
+    "pergunta": "Para editar um arquivo direto no terminal, você pode usar…",
+    "opcoes": [
+      "top",
+      "whoami",
+      "nano",
+      "ping"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "l9",
+    "pergunta": "Para que serve o comando ping 192.168.0.10?",
+    "opcoes": [
+      "Abrir uma sessão remota",
+      "Testar se outra máquina responde na rede",
+      "Mudar o IP da sua máquina",
+      "Medir a carga da bateria"
+    ],
+    "correta": 1
   }
 ]

@@ -31,5 +31,71 @@
       "Só funciona com bateria 4S"
     ],
     "correta": 1
+  },
+  {
+    "id": "pn4",
+    "pergunta": "O que significa uma bateria 4S?",
+    "opcoes": [
+      "Quatro horas de autonomia",
+      "Quatro células em série",
+      "Quarta geração",
+      "Quatro amperes"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pn5",
+    "pergunta": "O que o número C de uma LiPo indica?",
+    "opcoes": [
+      "A temperatura ideal",
+      "O número de células",
+      "A cor do cabo",
+      "A taxa máxima de descarga em relação à capacidade"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "pn6",
+    "pergunta": "Uma LiPo de 5000 mAh descarregando a 1C fornece quanto de corrente?",
+    "opcoes": [
+      "500 A",
+      "0,5 A",
+      "50 A",
+      "5 A"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "pn7",
+    "pergunta": "Qual é a tensão nominal de uma bateria 6S?",
+    "opcoes": [
+      "3,7 V",
+      "12 V",
+      "48 V",
+      "22,2 V"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "pn8",
+    "pergunta": "Como guardar uma LiPo que vai ficar semanas sem uso?",
+    "opcoes": [
+      "Em carga de armazenamento, perto de 3,8 V por célula",
+      "Totalmente carregada",
+      "Dentro da cápsula do drone",
+      "Totalmente descarregada"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "pn9",
+    "pergunta": "Para que serve o Power Module?",
+    "opcoes": [
+      "Controlar a velocidade dos motores",
+      "Alimentar a Pixhawk e medir a tensão e a corrente da bateria",
+      "Carregar a bateria",
+      "Receber o sinal do GPS"
+    ],
+    "correta": 1
   }
 ]

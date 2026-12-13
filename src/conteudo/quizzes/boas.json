@@ -31,5 +31,71 @@
       "Financeiro"
     ],
     "correta": 2
+  },
+  {
+    "id": "b4",
+    "pergunta": "Qual agência financia o projeto Hydrone?",
+    "opcoes": [
+      "FAPERGS",
+      "CAPES",
+      "FINEP",
+      "CNPq"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "b5",
+    "pergunta": "Qual instituição executa o projeto (as outras são parceiras)?",
+    "opcoes": [
+      "UFPel",
+      "FURG",
+      "UFMG",
+      "IFSul"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "b6",
+    "pergunta": "Em que tipo de missão o Hydrone vai atuar?",
+    "opcoes": [
+      "Entrega de encomendas na cidade",
+      "Pulverização agrícola",
+      "Inspeção subsea e monitoramento ambiental offshore",
+      "Corrida de drones"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "b7",
+    "pergunta": "O que faz do Hydrone um veículo híbrido?",
+    "opcoes": [
+      "Ele voa e também opera embaixo d'água",
+      "Ele usa bateria e gasolina",
+      "Ele tem rodas e hélices",
+      "Ele pode ser pilotado por duas pessoas ao mesmo tempo"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "b8",
+    "pergunta": "Qual é o papel do WhiteBoat nas missões?",
+    "opcoes": [
+      "Base móvel de superfície e plataforma de pouso do Hydrone",
+      "Barco só para levar a equipe até o ponto de teste",
+      "Estação de recarga fixa no laboratório",
+      "Simulador do Hydrone"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "b9",
+    "pergunta": "Onde fica a base da equipe na FURG?",
+    "opcoes": [
+      "No NAUTEC",
+      "No Hospital Universitário",
+      "No Restaurante Universitário",
+      "Na Biblioteca Central"
+    ],
+    "correta": 0
   }
 ]

@@ -3,3 +3,9 @@ dist
 .vercel
 .env*
 !.env.example
+
+# Vídeos brutos e pacotes compactados ficam fora do repositório.
+# O vídeo comprimido (.mp4) vai para public/video/ e é versionado.
+*.mov
+*.MOV
+*.zip

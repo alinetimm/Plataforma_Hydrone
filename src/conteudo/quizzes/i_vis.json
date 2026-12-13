@@ -31,5 +31,71 @@
       "NED"
     ],
     "correta": 0
+  },
+  {
+    "id": "iv4",
+    "pergunta": "Por que o vermelho some primeiro nas imagens subaquáticas?",
+    "opcoes": [
+      "A água absorve mais as cores de comprimento de onda longo, como o vermelho",
+      "Por causa do GPS",
+      "O vermelho reflete no fundo",
+      "A câmera não grava vermelho embaixo d'água"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "iv5",
+    "pergunta": "Para que serve a calibração de câmera?",
+    "opcoes": [
+      "Trocar a resolução do vídeo",
+      "Estimar os parâmetros intrínsecos e a distorção da lente",
+      "Sincronizar a câmera com o GPS",
+      "Ajustar o brilho da tela"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "iv6",
+    "pergunta": "Qual filtro suaviza o ruído e preserva as bordas?",
+    "opcoes": [
+      "Passa-altas",
+      "Média simples",
+      "Nenhum filtro faz isso",
+      "Bilateral"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "iv7",
+    "pergunta": "Em que ordem de canais o cv2.imread entrega a imagem?",
+    "opcoes": [
+      "RGB",
+      "CMYK",
+      "HSV",
+      "BGR"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "iv8",
+    "pergunta": "O que é o histograma de uma imagem?",
+    "opcoes": [
+      "A resolução da câmera",
+      "O tempo de exposição",
+      "A contagem de pixels por nível de intensidade",
+      "A lista de arquivos da pasta"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "iv9",
+    "pergunta": "Qual sensor do Hydrone mede a distância até o fundo usando som?",
+    "opcoes": [
+      "O sonar Ping 1D",
+      "O GPS",
+      "A câmera",
+      "A Raspberry Pi 5"
+    ],
+    "correta": 0
   }
 ]

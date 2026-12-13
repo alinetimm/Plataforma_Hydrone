@@ -114,7 +114,7 @@ const PainelFase = forwardRef(function PainelFase(
           )}
 
           {etapa.quiz && (
-            <MiniQuiz key={etapa.id} quiz={etapa.quiz} mensagens={mensagens} registro={registro}
+            <MiniQuiz key={etapa.id} etapaId={etapa.id} quiz={etapa.quiz} mensagens={mensagens} registro={registro}
               onPassar={onConcluir} onProxima={onProxima} />
           )}
         </div>

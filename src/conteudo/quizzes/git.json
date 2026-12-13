@@ -31,5 +31,71 @@
       "Nada, o Git junta tudo"
     ],
     "correta": 1
+  },
+  {
+    "id": "g4",
+    "pergunta": "Qual comando mostra os arquivos modificados que ainda não foram commitados?",
+    "opcoes": [
+      "git clone",
+      "git status",
+      "git push",
+      "git init"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "g5",
+    "pergunta": "Para que serve um pull request?",
+    "opcoes": [
+      "Desfazer o último commit",
+      "Propor que as mudanças de uma branch sejam revisadas e incorporadas em outra",
+      "Baixar o repositório pela primeira vez",
+      "Apagar uma branch remota"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "g6",
+    "pergunta": "Qual comando envia os seus commits locais para o GitHub?",
+    "opcoes": [
+      "git add",
+      "git pull",
+      "git log",
+      "git push"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "g7",
+    "pergunta": "Qual comando traz as mudanças do repositório remoto para a sua branch?",
+    "opcoes": [
+      "git commit",
+      "git pull",
+      "git push",
+      "git stash"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "g8",
+    "pergunta": "Qual destas é uma boa mensagem de commit?",
+    "opcoes": [
+      "Corrige o cálculo de estrelas do mini-quiz",
+      "ajustes",
+      "commit final agora vai",
+      "asdf"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "g9",
+    "pergunta": "O que o git add faz antes do git commit?",
+    "opcoes": [
+      "Coloca as mudanças na área de preparação (staging)",
+      "Envia os arquivos para o GitHub",
+      "Cria uma branch nova",
+      "Apaga os arquivos do .gitignore"
+    ],
+    "correta": 0
   }
 ]

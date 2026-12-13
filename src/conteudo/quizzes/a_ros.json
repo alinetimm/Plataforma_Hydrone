@@ -31,5 +31,71 @@
       "nano"
     ],
     "correta": 0
+  },
+  {
+    "id": "ar4",
+    "pergunta": "Como um nó manda dados para outros nós continuamente?",
+    "opcoes": [
+      "Escrevendo na Wiki",
+      "Fazendo um commit",
+      "Publicando num tópico",
+      "Salvando um CSV"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ar5",
+    "pergunta": "Qual comando mostra as mensagens que passam num tópico?",
+    "opcoes": [
+      "ros2 topic echo /nome_do_topico",
+      "git log",
+      "ros2 node kill",
+      "colcon test"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ar6",
+    "pergunta": "Para pedir algo e esperar uma resposta rápida, o ROS 2 usa…",
+    "opcoes": [
+      "um tópico",
+      "um serviço",
+      "um launch file",
+      "um parâmetro"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "ar7",
+    "pergunta": "E para uma tarefa longa, com retorno durante a execução (como uma manobra)?",
+    "opcoes": [
+      "um bag",
+      "um serviço",
+      "uma ação",
+      "um tópico"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ar8",
+    "pergunta": "Para que serve um launch file?",
+    "opcoes": [
+      "Gravar dados",
+      "Subir vários nós de uma vez, com os seus parâmetros",
+      "Compilar o workspace",
+      "Instalar o ROS 2"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "ar9",
+    "pergunta": "Depois de compilar o workspace, o que você roda no terminal?",
+    "opcoes": [
+      "pip install ros2",
+      "sudo reboot",
+      "source install/setup.bash",
+      "git push"
+    ],
+    "correta": 2
   }
 ]

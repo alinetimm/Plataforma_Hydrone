@@ -1,56 +1,96 @@
-// Foto interativa: pontos em coordenadas percentuais sobre a imagem, como botões de 44 px.
+// Foto interativa em várias vistas (anatomia.json): pontos em coordenadas percentuais sobre a
+// imagem de cada vista, como botões de 44 px, numerados de forma global (1 a N, na ordem do JSON).
+// - Vistas: botões acima da foto; só aparecem os pontos da vista ativa. Trocar de vista limpa
+//   o ponto selecionado no modo Explorar.
 // - Explorar: tocar num ponto mostra nome e explicação.
-// - Desafio: pede as peças de `desafio` em ordem, sem nomes nos pontos. Acertar pinta de verde;
-//   errar mostra "Aí é: <nome>. Tenta de novo!". Estrelas: 0 erros dá 3, até 2 dá 2, mais dá 1.
+// - Desafio: sorteia `desafio.quantidade` pontos entre todas as vistas (sem repetir o conjunto da
+//   vez anterior) e pede um por vez, trocando sozinho para a vista da peça pedida. Acertar pinta
+//   de verde; errar mostra "Aí é: <nome>. Tenta de novo!". Estrelas: 0 erros dá 3, até 2 dá 2, mais dá 1.
 // O estado fica no hook para a foto (grande no lugar do mapa, no computador) e os controles
 // (no painel) andarem juntos.
-import { useState } from "react";
-import { estrelasDoDesafio } from "./regras";
+import { useRef, useState } from "react";
+import { estrelasDoDesafio, sortearPontos } from "./regras";
 
 export function useFotoInterativa(anatomia, onConcluir) {
+  const { vistas, pontos } = anatomia;
+  const [vista, setVista] = useState(vistas[0].id);
   const [modo, setModo] = useState("explorar");
   const [ponto, setPonto] = useState(null);
+  const [alvos, setAlvos] = useState([]);
   const [passo, setPasso] = useState(0);
   const [erros, setErros] = useState(0);
   const [mensagem, setMensagem] = useState("");
-  const total = anatomia.desafio.length;
+  const conjuntoAnterior = useRef(null);
+  const total = alvos.length;
+  const vistaDe = (id) => pontos.find((p) => p.id === id)?.vista;
 
   const tocar = (id) => {
     if (modo === "explorar") { setPonto(id); return; }
     if (passo >= total) return;
-    if (id === anatomia.desafio[passo]) {
+    if (id === alvos[passo]) {
       const p = passo + 1;
       setPasso(p);
-      setMensagem(p < total ? "Achou! Vamos para a próxima peça." : "Desafio completo! Você conhece o Hydrone por dentro.");
-      if (p === total) onConcluir(estrelasDoDesafio(erros));
+      if (p < total) {
+        setMensagem("Achou! Vamos para a próxima peça.");
+        setVista(vistaDe(alvos[p]));
+      } else {
+        setMensagem("Desafio completo! Você conhece o Hydrone por dentro.");
+        onConcluir(estrelasDoDesafio(erros));
+      }
     } else {
       setErros((e) => e + 1);
-      setMensagem(`Aí é: ${anatomia.pontos.find((x) => x.id === id)?.nome}. Tenta de novo!`);
+      setMensagem(`Aí é: ${pontos.find((x) => x.id === id)?.nome}. Tenta de novo!`);
     }
   };
 
+  const trocarVista = (id) => { setVista(id); setPonto(null); };
   const explorar = () => { setModo("explorar"); setPonto(null); setMensagem(""); };
-  const desafiar = () => { setModo("desafio"); setPonto(null); setPasso(0); setErros(0); setMensagem(""); };
+  const desafiar = () => {
+    const sorteados = sortearPontos(pontos.map((p) => p.id), anatomia.desafio.quantidade, conjuntoAnterior.current, Math.random);
+    conjuntoAnterior.current = sorteados;
+    setAlvos(sorteados);
+    setModo("desafio"); setPonto(null); setPasso(0); setErros(0); setMensagem("");
+    setVista(vistaDe(sorteados[0]));
+  };
 
-  const alvo = passo < total ? anatomia.pontos.find((x) => x.id === anatomia.desafio[passo]) : null;
-  return { anatomia, modo, ponto, passo, total, alvo, mensagem, completo: passo >= total, tocar, explorar, desafiar };
+  const alvo = passo < total ? pontos.find((x) => x.id === alvos[passo]) : null;
+  return {
+    anatomia, vista, modo, ponto, alvos, passo, total, alvo, mensagem,
+    completo: modo === "desafio" && total > 0 && passo >= total,
+    tocar, trocarVista, explorar, desafiar,
+  };
 }
 
-/** A foto com os pontos. No celular rola de lado para os alvos de 44 px não se sobreporem. */
+/** Botões das vistas, a foto da vista ativa e os pontos dela. */
 export function FotoComPontos({ foto }) {
-  const { anatomia, modo, ponto, passo, tocar, alvo } = foto;
+  const { anatomia, vista, modo, ponto, alvos, passo, tocar, trocarVista, alvo } = foto;
   const explorando = modo === "explorar";
-  const achados = explorando ? [] : anatomia.desafio.slice(0, passo);
+  const achados = explorando ? [] : alvos.slice(0, passo);
+  const v = anatomia.vistas.find((x) => x.id === vista) || anatomia.vistas[0];
   const dica = explorando
     ? "Toque nos números para ver o que é cada peça."
     : alvo ? `Desafio: encontre ${alvo.nome}.` : "Desafio completo! Volte ao mapa para seguir a trilha.";
 
   return (
     <div>
-      <div className="overflow-x-auto rounded-2xl border-4 border-[#0a0f3d]">
+      <div role="group" aria-label="Vistas do Hydrone" className="flex flex-wrap gap-2 mb-3">
+        {anatomia.vistas.map((x) => {
+          const ativa = x.id === v.id;
+          return (
+            <button key={x.id} type="button" onClick={() => trocarVista(x.id)} aria-pressed={ativa}
+              className="min-h-11 rounded-xl px-3.5 py-2 font-extrabold text-sm"
+              style={{ background: ativa ? "#ffb020" : "#1f6fb5", color: ativa ? "#12185a" : "#ffffff", boxShadow: `0 4px 0 ${ativa ? "#c77d00" : "#0a0f3d"}` }}>
+              {x.nome}
+            </button>
+          );
+        })}
+      </div>
+      {/* No celular a foto rola de lado: com 640 px os alvos de 44 px não se sobrepõem. */}
+      <div className="overflow-x-auto rounded-2xl border-4 border-[#0a0f3d] bg-white">
         <div className="relative min-w-[640px]">
-          <img src={anatomia.imagem} alt={anatomia.alt} width={1600} height={680} className="block w-full h-auto" />
+          <img src={v.imagem} alt={v.alt} width={v.largura} height={v.altura} className="block w-full h-auto" />
           {anatomia.pontos.map((p, i) => {
+            if (p.vista !== v.id) return null;
             const achado = achados.includes(p.id);
             const cor = achado ? "#16a34a" : explorando && ponto === p.id ? "#ff5a36" : "#3a3ad8";
             return (
@@ -94,7 +134,7 @@ export function ControlesFoto({ foto, onAbrirPalco }) {
               <p className="mt-1.5 text-[15px] leading-normal text-slate-800">{info.texto}</p>
             </>
           ) : (
-            <p className="text-[15px] text-slate-700">Toque nos números da foto para ver o que é cada peça. Quando se sentir pronto, encare o desafio.</p>
+            <p className="text-[15px] text-slate-700">Escolha uma vista e toque nos números da foto para ver o que é cada peça. Quando se sentir pronto, encare o desafio.</p>
           )}
         </div>
       ) : (

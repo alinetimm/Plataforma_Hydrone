@@ -103,3 +103,74 @@ export function rotuloFase(trilha, id) {
   if (onde.fase === trilha.superficie) return `Fase 2 · ${onde.grupo.label}`;
   return "Fase 3 · Fundo";
 }
+
+// ── Sorteios ──
+// Funções puras: recebem o gerador de números aleatórios (`aleatorio`, como Math.random)
+// para dar para testar com uma semente fixa.
+
+/** Fisher–Yates: devolve uma cópia embaralhada da lista. */
+export function embaralhar(lista, aleatorio) {
+  const r = [...lista];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(aleatorio() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+const mesmoConjunto = (a, b) => !!a && !!b && a.length === b.length && a.every((x) => b.includes(x));
+
+/**
+ * Sorteia `n` ids distintos, evitando repetir exatamente o conjunto `anterior`
+ * (quando há ids suficientes para isso). A ordem do resultado é a ordem em que serão pedidos.
+ */
+export function sortearPontos(ids, n, anterior, aleatorio) {
+  const qtd = Math.min(n, ids.length);
+  let sorteio = embaralhar(ids, aleatorio).slice(0, qtd);
+  if (ids.length > qtd) {
+    for (let tentativa = 0; mesmoConjunto(sorteio, anterior) && tentativa < 20; tentativa++) {
+      sorteio = embaralhar(ids, aleatorio).slice(0, qtd);
+    }
+    // Garantia final: troca uma peça por outra que ficou de fora.
+    if (mesmoConjunto(sorteio, anterior)) {
+      const fora = ids.find((id) => !sorteio.includes(id));
+      sorteio = [...sorteio.slice(0, -1), fora];
+    }
+  }
+  return sorteio;
+}
+
+// ── Mini-quiz: rodadas sorteadas do banco ──
+
+/** Quantas perguntas cada rodada mostra. O validador exige bancos com pelo menos isso + 3. */
+export const PERGUNTAS_POR_RODADA = 3;
+
+/** Embaralha as 4 opções e recalcula o índice da correta. Devolve uma cópia da pergunta. */
+export function embaralharOpcoes(pergunta, aleatorio) {
+  const ordem = embaralhar(pergunta.opcoes.map((_, i) => i), aleatorio);
+  return {
+    ...pergunta,
+    opcoes: ordem.map((i) => pergunta.opcoes[i]),
+    correta: ordem.indexOf(pergunta.correta),
+  };
+}
+
+/**
+ * Sorteia uma rodada de `n` perguntas distintas do `banco`, já com as opções embaralhadas.
+ * Prioridade: perguntas que a pessoa ainda não viu (`vistas`, ids), depois as já vistas
+ * que não estavam na rodada `anterior` (ids), e só por último as da rodada anterior.
+ * Assim a rodada nunca repete exatamente o conjunto anterior (se o banco tiver mais que `n`).
+ */
+export function sortearRodada(banco, n, vistas, aleatorio, anterior = []) {
+  const jaVista = new Set(vistas);
+  const naAnterior = new Set(anterior);
+  const novas = banco.filter((p) => !jaVista.has(p.id) && !naAnterior.has(p.id));
+  const repetidas = banco.filter((p) => jaVista.has(p.id) && !naAnterior.has(p.id));
+  const daAnterior = banco.filter((p) => naAnterior.has(p.id));
+  const escolhidas = [
+    ...embaralhar(novas, aleatorio),
+    ...embaralhar(repetidas, aleatorio),
+    ...embaralhar(daAnterior, aleatorio),
+  ].slice(0, n);
+  return embaralhar(escolhidas, aleatorio).map((p) => embaralharOpcoes(p, aleatorio));
+}

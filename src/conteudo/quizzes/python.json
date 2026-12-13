@@ -31,5 +31,71 @@
       "Flask"
     ],
     "correta": 1
+  },
+  {
+    "id": "p4",
+    "pergunta": "O que len([3, 5, 7]) retorna?",
+    "opcoes": [
+      "15",
+      "7",
+      "3",
+      "[3, 5, 7]"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "p5",
+    "pergunta": "Qual é a saída de print(10 // 3)?",
+    "opcoes": [
+      "30",
+      "3.33",
+      "3",
+      "1"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "p6",
+    "pergunta": "Como abrir um arquivo e garantir que ele seja fechado no final?",
+    "opcoes": [
+      "with open(\"dados.csv\") as f:",
+      "import dados.csv",
+      "f = close(\"dados.csv\")",
+      "open(\"dados.csv\").close()"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "p7",
+    "pergunta": "Qual é o jeito certo de definir uma função?",
+    "opcoes": [
+      "def soma(a, b):",
+      "func soma(a, b):",
+      "function soma(a, b) {",
+      "soma = def(a, b)"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "p8",
+    "pergunta": "Em Python, o primeiro elemento de uma lista tem índice…",
+    "opcoes": [
+      "-1",
+      "1",
+      "0",
+      "depende da lista"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "p9",
+    "pergunta": "Para plotar um gráfico de linha simples, a biblioteca mais usada é…",
+    "opcoes": [
+      "os",
+      "Matplotlib",
+      "NumPy",
+      "venv"
+    ],
+    "correta": 1
   }
 ]

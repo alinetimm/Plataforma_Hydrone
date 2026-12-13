@@ -31,5 +31,71 @@
       "A bateria do notebook"
     ],
     "correta": 0
+  },
+  {
+    "id": "pe4",
+    "pergunta": "O que mantém a cápsula estanque?",
+    "opcoes": [
+      "O cabo umbilical",
+      "As tampas com anéis de vedação (o-rings)",
+      "A pintura azul",
+      "A fibra de carbono dos braços"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pe5",
+    "pergunta": "Para que a impressão 3D é usada no projeto?",
+    "opcoes": [
+      "Substituir os braços de fibra de carbono",
+      "Fazer suportes e peças sob medida",
+      "Vedar a cápsula sozinha",
+      "Fabricar a bateria"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pe6",
+    "pergunta": "Antes de mergulhar o veículo, que teste a cápsula precisa passar?",
+    "opcoes": [
+      "O teste de estanqueidade (vácuo)",
+      "O teste de cor do acrílico",
+      "O teste de peso das hélices",
+      "O teste de velocidade do GPS"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "pe7",
+    "pergunta": "Por que a cápsula é transparente?",
+    "opcoes": [
+      "Porque acrílico é mais forte que alumínio",
+      "Para ver a eletrônica e perceber se entrou água",
+      "Para o GPS funcionar",
+      "Para refletir a luz do sol"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "pe8",
+    "pergunta": "Qual parte une os braços, a cápsula e o trem de pouso?",
+    "opcoes": [
+      "O DVL",
+      "O cabo umbilical",
+      "A hélice",
+      "A estrutura central"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "pe9",
+    "pergunta": "O que pode acontecer se um penetrator estiver mal apertado?",
+    "opcoes": [
+      "O drone voar mais rápido",
+      "O GPS perder o sinal",
+      "Nada, é só estético",
+      "Entrar água na cápsula"
+    ],
+    "correta": 3
   }
 ]
