@@ -50,7 +50,7 @@ export default function Sobre() {
         <div className="flex-[1_1_440px] min-w-0">
           <p className="mb-3 text-sm font-semibold tracking-[0.08em] uppercase text-[#3a3ad8]">Projeto Hydrone · FINEP</p>
           <h1 className="text-[34px] sm:text-[46px] leading-[1.1] font-bold text-[#12185a]">
-            Robôs que voam, navegam e mergulham para inspecionar o mar
+            Drone híbrido aéreo-subaquático para inspeção e monitoramento ambiental offshore
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-700">
             O Hydrone desenvolve sistemas robóticos híbridos aéreo-subaquáticos para inspeção subsea e monitoramento
