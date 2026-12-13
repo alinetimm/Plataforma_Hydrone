@@ -1,5 +1,6 @@
 // Sobre nós: página pública e sóbria, conforme referencia/prototipo-sobre.dc.html.
 import { Link } from "react-router";
+import Videos from "./sobre/Videos";
 
 const NUMEROS = [
   ["2", "veículos que operam juntos"],
@@ -95,6 +96,21 @@ export default function Sobre() {
           </div>
         </div>
       </section>
+
+      {/* Do ar para a água */}
+      <section className={`${caixa} py-14`}>
+        <h2 className={`${tituloSecao} mb-6 text-[#12185a]`}>Do ar para a água</h2>
+        <figure>
+          <img src="/img/do-ar-para-a-agua.webp" width={1440} height={810} loading="lazy"
+            alt="Sequência de dez quadros de um ensaio do Hydrone no tanque de testes, do voo ao mergulho e de volta ao voo"
+            className="w-full h-auto rounded-xl block" />
+          <figcaption className="mt-3 text-[15px] text-slate-600">
+            Ensaio no tanque de testes: o Hydrone decola, pousa na água, mergulha, volta à superfície e retorna ao ponto de partida.
+          </figcaption>
+        </figure>
+      </section>
+
+      <Videos caixa={caixa} tituloSecao={tituloSecao} />
 
       {/* Grupos */}
       <section className={`${caixa} py-14`}>

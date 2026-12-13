@@ -1,6 +1,6 @@
 // Confere o conteúdo da trilha antes do build ou de um pull request.
 // Uso: npm run validar-conteudo
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lerEtapa, TIPOS, TIPOS_COM_QUIZ } from "../src/conteudo/frontmatter.js";
@@ -118,9 +118,30 @@ if (anatomia) {
   if (!Number.isInteger(qtd) || qtd < 1 || qtd > pontos.length) erro(`anatomia.json: desafio.quantidade precisa ser um inteiro entre 1 e ${pontos.length}`);
 }
 
+// Vídeos do Sobre nós (videos.json): lista que pode ficar vazia (a seção some).
+const MAX_VIDEO_MB = 25;
+const publico = (caminho) => join(raiz, "..", "..", "public", caminho);
+const videos = lerJson(join(raiz, "videos.json"));
+if (videos && !Array.isArray(videos)) erro("videos.json: precisa ser uma lista");
+for (const [i, v] of (Array.isArray(videos) ? videos : []).entries()) {
+  const onde = `videos.json, vídeo ${i + 1}`;
+  if (typeof v.titulo !== "string" || !v.titulo.trim()) erro(`${onde}: falta o título`);
+  if (v.descricao != null && typeof v.descricao !== "string") erro(`${onde}: "descricao" precisa ser texto`);
+  if (v.tipo === "arquivo") {
+    if (typeof v.arquivo !== "string" || !v.arquivo.startsWith("/")) erro(`${onde}: "arquivo" precisa ser um caminho começando com /`);
+    else if (!existsSync(publico(v.arquivo))) erro(`${onde}: o arquivo ${v.arquivo} não existe em public/`);
+    else if (statSync(publico(v.arquivo)).size > MAX_VIDEO_MB * 1024 * 1024) erro(`${onde}: ${v.arquivo} passa de ${MAX_VIDEO_MB} MB (publique no YouTube e use tipo "youtube")`);
+    if (v.poster != null && (typeof v.poster !== "string" || !existsSync(publico(v.poster)))) erro(`${onde}: o poster ${v.poster} não existe em public/`);
+  } else if (v.tipo === "youtube") {
+    if (typeof v.youtubeId !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId)) erro(`${onde}: "youtubeId" precisa ser o id de 11 caracteres do vídeo`);
+  } else {
+    erro(`${onde}: "tipo" precisa ser "arquivo" ou "youtube"`);
+  }
+}
+
 if (erros.length) {
   console.error(`Conteúdo com ${erros.length} problema(s):\n`);
   for (const e of erros) console.error(`  ✗ ${e}`);
   process.exit(1);
 }
-console.log(`Conteúdo ok: ${ids.length} etapas, ${ids.filter((id) => existsSync(join(raiz, "quizzes", `${id}.json`))).length} quizzes e ${anatomia?.pontos?.length ?? 0} pontos em ${anatomia?.vistas?.length ?? 0} vistas na foto.`);
+console.log(`Conteúdo ok: ${ids.length} etapas, ${ids.filter((id) => existsSync(join(raiz, "quizzes", `${id}.json`))).length} quizzes e ${anatomia?.pontos?.length ?? 0} pontos em ${anatomia?.vistas?.length ?? 0} vistas na foto, ${Array.isArray(videos) ? videos.length : 0} vídeo(s) no Sobre nós.`);

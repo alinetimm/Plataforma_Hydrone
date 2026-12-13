@@ -91,7 +91,7 @@ src/
     trilha/                Trilha.jsx, Mapa.jsx, BotaoFase.jsx, PainelFase.jsx,
                            MiniQuiz.jsx, FotoInterativa.jsx, Selo.jsx, regras.js, useProgresso.js
   modulos/ensaios/         planejador migrado
-  conteudo/                trilha.json, trilha/*.md, quizzes/*.json, anatomia.json, carregar.js
+  conteudo/                trilha.json, trilha/*.md, quizzes/*.json, anatomia.json, videos.json, carregar.js
 scripts/validar-conteudo.mjs
 public/img/                fotos em WebP
 .claude/settings.json      desliga a atribuição do Claude nos commits e PRs (versionar, não alterar)
@@ -161,6 +161,8 @@ Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html
 - Contraste de texto de pelo menos 4,5:1.
 
 **Sobre nós (sóbrio).** Fundo branco, Inter, títulos `#12185a`, destaque `#3a3ad8`, sem elementos de jogo. A Contrail One aparece só na marca "Plataforma Hydrone". Fotos em `public/img/`.
+- Ordem das seções: abertura, "O que desenvolvemos", "Do ar para a água" (`/img/do-ar-para-a-agua.webp`), "Veja o Hydrone em ação", "Como nos organizamos", equipe, instituições e marcos.
+- "Veja o Hydrone em ação" lê `src/conteudo/videos.json` (`titulo`, `descricao`, `tipo`) e some quando a lista está vazia. `tipo: "arquivo"` usa `arquivo` e `poster` em `public/video/`, com `<video controls playsinline preload="none">`, sem autoplay; o arquivo fica abaixo de 25 MB (comprimido com ffmpeg em 720p). Vídeo mais longo ou maior vai para o YouTube (pode ser "não listado") com `tipo: "youtube"` e `youtubeId`: aparece uma fachada com a miniatura, e o `<iframe>` do `youtube-nocookie.com` só carrega depois do clique. Uma coluna no celular, até duas no computador.
 
 **Celular.** O painel da fase desce para baixo do mapa, o menu quebra linha e todo alvo de toque tem pelo menos 44 px.
 
@@ -190,7 +192,8 @@ O validador de conteúdo confere:
 - toda etapa de tipo `leitura` ou `video` tem um banco de pelo menos 6 perguntas (e pelo menos `PERGUNTAS_POR_RODADA + 3`), sem ids repetidos, com 4 opções distintas e `correta` entre 0 e 3;
 - toda vista da anatomia tem `id`, `nome`, `imagem`, `largura`, `altura` e `alt`, e a imagem existe em `public/`;
 - todo ponto aponta para uma vista que existe e tem `x` e `y` entre 0 e 100, sem ids repetidos;
-- `desafio.quantidade` é um inteiro entre 1 e o número de pontos.
+- `desafio.quantidade` é um inteiro entre 1 e o número de pontos;
+- todo vídeo de `videos.json` tem título e tipo válido; o `arquivo` (até 25 MB) e o `poster` existem em `public/`, e o `youtubeId` tem 11 caracteres.
 
 ## Pendências de conteúdo
 
@@ -198,4 +201,5 @@ Marque como `TODO` no código e me pergunte:
 - ano de início do projeto e e-mail de contato (no Sobre nós);
 - como é o acesso ao Taiga (o texto supõe "peça ao líder do seu grupo para te adicionar");
 - 8 motores aéreos, dois em cada braço (pares coaxiais): confirmado. O número de propulsores aquáticos ("3 aquáticos", em `trilha/p_ener.md`) ainda espera confirmação;
+- o vídeo da seção "Veja o Hydrone em ação" (por enquanto `videos.json` está vazio e a seção fica escondida);
 - a playlist de ROS 2 (Minicurso ROS2, de Ricardo Grando) não diz qual versão usa; o texto já orienta trocar a distro por `jazzy`.

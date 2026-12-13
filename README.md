@@ -56,13 +56,13 @@ Detalhes do módulo Ensaios (Drive, Agenda, teste de vácuo, schema dos experime
 
 ## Editar a trilha
 
-Os textos ficam em `src/conteudo/`: `trilha.json` define fases, etapas e mensagens, cada etapa tem um `trilha/<id>.md` e cada quiz um `quizzes/<id>.json`, que é um banco de perguntas: cada rodada sorteia 3 delas e embaralha as opções. A foto interativa fica em `anatomia.json` (vistas, pontos de cada vista e quantas peças o desafio sorteia). Para mudar a trilha, edite esses arquivos, rode o validador e abra um pull request:
+Os textos ficam em `src/conteudo/`: `trilha.json` define fases, etapas e mensagens, cada etapa tem um `trilha/<id>.md` e cada quiz um `quizzes/<id>.json`, que é um banco de perguntas: cada rodada sorteia 3 delas e embaralha as opções. A foto interativa fica em `anatomia.json` (vistas, pontos de cada vista e quantas peças o desafio sorteia), e os vídeos do Sobre nós em `videos.json` (a seção some quando a lista está vazia). Para mudar a trilha, edite esses arquivos, rode o validador e abra um pull request:
 
 ```bash
 npm run validar-conteudo
 ```
 
-Ele confere se toda etapa tem o seu `.md`, se cada banco de quiz tem pelo menos 6 perguntas, sem ids repetidos, com 4 opções diferentes e `correta` entre 0 e 3, se as vistas da foto têm imagem e tamanho, se os pontos estão entre 0 e 100 numa vista que existe e se a quantidade do desafio cabe no número de pontos.
+Ele confere se toda etapa tem o seu `.md`, se cada banco de quiz tem pelo menos 6 perguntas, sem ids repetidos, com 4 opções diferentes e `correta` entre 0 e 3, se as vistas da foto têm imagem e tamanho, se os pontos estão entre 0 e 100 numa vista que existe se a quantidade do desafio cabe no número de pontos e se os vídeos de `videos.json` existem em `public/` (até 25 MB) ou têm um id do YouTube válido.
 
 Se mexer no sorteio das rodadas (`src/paginas/trilha/regras.js`), rode também `npm run testar-sorteio`, que sorteia mil rodadas por banco com semente fixa.
 
