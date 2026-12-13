@@ -6,7 +6,7 @@
       "imagem": "/img/anatomia/geral.webp",
       "largura": 1098,
       "altura": 739,
-      "alt": "Hydrone visto de frente sobre fundo branco, com braços, cápsula, estrutura central, sensores e trem de pouso"
+      "alt": "Hydrone visto de frente sobre fundo branco, com braços, cápsula, estrutura central e trem de pouso"
     },
     {
       "id": "capsula",
@@ -15,6 +15,14 @@
       "largura": 1185,
       "altura": 960,
       "alt": "Detalhe da cápsula estanque de acrílico, com a eletrônica embarcada aparecendo por dentro"
+    },
+    {
+      "id": "baixo",
+      "nome": "Parte de baixo",
+      "imagem": "/img/anatomia/baixo.webp",
+      "largura": 1317,
+      "altura": 942,
+      "alt": "Detalhe da parte de baixo do Hydrone, com o sonar, o propulsor aquático e o DVL entre as pernas do trem de pouso"
     },
     {
       "id": "campo-frente",
@@ -51,20 +59,12 @@
       "texto": "Peça que une os braços, a cápsula e o trem de pouso. É por ela que passam os esforços de todo o veículo."
     },
     {
-      "id": "ping",
-      "nome": "Sonar Ping 1D",
+      "id": "pouso",
+      "nome": "Trem de pouso",
       "vista": "geral",
-      "x": 49.7,
-      "y": 49.8,
-      "texto": "Ecobatímetro de feixe único da Blue Robotics. Mede a distância até o fundo ou até um obstáculo embaixo d'água, até cerca de 100 m."
-    },
-    {
-      "id": "dvl",
-      "nome": "DVL A50",
-      "vista": "geral",
-      "x": 43.3,
-      "y": 66.8,
-      "texto": "Doppler Velocity Log da Water Linked. Com quatro feixes acústicos, mede a velocidade do veículo em relação ao fundo, de 5 cm a 50 m de altura, e ajuda a navegar sem GPS."
+      "x": 29.5,
+      "y": 72.5,
+      "texto": "Pernas que sustentam o veículo no solo e protegem a parte de baixo no pouso."
     },
     {
       "id": "controladoras",
@@ -107,6 +107,30 @@
       "texto": "Bateria LiPo que alimenta motores e eletrônica. Os conectores XT-60 e XT-90 evitam ligar invertido."
     },
     {
+      "id": "ping",
+      "nome": "Sonar Ping 1D",
+      "vista": "baixo",
+      "x": 49.4,
+      "y": 26.3,
+      "texto": "Ecobatímetro de feixe único da Blue Robotics. Mede a distância até o fundo ou até um obstáculo embaixo d'água, até cerca de 100 m."
+    },
+    {
+      "id": "thruster",
+      "nome": "Propulsão aquática",
+      "vista": "baixo",
+      "x": 51.6,
+      "y": 41.2,
+      "texto": "Propulsores (thrusters) que movem o Hydrone embaixo d'água. Os ESCs deles são bidirecionais, para girar nos dois sentidos."
+    },
+    {
+      "id": "dvl",
+      "nome": "DVL A50",
+      "vista": "baixo",
+      "x": 33.4,
+      "y": 66.3,
+      "texto": "Doppler Velocity Log da Water Linked. Com quatro feixes acústicos, mede a velocidade do veículo em relação ao fundo, de 5 cm a 50 m de altura, e ajuda a navegar sem GPS."
+    },
+    {
       "id": "gps",
       "nome": "GPS",
       "vista": "campo-frente",
@@ -115,28 +139,12 @@
       "texto": "Receptor de posição por satélite, no alto do veículo. Funciona no ar e na superfície; embaixo d'água o sinal não chega."
     },
     {
-      "id": "thruster",
-      "nome": "Propulsão aquática",
-      "vista": "campo-frente",
-      "x": 52.2,
-      "y": 72.7,
-      "texto": "Propulsores (thrusters) que movem o Hydrone embaixo d'água. Os ESCs deles são bidirecionais, para girar nos dois sentidos."
-    },
-    {
       "id": "umbilical",
       "nome": "Cabo umbilical",
       "vista": "campo-frente",
       "x": 78.3,
       "y": 68.2,
       "texto": "Cabo de comunicação e energia entre o veículo e a superfície durante os testes."
-    },
-    {
-      "id": "pouso",
-      "nome": "Trem de pouso",
-      "vista": "campo-frente",
-      "x": 30.1,
-      "y": 75.6,
-      "texto": "Pernas que sustentam o veículo no solo e protegem a parte de baixo no pouso."
     },
     {
       "id": "motores",
