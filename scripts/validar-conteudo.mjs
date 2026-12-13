@@ -80,23 +80,35 @@ for (const pasta of ["trilha", "quizzes"]) {
   }
 }
 
-// Foto interativa.
+// Foto interativa: vistas, pontos e desafio sorteado.
 const anatomia = lerJson(join(raiz, "anatomia.json"));
 if (anatomia) {
-  if (!anatomia.imagem) erro("anatomia.json: falta imagem");
-  else if (!existsSync(join(raiz, "..", "..", "public", anatomia.imagem))) erro(`anatomia.json: a imagem ${anatomia.imagem} não existe em public/`);
-  if (!anatomia.alt) erro("anatomia.json: falta alt (texto alternativo da imagem)");
+  const vistas = Array.isArray(anatomia.vistas) ? anatomia.vistas : [];
+  if (!vistas.length) erro("anatomia.json: falta a lista vistas");
+  for (const v of vistas) {
+    const onde = `anatomia.json, vista ${JSON.stringify(v.id)}`;
+    for (const campo of ["id", "nome", "imagem", "alt"]) if (typeof v[campo] !== "string" || !v[campo].trim()) erro(`${onde}: falta ${campo}`);
+    for (const campo of ["largura", "altura"]) if (!Number.isInteger(v[campo]) || v[campo] <= 0) erro(`${onde}: ${campo} precisa ser um inteiro positivo`);
+    if (v.imagem && !existsSync(join(raiz, "..", "..", "public", v.imagem))) erro(`${onde}: a imagem ${v.imagem} não existe em public/`);
+  }
+  const idsVistas = vistas.map((v) => v.id);
+  if (new Set(idsVistas).size !== idsVistas.length) erro("anatomia.json: ids de vista repetidos");
+
   const pontos = Array.isArray(anatomia.pontos) ? anatomia.pontos : [];
   if (!pontos.length) erro("anatomia.json: nenhum ponto");
   for (const p of pontos) {
+    const onde = `anatomia.json, ponto ${JSON.stringify(p.id)}`;
+    if (!p.id || !p.nome || !p.texto) erro(`${onde}: falta id, nome ou texto`);
+    if (!idsVistas.includes(p.vista)) erro(`${onde}: a vista "${p.vista}" não existe`);
     for (const eixo of ["x", "y"]) {
-      if (typeof p[eixo] !== "number" || p[eixo] < 0 || p[eixo] > 100) erro(`anatomia.json, ponto "${p.id}": ${eixo} precisa estar entre 0 e 100`);
+      if (typeof p[eixo] !== "number" || p[eixo] < 0 || p[eixo] > 100) erro(`${onde}: ${eixo} precisa estar entre 0 e 100`);
     }
-    if (!p.id || !p.nome || !p.texto) erro(`anatomia.json: ponto ${JSON.stringify(p.id)} sem id, nome ou texto`);
   }
   const idsPontos = pontos.map((p) => p.id);
-  if (!Array.isArray(anatomia.desafio) || !anatomia.desafio.length) erro("anatomia.json: falta a lista desafio");
-  for (const alvo of anatomia.desafio || []) if (!idsPontos.includes(alvo)) erro(`anatomia.json: o desafio pede "${alvo}", que não é um ponto`);
+  for (const id of new Set(idsPontos.filter((id, i) => idsPontos.indexOf(id) !== i))) erro(`anatomia.json: o ponto "${id}" aparece mais de uma vez`);
+
+  const qtd = anatomia.desafio?.quantidade;
+  if (!Number.isInteger(qtd) || qtd < 1 || qtd > pontos.length) erro(`anatomia.json: desafio.quantidade precisa ser um inteiro entre 1 e ${pontos.length}`);
 }
 
 if (erros.length) {
@@ -104,4 +116,4 @@ if (erros.length) {
   for (const e of erros) console.error(`  ✗ ${e}`);
   process.exit(1);
 }
-console.log(`Conteúdo ok: ${ids.length} etapas, ${ids.filter((id) => existsSync(join(raiz, "quizzes", `${id}.json`))).length} quizzes e ${anatomia?.pontos?.length ?? 0} pontos na foto.`);
+console.log(`Conteúdo ok: ${ids.length} etapas, ${ids.filter((id) => existsSync(join(raiz, "quizzes", `${id}.json`))).length} quizzes e ${anatomia?.pontos?.length ?? 0} pontos em ${anatomia?.vistas?.length ?? 0} vistas na foto.`);

@@ -133,10 +133,12 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 - Etapa concluída mostra "Fase concluída com N estrelas" e o botão "Refazer quiz". Refazer zera as tentativas e guarda a melhor nota.
 
 **Foto interativa.**
-- Os pontos ficam em coordenadas percentuais (`x`, `y`) sobre a imagem, como botões de 44 px.
-- Modo Explorar: tocar num ponto mostra nome e explicação no painel.
-- Modo Desafio: pede as peças de `desafio` em ordem, sem mostrar nomes nos pontos. Acertar pinta o ponto de verde. Errar mostra "Aí é: <nome>. Tenta de novo!". Estrelas por erros: 0 dá 3, até 2 dá 2, mais que isso dá 1.
-- No computador, a foto abre grande no lugar do mapa, com o botão "Voltar ao mapa".
+- `anatomia.json` tem `vistas` (`id`, `nome`, `imagem`, `largura`, `altura`, `alt`), `pontos` (`id`, `nome`, `vista`, `x`, `y`, `texto`) e `desafio: { quantidade }`. Nenhum id de ponto fica no código.
+- Acima da foto, um botão por vista (44 px, `aria-pressed`, quebra linha no celular). Só aparecem os pontos da vista ativa, e a foto usa `largura` e `altura` da vista.
+- Os pontos ficam em coordenadas percentuais (`x`, `y`) sobre a imagem, como botões de 44 px, numerados de forma global (1 a N, na ordem do JSON).
+- Modo Explorar: tocar num ponto mostra nome e explicação no painel. Trocar de vista limpa o ponto selecionado.
+- Modo Desafio: cada vez que começa, sorteia `desafio.quantidade` pontos distintos entre todas as vistas (Fisher–Yates em `regras.js`), sem repetir exatamente o conjunto da vez anterior, e pede um por vez, sem mostrar nomes nos pontos. A foto troca sozinha para a vista da peça pedida. Acertar pinta o ponto de verde. Errar mostra "Aí é: <nome>. Tenta de novo!". Estrelas por erros: 0 dá 3, até 2 dá 2, mais que isso dá 1.
+- No computador, a foto abre grande no lugar do mapa, com o botão "Voltar ao mapa". No celular, fica no painel e rola de lado (largura mínima de 640 px) para os alvos de 44 px não se sobreporem.
 
 **Placar (HUD).** No cabeçalho: total de estrelas e de selos. No topo da trilha: barra "N de M fases" do caminho atual (base, grupo escolhido e final).
 
@@ -185,13 +187,14 @@ Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html
 O validador de conteúdo confere:
 - toda etapa de `trilha.json` tem o seu `.md`;
 - toda etapa de tipo `leitura` ou `video` tem quiz com 3 perguntas, 4 opções cada e `correta` entre 0 e 3;
-- os pontos da anatomia estão entre 0 e 100;
-- os ids do `desafio` existem.
+- toda vista da anatomia tem `id`, `nome`, `imagem`, `largura`, `altura` e `alt`, e a imagem existe em `public/`;
+- todo ponto aponta para uma vista que existe e tem `x` e `y` entre 0 e 100, sem ids repetidos;
+- `desafio.quantidade` é um inteiro entre 1 e o número de pontos.
 
 ## Pendências de conteúdo
 
 Marque como `TODO` no código e me pergunte:
 - ano de início do projeto e e-mail de contato (no Sobre nós);
 - como é o acesso ao Taiga (o texto supõe "peça ao líder do seu grupo para te adicionar");
-- confirmar "8 motores aéreos e 3 aquáticos" e a posição do ponto "Cabos da bateria" na foto;
+- 8 motores aéreos, dois em cada braço (pares coaxiais): confirmado. O número de propulsores aquáticos ("3 aquáticos", em `trilha/p_ener.md`) ainda espera confirmação;
 - a playlist de ROS 2 (Minicurso ROS2, de Ricardo Grando) não diz qual versão usa; o texto já orienta trocar a distro por `jazzy`.

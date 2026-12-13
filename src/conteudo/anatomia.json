@@ -1,67 +1,161 @@
 {
-  "imagem": "/img/anatomia_hydrone.webp",
-  "alt": "Hydrone na bancada do laboratório, com a cápsula de acrílico, os braços de fibra de carbono e o cabo umbilical",
-  "pontos": [
+  "vistas": [
+    {
+      "id": "geral",
+      "nome": "Visão geral",
+      "imagem": "/img/anatomia/geral.webp",
+      "largura": 1098,
+      "altura": 739,
+      "alt": "Hydrone visto de frente sobre fundo branco, com braços, cápsula, estrutura central, sensores e trem de pouso"
+    },
     {
       "id": "capsula",
-      "nome": "Cápsula de acrílico",
-      "x": 43.6,
-      "y": 14.1,
-      "texto": "Tubo de acrílico com tampas de alumínio que guarda a eletrônica de forma estanque."
+      "nome": "Cápsula de perto",
+      "imagem": "/img/anatomia/capsula.webp",
+      "largura": 1185,
+      "altura": 960,
+      "alt": "Detalhe da cápsula estanque de acrílico, com a eletrônica embarcada aparecendo por dentro"
     },
     {
-      "id": "penetr",
-      "nome": "Penetrators",
-      "x": 61.7,
-      "y": 18.3,
-      "texto": "Componentes de vedação que deixam os cabos passarem pela tampa sem deixar a água entrar."
+      "id": "campo-frente",
+      "nome": "Em campo, de frente",
+      "imagem": "/img/anatomia/campo-frente.webp",
+      "largura": 648,
+      "altura": 413,
+      "alt": "Hydrone sobre um tapete azul em área aberta, com o cabo umbilical amarelo enrolado ao lado"
     },
     {
-      "id": "plate",
-      "nome": "Plate",
-      "x": 50,
-      "y": 35.2,
-      "texto": "Base estrutural que acomoda e fixa a eletrônica embarcada."
+      "id": "campo-lado",
+      "nome": "Em campo, com hélices",
+      "imagem": "/img/anatomia/campo-lado.webp",
+      "largura": 600,
+      "altura": 347,
+      "alt": "Hydrone na grama com as hélices montadas nos motores coaxiais"
+    }
+  ],
+  "pontos": [
+    {
+      "id": "bracos",
+      "nome": "Braços",
+      "vista": "geral",
+      "x": 24.2,
+      "y": 26.0,
+      "texto": "Tubos de fibra de carbono, leves e rígidos, que levam os motores aéreos nas pontas."
     },
     {
-      "id": "potencia",
-      "nome": "Cabos da bateria",
-      "x": 63.8,
-      "y": 36.6,
-      "texto": "Levam a energia da bateria LiPo para a distribuição. Conectores XT-60 e XT-90 evitam ligar invertido."
+      "id": "estrutura",
+      "nome": "Estrutura central",
+      "vista": "geral",
+      "x": 51.4,
+      "y": 30.9,
+      "texto": "Peça que une os braços, a cápsula e o trem de pouso. É por ela que passam os esforços de todo o veículo."
     },
     {
-      "id": "frame",
-      "nome": "Frame",
-      "x": 28,
-      "y": 55.5,
-      "texto": "Chassi do drone em fibra de carbono, leve e rígido. Os braços levam os motores nas pontas."
+      "id": "ping",
+      "nome": "Sonar Ping 1D",
+      "vista": "geral",
+      "x": 49.7,
+      "y": 49.8,
+      "texto": "Ecobatímetro de feixe único da Blue Robotics. Mede a distância até o fundo ou até um obstáculo embaixo d'água, até cerca de 100 m."
     },
     {
-      "id": "umbil",
+      "id": "dvl",
+      "nome": "DVL A50",
+      "vista": "geral",
+      "x": 43.3,
+      "y": 66.8,
+      "texto": "Doppler Velocity Log da Water Linked. Com quatro feixes acústicos, mede a velocidade do veículo em relação ao fundo, de 5 cm a 50 m de altura, e ajuda a navegar sem GPS."
+    },
+    {
+      "id": "controladoras",
+      "nome": "Controladoras de voo",
+      "vista": "capsula",
+      "x": 34.8,
+      "y": 22.2,
+      "texto": "Pixhawks com ArduPilot, dentro da cápsula: o ArduCopter cuida do voo e o ArduSub da operação na água."
+    },
+    {
+      "id": "capsula",
+      "nome": "Cápsula estanque",
+      "vista": "capsula",
+      "x": 45.4,
+      "y": 28.1,
+      "texto": "Tubo de acrílico com tampas de alumínio que mantém a eletrônica seca. Os cabos entram por penetrators vedados."
+    },
+    {
+      "id": "rpi",
+      "nome": "Raspberry Pi 5",
+      "vista": "capsula",
+      "x": 65.1,
+      "y": 32.2,
+      "texto": "Computador de bordo. Roda o software de alto nível, como o ROS 2, e conversa com as controladoras por MAVLink."
+    },
+    {
+      "id": "rangefinder",
+      "nome": "Rangefinder",
+      "vista": "capsula",
+      "x": 79.3,
+      "y": 41.8,
+      "texto": "Sensor de distância que mede a altura do veículo até a superfície abaixo dele. Ajuda no voo baixo e no pouso."
+    },
+    {
+      "id": "bateria",
+      "nome": "Bateria",
+      "vista": "capsula",
+      "x": 51.8,
+      "y": 48.1,
+      "texto": "Bateria LiPo que alimenta motores e eletrônica. Os conectores XT-60 e XT-90 evitam ligar invertido."
+    },
+    {
+      "id": "gps",
+      "nome": "GPS",
+      "vista": "campo-frente",
+      "x": 41.8,
+      "y": 12.5,
+      "texto": "Receptor de posição por satélite, no alto do veículo. Funciona no ar e na superfície; embaixo d'água o sinal não chega."
+    },
+    {
+      "id": "thruster",
+      "nome": "Propulsão aquática",
+      "vista": "campo-frente",
+      "x": 52.2,
+      "y": 72.7,
+      "texto": "Propulsores (thrusters) que movem o Hydrone embaixo d'água. Os ESCs deles são bidirecionais, para girar nos dois sentidos."
+    },
+    {
+      "id": "umbilical",
       "nome": "Cabo umbilical",
-      "x": 50,
-      "y": 53.5,
-      "texto": "Conexão física de comunicação e energia entre o veículo submerso e a superfície."
-    },
-    {
-      "id": "motor",
-      "nome": "Motor brushless",
-      "x": 7.4,
-      "y": 77.5,
-      "texto": "Propulsor sem escovas, eficiente e com alta relação peso-potência. O Hydrone tem 8 motores aéreos e 3 aquáticos."
+      "vista": "campo-frente",
+      "x": 78.3,
+      "y": 68.2,
+      "texto": "Cabo de comunicação e energia entre o veículo e a superfície durante os testes."
     },
     {
       "id": "pouso",
       "nome": "Trem de pouso",
-      "x": 39.4,
-      "y": 88.7,
-      "texto": "Pernas que sustentam o veículo no solo e protegem a cápsula no pouso."
+      "vista": "campo-frente",
+      "x": 30.1,
+      "y": 75.6,
+      "texto": "Pernas que sustentam o veículo no solo e protegem a parte de baixo no pouso."
+    },
+    {
+      "id": "motores",
+      "nome": "Motores aéreos",
+      "vista": "campo-lado",
+      "x": 29.4,
+      "y": 59.5,
+      "texto": "Oito motores brushless, dois em cada braço, em pares coaxiais: um em cima e outro embaixo."
+    },
+    {
+      "id": "helices",
+      "nome": "Hélices",
+      "vista": "campo-lado",
+      "x": 90.6,
+      "y": 40.5,
+      "texto": "Hélices dos motores aéreos. Antes de cada voo, confira se estão bem presas e sem trincas."
     }
   ],
-  "desafio": [
-    "penetr",
-    "capsula",
-    "umbil"
-  ]
+  "desafio": {
+    "quantidade": 3
+  }
 }

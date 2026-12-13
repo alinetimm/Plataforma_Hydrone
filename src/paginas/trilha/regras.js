@@ -103,3 +103,39 @@ export function rotuloFase(trilha, id) {
   if (onde.fase === trilha.superficie) return `Fase 2 · ${onde.grupo.label}`;
   return "Fase 3 · Fundo";
 }
+
+// ── Sorteios ──
+// Funções puras: recebem o gerador de números aleatórios (`aleatorio`, como Math.random)
+// para dar para testar com uma semente fixa.
+
+/** Fisher–Yates: devolve uma cópia embaralhada da lista. */
+export function embaralhar(lista, aleatorio) {
+  const r = [...lista];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(aleatorio() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+const mesmoConjunto = (a, b) => !!a && !!b && a.length === b.length && a.every((x) => b.includes(x));
+
+/**
+ * Sorteia `n` ids distintos, evitando repetir exatamente o conjunto `anterior`
+ * (quando há ids suficientes para isso). A ordem do resultado é a ordem em que serão pedidos.
+ */
+export function sortearPontos(ids, n, anterior, aleatorio) {
+  const qtd = Math.min(n, ids.length);
+  let sorteio = embaralhar(ids, aleatorio).slice(0, qtd);
+  if (ids.length > qtd) {
+    for (let tentativa = 0; mesmoConjunto(sorteio, anterior) && tentativa < 20; tentativa++) {
+      sorteio = embaralhar(ids, aleatorio).slice(0, qtd);
+    }
+    // Garantia final: troca uma peça por outra que ficou de fora.
+    if (mesmoConjunto(sorteio, anterior)) {
+      const fora = ids.find((id) => !sorteio.includes(id));
+      sorteio = [...sorteio.slice(0, -1), fora];
+    }
+  }
+  return sorteio;
+}
