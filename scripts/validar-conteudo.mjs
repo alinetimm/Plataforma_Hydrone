@@ -4,6 +4,10 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lerEtapa, TIPOS, TIPOS_COM_QUIZ } from "../src/conteudo/frontmatter.js";
+import { PERGUNTAS_POR_RODADA } from "../src/paginas/trilha/regras.js";
+
+// Cada quiz é um banco: cada rodada sorteia PERGUNTAS_POR_RODADA perguntas dele.
+const MINIMO_NO_BANCO = Math.max(6, PERGUNTAS_POR_RODADA + 3);
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "conteudo");
 const erros = [];
@@ -58,13 +62,16 @@ for (const id of ids) {
   if (!existsSync(caminhoQuiz)) { erro(`quizzes/${id}.json não existe (etapa de ${etapa.tipo} precisa de quiz)`); continue; }
   const quiz = lerJson(caminhoQuiz);
   if (!quiz) continue;
-  if (!Array.isArray(quiz) || quiz.length !== 3) { erro(`quizzes/${id}.json: precisa ter 3 perguntas`); continue; }
+  if (!Array.isArray(quiz)) { erro(`quizzes/${id}.json: precisa ser uma lista de perguntas`); continue; }
+  if (quiz.length < MINIMO_NO_BANCO) erro(`quizzes/${id}.json: o banco tem ${quiz.length} perguntas, precisa de pelo menos ${MINIMO_NO_BANCO}`);
   quiz.forEach((p, i) => {
-    const onde = `quizzes/${id}.json, pergunta ${i + 1}`;
+    const onde = `quizzes/${id}.json, pergunta ${i + 1}${p?.id ? ` (${p.id})` : ""}`;
     if (!p.id) erro(`${onde}: falta id`);
     if (!p.pergunta) erro(`${onde}: falta o texto da pergunta`);
     if (!Array.isArray(p.opcoes) || p.opcoes.length !== 4 || p.opcoes.some((o) => typeof o !== "string" || !o.trim())) {
       erro(`${onde}: precisa de 4 opções preenchidas`);
+    } else if (new Set(p.opcoes.map((o) => o.trim().toLowerCase())).size !== 4) {
+      erro(`${onde}: as 4 opções precisam ser diferentes`);
     }
     if (!Number.isInteger(p.correta) || p.correta < 0 || p.correta > 3) erro(`${onde}: "correta" precisa ser 0, 1, 2 ou 3`);
   });

@@ -31,5 +31,71 @@
       "Criar outra tarefa igual, por garantia"
     ],
     "correta": 2
+  },
+  {
+    "id": "t4",
+    "pergunta": "Onde fica o Taiga do projeto?",
+    "opcoes": [
+      "github.com",
+      "drive.google.com",
+      "taigac3.furg.br",
+      "trello.com"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "t5",
+    "pergunta": "Como você entra no projeto do Hydrone no Taiga?",
+    "opcoes": [
+      "Manda um e-mail para a FINEP",
+      "Não precisa, o projeto é aberto para qualquer pessoa",
+      "Cria sua conta no Taiga da FURG e a Aline te adiciona ao projeto",
+      "Pede a senha de um colega emprestada"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "t6",
+    "pergunta": "Com que frequência você deve atualizar suas tarefas no Taiga?",
+    "opcoes": [
+      "Pelo menos uma vez por semana",
+      "Só no fim do semestre",
+      "Só quando o líder cobrar",
+      "Nunca, o Taiga se atualiza sozinho"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "t7",
+    "pergunta": "Você achou um bug no código. Onde registrar no Taiga?",
+    "opcoes": [
+      "Na Wiki",
+      "Numa issue",
+      "No nome do sprint",
+      "No seu perfil"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "t8",
+    "pergunta": "Como chamar um colega num comentário do Taiga?",
+    "opcoes": [
+      "Mudando a cor do cartão",
+      "Apagando o comentário dele",
+      "Escrevendo tudo em maiúsculas",
+      "Marcando o nome dele com @"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "t9",
+    "pergunta": "Para que serve a Wiki do projeto no Taiga?",
+    "opcoes": [
+      "Conversar em tempo real",
+      "Guardar a documentação do projeto",
+      "Fazer deploy do código",
+      "Guardar senhas"
+    ],
+    "correta": 1
   }
 ]

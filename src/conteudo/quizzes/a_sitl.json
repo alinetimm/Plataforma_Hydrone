@@ -31,5 +31,71 @@
       "Não precisa testar"
     ],
     "correta": 0
+  },
+  {
+    "id": "as4",
+    "pergunta": "O que é MAVLink?",
+    "opcoes": [
+      "Um protocolo de mensagens entre veículo, estação de solo e computador de bordo",
+      "Uma linguagem de programação",
+      "Um simulador 3D",
+      "Um tipo de bateria"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "as5",
+    "pergunta": "No pymavlink, como você começa a conversar com o veículo?",
+    "opcoes": [
+      "Cria um launch file",
+      "Desliga o GPS",
+      "Compila o firmware",
+      "Abre a conexão com mavutil.mavlink_connection e espera o heartbeat"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "as6",
+    "pergunta": "O que é o heartbeat no MAVLink?",
+    "opcoes": [
+      "O sinal do GPS",
+      "Um alarme de bateria fraca",
+      "O batimento cardíaco do piloto",
+      "Uma mensagem periódica que mostra que o sistema está vivo"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "as7",
+    "pergunta": "Qual modo do ArduCopter segura a posição usando o GPS?",
+    "opcoes": [
+      "Loiter",
+      "Stabilize",
+      "Acro",
+      "AltHold"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "as8",
+    "pergunta": "Para que serve o mavlink-router?",
+    "opcoes": [
+      "Distribuir a conexão MAVLink para vários programas ao mesmo tempo",
+      "Desenhar rotas no mapa",
+      "Atualizar o firmware",
+      "Medir a profundidade"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "as9",
+    "pergunta": "Qual simulador desenvolvido na FURG está sendo integrado ao Hydrone?",
+    "opcoes": [
+      "Webots",
+      "AirSim",
+      "CARLA",
+      "BiguaSim"
+    ],
+    "correta": 3
   }
 ]

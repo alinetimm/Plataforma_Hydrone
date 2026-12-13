@@ -31,5 +31,71 @@
       "Usar o mesmo modelo em duas tarefas sem retreinar"
     ],
     "correta": 1
+  },
+  {
+    "id": "id4",
+    "pergunta": "Para que serve o conjunto de validação?",
+    "opcoes": [
+      "Treinar o modelo",
+      "Ajustar hiperparâmetros e perceber overfitting sem tocar no teste",
+      "Guardar as imagens ruins",
+      "Aumentar o dataset"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "id5",
+    "pergunta": "O que é overfitting?",
+    "opcoes": [
+      "O modelo decora o treino e vai mal em dados novos",
+      "A GPU esquenta",
+      "O modelo roda rápido demais",
+      "O dataset tem imagens demais"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "id6",
+    "pergunta": "O que o IoU mede?",
+    "opcoes": [
+      "A taxa de aprendizado",
+      "O tamanho do modelo",
+      "A velocidade de inferência",
+      "A sobreposição entre a caixa (ou máscara) prevista e a real"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "id7",
+    "pergunta": "O que é data augmentation?",
+    "opcoes": [
+      "Apagar imagens repetidas",
+      "Comprar mais GPUs",
+      "Criar variações das imagens de treino (rotação, brilho, ruído) para generalizar melhor",
+      "Treinar por mais épocas"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "id8",
+    "pergunta": "Recall alto quer dizer que o modelo…",
+    "opcoes": [
+      "Roda em tempo real",
+      "Quase nunca dá falso positivo",
+      "Encontra a maioria dos objetos que existem na imagem",
+      "Precisa de poucas imagens"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "id9",
+    "pergunta": "Qual framework de deep learning o grupo usa?",
+    "opcoes": [
+      "LaTeX",
+      "PyTorch",
+      "Excel",
+      "ROS 2"
+    ],
+    "correta": 1
   }
 ]

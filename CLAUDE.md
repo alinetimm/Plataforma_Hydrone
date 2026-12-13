@@ -125,12 +125,13 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 - A próxima etapa disponível ganha o balão "Começar".
 
 **Mini-quiz.**
-- São 3 perguntas com 4 opções. O aviso `mensagens.avisoQuiz` fica sempre visível no topo.
-- "Conferir respostas" com pergunta em branco mostra `mensagens.faltando` e não conta tentativa.
+- Cada `quizzes/<id>.json` é um banco de perguntas (hoje, 9). Cada rodada mostra `PERGUNTAS_POR_RODADA` (3, em `regras.js`), sorteadas por `sortearRodada`: dá preferência às que a pessoa ainda não viu naquela etapa, nesta sessão, e nunca repete exatamente o conjunto da rodada anterior. A ordem das 4 opções é embaralhada a cada rodada (`embaralharOpcoes`), com o índice da correta recalculado. O aviso `mensagens.avisoQuiz` fica sempre visível no topo.
+- "Conferir respostas" com pergunta em branco mostra `mensagens.faltando` e não conta tentativa. Cada "Conferir" com tudo respondido conta uma tentativa.
 - Só passa quem acerta todas. Depois de conferir, a opção escolhida fica verde se está certa e vermelha se está errada. A resposta certa nunca é revelada.
-- Ao errar, mostra `mensagens.erro[(tentativa - 1) % 3]`. Trocar qualquer resposta limpa as marcações.
+- Ao errar, as opções da rodada travam, aparece `mensagens.erro[(tentativa - 1) % 3]` e o botão "Tentar de novo", que abre uma rodada nova, com outras perguntas.
 - Ao passar, mostra `mensagens.acerto[...]`, registra as estrelas (3 na 1ª tentativa, 2 na 2ª, 1 depois disso) e aparece o botão "Próxima fase".
-- Etapa concluída mostra "Fase concluída com N estrelas" e o botão "Refazer quiz". Refazer zera as tentativas e guarda a melhor nota.
+- Etapa concluída mostra "Fase concluída com N estrelas" e o botão "Refazer quiz". Refazer zera as tentativas, guarda a melhor nota e começa com uma rodada nova.
+- `npm run testar-sorteio` roda o sorteio mil vezes por banco, com semente fixa.
 
 **Foto interativa.**
 - `anatomia.json` tem `vistas` (`id`, `nome`, `imagem`, `largura`, `altura`, `alt`), `pontos` (`id`, `nome`, `vista`, `x`, `y`, `texto`) e `desafio: { quantidade }`. Nenhum id de ponto fica no código.
@@ -186,7 +187,7 @@ Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html
 
 O validador de conteúdo confere:
 - toda etapa de `trilha.json` tem o seu `.md`;
-- toda etapa de tipo `leitura` ou `video` tem quiz com 3 perguntas, 4 opções cada e `correta` entre 0 e 3;
+- toda etapa de tipo `leitura` ou `video` tem um banco de pelo menos 6 perguntas (e pelo menos `PERGUNTAS_POR_RODADA + 3`), sem ids repetidos, com 4 opções distintas e `correta` entre 0 e 3;
 - toda vista da anatomia tem `id`, `nome`, `imagem`, `largura`, `altura` e `alt`, e a imagem existe em `public/`;
 - todo ponto aponta para uma vista que existe e tem `x` e `y` entre 0 e 100, sem ids repetidos;
 - `desafio.quantidade` é um inteiro entre 1 e o número de pontos.

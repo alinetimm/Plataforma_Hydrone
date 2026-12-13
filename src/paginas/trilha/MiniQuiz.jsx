@@ -1,36 +1,59 @@
-// Mini-quiz: 3 perguntas de 4 opções. Só passa quem acerta todas.
-// - Pergunta em branco: mostra `faltando` e não conta tentativa.
-// - Depois de conferir, a opção escolhida fica verde (certa) ou vermelha (errada); a certa nunca é revelada.
-// - Trocar qualquer resposta limpa as marcações.
-// - Estrelas: 3 na 1ª tentativa, 2 na 2ª, 1 depois. Refazer zera as tentativas e guarda a melhor nota.
-import { useState } from "react";
-import { estrelasDoQuiz } from "./regras";
+// Mini-quiz: cada quizzes/<id>.json é um banco; cada rodada mostra PERGUNTAS_POR_RODADA delas, sorteadas.
+// - O sorteio prefere perguntas ainda não vistas nesta etapa, nesta sessão, e nunca repete o conjunto
+//   da rodada anterior. A ordem das 4 opções é embaralhada a cada rodada (regras.js).
+// - Só passa quem acerta todas. Pergunta em branco: mostra `faltando` e não conta tentativa.
+// - Cada "Conferir" com tudo respondido conta uma tentativa. Com erro, as opções da rodada travam:
+//   a escolhida fica verde (certa) ou vermelha (errada), a certa nunca é revelada, e o botão
+//   "Tentar de novo" abre uma rodada nova, com outras perguntas.
+// - Estrelas: 3 na 1ª tentativa, 2 na 2ª, 1 depois. "Refazer quiz" zera as tentativas, guarda a
+//   melhor nota e começa com uma rodada nova.
+import { useEffect, useRef, useState } from "react";
+import { estrelasDoQuiz, sortearRodada, PERGUNTAS_POR_RODADA } from "./regras";
 
 const LETRAS = "abcd";
 
-export default function MiniQuiz({ quiz, mensagens, registro, onPassar, onProxima }) {
+// Memória da sessão, por etapa: ids já vistos e a rodada anterior. Some ao recarregar a página.
+const memoria = new Map();
+const lembrar = (etapaId) => {
+  if (!memoria.has(etapaId)) memoria.set(etapaId, { vistas: new Set(), anterior: [] });
+  return memoria.get(etapaId);
+};
+const sortear = (etapaId, banco) => {
+  const m = lembrar(etapaId);
+  return sortearRodada(banco, PERGUNTAS_POR_RODADA, [...m.vistas], Math.random, m.anterior);
+};
+
+export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar, onProxima }) {
+  const [rodada, setRodada] = useState(() => sortear(etapaId, quiz));
   const [respostas, setRespostas] = useState({});
-  const [conferido, setConferido] = useState(false);
   const [resultado, setResultado] = useState(null); // null | "faltando" | "erro" | "passou"
   const [tentativas, setTentativas] = useState(0);
   const [refazendo, setRefazendo] = useState(false);
+  const titulo = useRef(null);
 
   const concluida = !!registro?.estrelas;
   const mostrarQuiz = !concluida || refazendo || resultado === "passou";
+  const travada = resultado === "erro" || resultado === "passou";
+
+  // Registra a rodada como vista só quando ela aparece na tela.
+  useEffect(() => {
+    if (!mostrarQuiz) return;
+    const m = lembrar(etapaId);
+    rodada.forEach((p) => m.vistas.add(p.id));
+    m.anterior = rodada.map((p) => p.id);
+  }, [etapaId, rodada, mostrarQuiz]);
 
   const escolher = (pergunta, i) => {
-    if (resultado === "passou") return;
+    if (travada) return;
     setRespostas((r) => ({ ...r, [pergunta]: i }));
-    setConferido(false);
     setResultado(null);
   };
 
   const conferir = () => {
-    if (quiz.some((p) => respostas[p.id] == null)) { setResultado("faltando"); setConferido(false); return; }
+    if (rodada.some((p) => respostas[p.id] == null)) { setResultado("faltando"); return; }
     const t = tentativas + 1;
     setTentativas(t);
-    setConferido(true);
-    if (quiz.every((p) => respostas[p.id] === p.correta)) {
+    if (rodada.every((p) => respostas[p.id] === p.correta)) {
       setResultado("passou");
       onPassar({ estrelas: estrelasDoQuiz(t), tentativas: t });
     } else {
@@ -38,7 +61,15 @@ export default function MiniQuiz({ quiz, mensagens, registro, onPassar, onProxim
     }
   };
 
-  const refazer = () => { setRefazendo(true); setRespostas({}); setConferido(false); setResultado(null); setTentativas(0); };
+  const novaRodada = () => {
+    setRodada(sortear(etapaId, quiz));
+    setRespostas({});
+    setResultado(null);
+    titulo.current?.focus();
+  };
+
+  const tentarDeNovo = () => novaRodada();
+  const refazer = () => { setRefazendo(true); setTentativas(0); novaRodada(); };
 
   const indice = (Math.max(tentativas, 1) - 1) % 3;
   const aviso = {
@@ -51,7 +82,7 @@ export default function MiniQuiz({ quiz, mensagens, registro, onPassar, onProxim
   return (
     <div className="border-t-[3px] border-dashed border-slate-300 pt-4 flex flex-col gap-3.5">
       <div className="flex justify-between items-center gap-2 flex-wrap">
-        <h3 className="font-titulo text-2xl text-[#12185a]">Mini-quiz</h3>
+        <h3 ref={titulo} tabIndex={-1} className="font-titulo text-2xl text-[#12185a] outline-none">Mini-quiz</h3>
         <span className="bg-[#ffe4e0] text-[#9f1d10] font-extrabold text-[13px] px-2.5 py-1.5 rounded-[10px]">{mensagens.avisoQuiz}</span>
       </div>
 
@@ -67,7 +98,7 @@ export default function MiniQuiz({ quiz, mensagens, registro, onPassar, onProxim
 
       {mostrarQuiz && (
         <div className="flex flex-col gap-4">
-          {quiz.map((p, qi) => {
+          {rodada.map((p, qi) => {
             const escolhida = respostas[p.id];
             const acertou = escolhida === p.correta;
             return (
@@ -77,16 +108,16 @@ export default function MiniQuiz({ quiz, mensagens, registro, onPassar, onProxim
                   const marcada = escolhida === i;
                   let cls = "bg-white border-slate-300 hover:border-[#3a3ad8]";
                   if (marcada) cls = "bg-[#e0e7ff] border-[#3a3ad8]";
-                  if (conferido && marcada) cls = acertou ? "bg-[#dcfce7] border-[#16a34a]" : "bg-[#fee2e2] border-[#dc2626]";
+                  if (travada && marcada) cls = acertou ? "bg-[#dcfce7] border-[#16a34a]" : "bg-[#fee2e2] border-[#dc2626]";
                   return (
-                    <button key={i} type="button" onClick={() => escolher(p.id, i)} aria-pressed={marcada}
-                      className={`min-h-11 text-left border-[3px] rounded-xl px-3 py-2.5 text-[15px] font-semibold text-slate-800 flex gap-2.5 items-start ${cls}`}>
+                    <button key={i} type="button" onClick={() => escolher(p.id, i)} aria-pressed={marcada} disabled={travada}
+                      className={`min-h-11 disabled:cursor-default text-left border-[3px] rounded-xl px-3 py-2.5 text-[15px] font-semibold text-slate-800 flex gap-2.5 items-start ${cls}`}>
                       <span className="font-titulo text-[#3a3ad8]" aria-hidden="true">{LETRAS[i]}</span>
                       <span>{texto}</span>
                     </button>
                   );
                 })}
-                {conferido && escolhida != null && (
+                {travada && escolhida != null && (
                   <span className={`font-extrabold text-sm ${acertou ? "text-[#15803d]" : "text-[#b91c1c]"}`}>
                     {acertou ? mensagens.respostaCerta : mensagens.respostaErrada}
                   </span>
@@ -97,7 +128,13 @@ export default function MiniQuiz({ quiz, mensagens, registro, onPassar, onProxim
 
           {aviso && <p role="status" className={`rounded-xl px-3.5 py-3 font-extrabold text-[15px] ${aviso.cls}`}>{aviso.texto}</p>}
 
-          {resultado !== "passou" && (
+          {resultado === "erro" && (
+            <button type="button" onClick={tentarDeNovo}
+              className="min-h-11 bg-[#3a3ad8] text-white rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_5px_0_#1e1b78] active:translate-y-0.5">
+              Tentar de novo
+            </button>
+          )}
+          {resultado !== "passou" && resultado !== "erro" && (
             <button type="button" onClick={conferir}
               className="min-h-11 bg-[#3a3ad8] text-white rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_5px_0_#1e1b78] active:translate-y-0.5">
               Conferir respostas

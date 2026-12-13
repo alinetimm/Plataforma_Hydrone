@@ -139,3 +139,38 @@ export function sortearPontos(ids, n, anterior, aleatorio) {
   }
   return sorteio;
 }
+
+// ── Mini-quiz: rodadas sorteadas do banco ──
+
+/** Quantas perguntas cada rodada mostra. O validador exige bancos com pelo menos isso + 3. */
+export const PERGUNTAS_POR_RODADA = 3;
+
+/** Embaralha as 4 opções e recalcula o índice da correta. Devolve uma cópia da pergunta. */
+export function embaralharOpcoes(pergunta, aleatorio) {
+  const ordem = embaralhar(pergunta.opcoes.map((_, i) => i), aleatorio);
+  return {
+    ...pergunta,
+    opcoes: ordem.map((i) => pergunta.opcoes[i]),
+    correta: ordem.indexOf(pergunta.correta),
+  };
+}
+
+/**
+ * Sorteia uma rodada de `n` perguntas distintas do `banco`, já com as opções embaralhadas.
+ * Prioridade: perguntas que a pessoa ainda não viu (`vistas`, ids), depois as já vistas
+ * que não estavam na rodada `anterior` (ids), e só por último as da rodada anterior.
+ * Assim a rodada nunca repete exatamente o conjunto anterior (se o banco tiver mais que `n`).
+ */
+export function sortearRodada(banco, n, vistas, aleatorio, anterior = []) {
+  const jaVista = new Set(vistas);
+  const naAnterior = new Set(anterior);
+  const novas = banco.filter((p) => !jaVista.has(p.id) && !naAnterior.has(p.id));
+  const repetidas = banco.filter((p) => jaVista.has(p.id) && !naAnterior.has(p.id));
+  const daAnterior = banco.filter((p) => naAnterior.has(p.id));
+  const escolhidas = [
+    ...embaralhar(novas, aleatorio),
+    ...embaralhar(repetidas, aleatorio),
+    ...embaralhar(daAnterior, aleatorio),
+  ].slice(0, n);
+  return embaralhar(escolhidas, aleatorio).map((p) => embaralharOpcoes(p, aleatorio));
+}
