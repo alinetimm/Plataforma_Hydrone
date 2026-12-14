@@ -11,6 +11,6 @@ export function lerEtapa(texto, arquivo = "") {
   return { ...dados, corpo: m[2].trim() };
 }
 
-export const TIPOS = ["leitura", "video", "foto", "selo"];
-export const TIPOS_COM_QUIZ = ["leitura", "video"];
+export const TIPOS = ["leitura", "video", "foto", "selo", "revisao"];
+export const TIPOS_COM_QUIZ = ["leitura", "video", "revisao"];
 export const TIPOS_MATERIAL = ["video", "leitura", "pratica"];

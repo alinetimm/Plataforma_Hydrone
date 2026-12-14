@@ -106,5 +106,65 @@
     ],
     "correta": 1,
     "explicacao": "O Power Module reduz a tensão da bateria para alimentar a Pixhawk e mede a tensão e a corrente, para a controladora saber o consumo e a carga restante."
+  },
+  {
+    "id": "pn10",
+    "pergunta": "O que é um ESC?",
+    "opcoes": [
+      "Um conversor que baixa a tensão da bateria para alimentar a eletrônica",
+      "O controlador que transforma o comando da Pixhawk na corrente que gira o motor",
+      "O módulo que mede a tensão e a corrente da bateria e avisa a Pixhawk",
+      "A placa que divide a energia da bateria entre os quatro braços do veículo aéreo"
+    ],
+    "correta": 1,
+    "explicacao": "ESC é o Electronic Speed Controller: recebe da Pixhawk quanto acelerar e chaveia a corrente da bateria nas três fases do motor brushless. Baixar tensão é papel do step down, medir consumo é do Power Module e dividir a energia é da placa de distribuição."
+  },
+  {
+    "id": "pn11",
+    "pergunta": "Que sinal a Pixhawk manda para cada ESC?",
+    "opcoes": [
+      "A própria corrente da bateria, já dividida entre os motores",
+      "A leitura da IMU, para o ESC estabilizar o veículo sozinho",
+      "Um comando de aceleração, em PWM ou DShot, para aquele motor",
+      "A tensão de cada célula, para o ESC cortar a bateria quando fraca"
+    ],
+    "correta": 2,
+    "explicacao": "A Pixhawk manda só o comando (PWM ou DShot). A energia vai da bateria direto para o ESC, e a estabilização é calculada na própria Pixhawk, que depois ajusta o comando de cada motor."
+  },
+  {
+    "id": "pn12",
+    "pergunta": "Na bancada, um motor aéreo gira no sentido contrário ao do projeto. Como corrigir?",
+    "opcoes": [
+      "Trocar o ESC unidirecional por um bidirecional",
+      "Inverter dois dos três fios entre o ESC e o motor",
+      "Inverter o positivo e o negativo da bateria no ESC",
+      "Virar a hélice de cabeça para baixo no mesmo motor"
+    ],
+    "correta": 1,
+    "explicacao": "No motor brushless trifásico, trocar quaisquer dois fios inverte o sentido. Inverter a bateria queima o ESC (por isso os conectores XT não encaixam ao contrário), e o ESC bidirecional é para quem precisa ir e voltar durante a operação, como os propulsores aquáticos."
+  },
+  {
+    "id": "pn13",
+    "pergunta": "O que é um ESC 4-em-1?",
+    "opcoes": [
+      "Quatro ESCs numa placa só, para economizar espaço e fiação",
+      "Um ESC que aceita baterias de 1S a 4S sem configuração",
+      "Um ESC que controla um motor com quatro sinais redundantes",
+      "Um ESC que serve tanto para motores aéreos quanto aquáticos"
+    ],
+    "correta": 0,
+    "explicacao": "O 4-em-1 junta quatro ESCs numa placa, um para cada motor. Ocupa menos espaço e simplifica a fiação, o que conta muito numa cápsula cheia."
+  },
+  {
+    "id": "pn14",
+    "pergunta": "Antes de acionar o motor em bancada (bateria, XT-60, ESC e motor), o que fazer?",
+    "opcoes": [
+      "Calibrar a bússola longe de objetos de metal",
+      "Tirar a hélice e prender bem o motor na bancada",
+      "Carregar a LiPo até 4,35 V em cada célula",
+      "Armar o veículo pelo QGroundControl antes de ligar"
+    ],
+    "correta": 1,
+    "explicacao": "Sem hélice e bem preso, o motor não machuca ninguém nem sai pulando da mesa. A bússola não tem a ver com o teste, e uma LiPo comum vai até 4,2 V por célula: passar disso é perigoso."
   }
 ]

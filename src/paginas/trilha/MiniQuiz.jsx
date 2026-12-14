@@ -1,14 +1,16 @@
-// Mini-quiz: cada quizzes/<id>.json é um banco; cada rodada mostra PERGUNTAS_POR_RODADA delas, sorteadas.
+// Mini-quiz e revisão final. Cada quizzes/<id>.json é um banco; a rodada é sorteada por `sortear`
+// (regras.js: sortearRodada nas etapas, sortearRevisao na revisão final).
 // - O sorteio prefere perguntas ainda não vistas nesta etapa, nesta sessão, e nunca repete o conjunto
-//   da rodada anterior. A ordem das 4 opções é embaralhada a cada rodada (regras.js).
-// - Só passa quem acerta todas. Pergunta em branco: mostra `faltando` e não conta tentativa.
+//   da rodada anterior. A ordem das 4 opções é embaralhada a cada rodada.
+// - Regra de aprovação em regras.js (`passou`): etapas aceitam até 1 erro; a revisão final pede 80%.
+//   Pergunta em branco: mostra `faltando` e não conta tentativa.
 // - Cada "Conferir" com tudo respondido conta uma tentativa. Com erro, as opções da rodada travam:
 //   a escolhida fica verde (certa) ou vermelha (errada), a certa é revelada em verde e aparece a
 //   `explicacao` da pergunta (quando houver). O botão "Tentar de novo" abre uma rodada nova.
 // - Estrelas: 3 na 1ª tentativa, 2 na 2ª, 1 depois. "Refazer quiz" zera as tentativas, guarda a
 //   melhor nota e começa com uma rodada nova.
 import { useEffect, useRef, useState } from "react";
-import { estrelasDoQuiz, sortearRodada, PERGUNTAS_POR_RODADA } from "./regras";
+import { estrelasDoQuiz, passou as aprovado, textoRegra } from "./regras";
 
 const LETRAS = "abcd";
 
@@ -18,13 +20,15 @@ const lembrar = (etapaId) => {
   if (!memoria.has(etapaId)) memoria.set(etapaId, { vistas: new Set(), anterior: [] });
   return memoria.get(etapaId);
 };
-const sortear = (etapaId, banco) => {
-  const m = lembrar(etapaId);
-  return sortearRodada(banco, PERGUNTAS_POR_RODADA, [...m.vistas], Math.random, m.anterior);
-};
-
-export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar, onProxima, onRever }) {
-  const [rodada, setRodada] = useState(() => sortear(etapaId, quiz));
+/**
+ * @param sortear (vistas, anterior) => rodada; vistas e anterior são ids desta etapa nesta sessão
+ * @param tipo tipo da etapa ("revisao" muda a regra e o título)
+ * @param depois o que mostrar depois de concluída (ex.: links para o certificado)
+ */
+export default function MiniQuiz({ etapaId, tipo, sortear, mensagens, registro, onPassar, onProxima, onRever, depois }) {
+  const novaRodadaSorteada = () => { const m = lembrar(etapaId); return sortear([...m.vistas], m.anterior); };
+  const [rodada, setRodada] = useState(novaRodadaSorteada);
+  const [acertos, setAcertos] = useState(0);
   const [respostas, setRespostas] = useState({});
   const [resultado, setResultado] = useState(null); // null | "faltando" | "erro" | "passou"
   const [tentativas, setTentativas] = useState(0);
@@ -53,7 +57,9 @@ export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar,
     if (rodada.some((p) => respostas[p.id] == null)) { setResultado("faltando"); return; }
     const t = tentativas + 1;
     setTentativas(t);
-    if (rodada.every((p) => respostas[p.id] === p.correta)) {
+    const certas = rodada.filter((p) => respostas[p.id] === p.correta).length;
+    setAcertos(certas);
+    if (aprovado(tipo, certas, rodada.length)) {
       setResultado("passou");
       onPassar({ estrelas: estrelasDoQuiz(t), tentativas: t });
     } else {
@@ -62,7 +68,7 @@ export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar,
   };
 
   const novaRodada = () => {
-    setRodada(sortear(etapaId, quiz));
+    setRodada(novaRodadaSorteada());
     setRespostas({});
     setResultado(null);
     titulo.current?.focus();
@@ -82,19 +88,21 @@ export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar,
   return (
     <div className="flex flex-col gap-3.5">
       <div className="flex justify-between items-center gap-2 flex-wrap">
-        <h3 ref={titulo} tabIndex={-1} className="font-titulo text-2xl text-[#12185a] outline-none">Mini-quiz</h3>
+        <h3 ref={titulo} tabIndex={-1} className="font-titulo text-2xl text-[#12185a] outline-none">{tipo === "revisao" ? "Revisão final" : "Mini-quiz"}</h3>
         <span className="bg-[#ffe4e0] text-[#9f1d10] font-extrabold text-[13px] px-2.5 py-1.5 rounded-[10px]">{mensagens.avisoQuiz}</span>
       </div>
+      {mostrarQuiz && <p className="-mt-1.5 text-sm font-bold text-slate-600">{textoRegra(tipo, rodada.length)}</p>}
 
       {concluida && !mostrarQuiz && (
         <div className="flex justify-between items-center gap-2.5 flex-wrap bg-[#dcfce7] rounded-[14px] px-3.5 py-3">
-          <span className="font-extrabold text-[#14532d] text-[15px]">Fase concluída com {n} {n === 1 ? "estrela" : "estrelas"}.</span>
+          <span className="font-extrabold text-[#14532d] text-[15px]">{tipo === "revisao" ? "Revisão concluída" : "Fase concluída"} com {n} {n === 1 ? "estrela" : "estrelas"}.</span>
           <button type="button" onClick={refazer}
             className="min-h-11 bg-white text-[#14532d] border-2 border-[#16a34a] rounded-[10px] px-3 font-extrabold text-sm">
-            Refazer quiz
+            {tipo === "revisao" ? "Refazer revisão" : "Refazer quiz"}
           </button>
         </div>
       )}
+      {concluida && !mostrarQuiz && depois}
 
       {mostrarQuiz && (
         <div className="flex flex-col gap-4">
@@ -140,7 +148,12 @@ export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar,
             );
           })}
 
-          {aviso && <p role="status" className={`rounded-xl px-3.5 py-3 font-extrabold text-[15px] ${aviso.cls}`}>{aviso.texto}</p>}
+          {aviso && (
+            <p role="status" className={`rounded-xl px-3.5 py-3 font-extrabold text-[15px] ${aviso.cls}`}>
+              {aviso.texto}
+              {(resultado === "erro" || resultado === "passou") && <span className="block font-bold text-sm mt-0.5">Você acertou {acertos} de {rodada.length}.</span>}
+            </p>
+          )}
           {resultado === "erro" && (
             <div className="flex flex-wrap items-center justify-between gap-2 -mt-1.5">
               <p className="text-sm text-slate-600 flex-[1_1_240px]">
@@ -167,6 +180,7 @@ export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar,
               Conferir respostas
             </button>
           )}
+          {resultado === "passou" && depois}
           {resultado === "passou" && onProxima && (
             <button type="button" onClick={onProxima}
               className="min-h-11 bg-[#ffb020] text-[#12185a] rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_3px_0_#c77d00] active:translate-y-0.5">

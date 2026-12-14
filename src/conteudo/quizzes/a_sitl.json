@@ -106,5 +106,29 @@
     ],
     "correta": 3,
     "explicacao": "O BiguaSim é um simulador desenvolvido na FURG para veículos aéreo-subaquáticos e está sendo integrado ao Hydrone."
+  },
+  {
+    "id": "as10",
+    "pergunta": "No Hydrone, como o trabalho se divide entre a Pixhawk e a Raspberry Pi 5?",
+    "opcoes": [
+      "A Pixhawk estabiliza o voo em tempo real; a Raspberry roda o ROS 2 e decide o que fazer",
+      "A Raspberry estabiliza o voo em tempo real; a Pixhawk roda o ROS 2 e grava os dados do ensaio",
+      "A Pixhawk cuida do voo e a Raspberry cuida da operação embaixo d'água",
+      "As duas rodam o ArduPilot, e a Raspberry assume se a Pixhawk falhar"
+    ],
+    "correta": 0,
+    "explicacao": "A Pixhawk roda o ArduPilot e fecha as malhas de controle rápidas. A Raspberry é o computador de bordo: roda o ROS 2 e os scripts de missão e manda alvos para a Pixhawk por MAVLink. O voo e a água ficam com as duas Pixhawks (ArduCopter e ArduSub)."
+  },
+  {
+    "id": "as11",
+    "pergunta": "O que é a Raspberry Pi 5?",
+    "opcoes": [
+      "Um computador pequeno com Linux, usado como computador de bordo",
+      "Uma controladora de voo com IMU e bússola, que roda o ArduPilot",
+      "Um microcontrolador sem sistema operacional, programado em C",
+      "Uma placa de vídeo com GPU para rodar redes neurais no veículo"
+    ],
+    "correta": 0,
+    "explicacao": "É um computador completo do tamanho de um cartão, que roda Ubuntu. No Hydrone, é o computador de bordo. Controladora de voo é a Pixhawk, e GPU para redes neurais é o forte da Jetson."
   }
 ]

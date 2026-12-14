@@ -93,6 +93,7 @@ export const ROTULO_TIPO = {
   video: "Vídeo + mini-quiz",
   foto: "Foto interativa + desafio",
   selo: "Selo",
+  revisao: "Revisão final",
 };
 
 /** Rótulo "Fase N · …" do painel. */
@@ -143,7 +144,26 @@ export function sortearPontos(ids, n, anterior, aleatorio) {
 // ── Mini-quiz: rodadas sorteadas do banco ──
 
 /** Quantas perguntas cada rodada mostra. O validador exige bancos com pelo menos isso + 3. */
-export const PERGUNTAS_POR_RODADA = 3;
+/** Perguntas por rodada quando a etapa não define `perguntasPorRodada` no frontmatter. */
+export const PERGUNTAS_POR_RODADA = 5;
+/** Quantos erros a rodada de uma etapa aceita (decisão da Aline em 14/12/2026). */
+export const ERROS_PERMITIDOS = 1;
+/** Revisão final: perguntas de cenário do banco próprio + perguntas sorteadas dos quizzes do caminho. */
+export const REVISAO = { cenarios: 6, sorteadas: 4, aprovacao: 0.8 };
+
+/** Tamanho da rodada de uma etapa (a revisão final soma cenários e sorteadas). */
+export const perguntasDaEtapa = (etapa) =>
+  etapa?.tipo === "revisao" ? REVISAO.cenarios + REVISAO.sorteadas : etapa?.perguntasPorRodada ?? PERGUNTAS_POR_RODADA;
+
+/** Passou na rodada? Etapas: até ERROS_PERMITIDOS erros. Revisão final: pelo menos 80% de acerto. */
+export const passou = (tipo, acertos, total) =>
+  tipo === "revisao" ? acertos >= Math.ceil(total * REVISAO.aprovacao) : total - acertos <= ERROS_PERMITIDOS;
+
+/** Texto da regra, mostrado acima das perguntas. */
+export const textoRegra = (tipo, total) =>
+  tipo === "revisao"
+    ? `Para passar: acerte pelo menos ${Math.ceil(total * REVISAO.aprovacao)} de ${total}.`
+    : `Para passar: no máximo ${ERROS_PERMITIDOS} erro em ${total} perguntas.`;
 
 /** Embaralha as 4 opções e recalcula o índice da correta. Devolve uma cópia da pergunta. */
 export function embaralharOpcoes(pergunta, aleatorio) {
@@ -174,6 +194,22 @@ export function sortearRodada(banco, n, vistas, aleatorio, anterior = []) {
   ].slice(0, n);
   return embaralhar(escolhidas, aleatorio).map((p) => embaralharOpcoes(p, aleatorio));
 }
+
+/**
+ * Rodada da revisão final: REVISAO.cenarios perguntas do banco de cenários e REVISAO.sorteadas
+ * dos quizzes do caminho da pessoa (uma de cada etapa sorteada, sem repetir etapa), tudo embaralhado.
+ * `bancos` é a lista de bancos das etapas com quiz do caminho (base + grupo).
+ */
+export function sortearRevisao(cenarios, bancos, vistas, aleatorio, anterior = []) {
+  const deCenarios = sortearRodada(cenarios, REVISAO.cenarios, vistas, aleatorio, anterior);
+  const etapas = embaralhar(bancos.filter((b) => b?.length), aleatorio).slice(0, REVISAO.sorteadas);
+  const doCaminho = etapas.map((banco) => sortearRodada(banco, 1, vistas, aleatorio, anterior)[0]);
+  return embaralhar([...deCenarios, ...doCaminho], aleatorio);
+}
+
+/** Bancos de quiz das etapas do caminho (base + grupo), sem a própria revisão. */
+export const bancosDoCaminho = (trilha, grupoId) =>
+  caminho(trilha, grupoId).map((id) => trilha.etapas[id]).filter((e) => e?.quiz && e.tipo !== "revisao").map((e) => e.quiz);
 
 /** Data de uma etapa concluída (Timestamp do Firestore, Date ou nada). */
 const dataDe = (v) => (v?.toDate ? v.toDate() : v instanceof Date ? v : null);

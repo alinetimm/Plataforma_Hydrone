@@ -1,0 +1,266 @@
+[
+  {
+    "id": "rf1",
+    "pergunta": "No tanque, com o Hydrone submerso, o modo que segura a posição pelo GPS não funciona. O que explica isso?",
+    "opcoes": [
+      "O sinal do GPS não chega embaixo d'água; a posição vem de outros sensores, como o DVL",
+      "A bússola foi calibrada perto de metal e está desviando a posição estimada",
+      "O ArduSub só volta a usar o GPS quando o veículo é armado de novo na superfície da água",
+      "Os propulsores aquáticos usam ESC unidirecional e não corrigem a posição"
+    ],
+    "correta": 0,
+    "explicacao": "O sinal de satélite não atravessa a água. Submerso, o Hydrone depende de sensores como o DVL A50, que mede a velocidade em relação ao fundo e ajuda a navegar sem GPS."
+  },
+  {
+    "id": "rf2",
+    "pergunta": "Você corrigiu o script de ensaio no computador do laboratório e precisa rodá-lo na Raspberry do veículo, em campo. Qual é o caminho certo?",
+    "opcoes": [
+      "Commitar direto na branch principal, para o veículo já baixar a versão nova",
+      "Editar o mesmo arquivo direto na Raspberry com o nano e deixar para versionar tudo depois",
+      "Subir a sua branch, abrir o pull request e, no veículo, entrar por ssh e dar git pull",
+      "Copiar a pasta inteira do projeto com scp, incluindo o ambiente virtual .venv"
+    ],
+    "correta": 2,
+    "explicacao": "O fluxo do time passa por branch, push e pull request, para alguém revisar antes de entrar na principal. No veículo, você entra por ssh e traz a versão nova com git pull."
+  },
+  {
+    "id": "rf3",
+    "pergunta": "Durante um ensaio, você percebe que o rangefinder dá leituras erradas sobre a água. Onde registrar isso?",
+    "opcoes": [
+      "Na Wiki do Taiga, junto da documentação do sensor",
+      "Numa issue do Taiga, que é onde ficam problemas e bugs",
+      "Numa história de usuário nova, no fim do backlog da sprint",
+      "No comentário de uma tarefa qualquer, marcando o time com @"
+    ],
+    "correta": 1,
+    "explicacao": "Issues registram problemas e bugs. A Wiki guarda documentação que precisa durar, e histórias de usuário descrevem entregas com valor, não defeitos encontrados."
+  },
+  {
+    "id": "rf4",
+    "pergunta": "Em campo, o ssh do notebook para a Raspberry do veículo não conecta. Qual é o primeiro teste a fazer?",
+    "opcoes": [
+      "Reinstalar o cliente ssh do notebook com sudo apt install",
+      "Dar chmod +x no script que vai rodar no veículo",
+      "Rodar git pull para garantir o código atualizado",
+      "Dar ping no IP da Raspberry para ver se ela responde"
+    ],
+    "correta": 3,
+    "explicacao": "Antes de mexer em programas, confira a rede: o ping mostra se a outra máquina responde. Se não responder, o problema é de conexão ou de IP, não do ssh."
+  },
+  {
+    "id": "rf5",
+    "pergunta": "Seu script de análise roda no seu computador, mas na Raspberry dá \"ModuleNotFoundError: No module named 'numpy'\". O que fazer?",
+    "opcoes": [
+      "Ativar o ambiente virtual do projeto e instalar o numpy com pip dentro dele",
+      "Rodar o script com sudo python3, para ele ter permissão de achar o numpy",
+      "Instalar o numpy com sudo pip, fora de qualquer ambiente, para valer para todos",
+      "Copiar a pasta do numpy do seu computador para a mesma pasta do script"
+    ],
+    "correta": 0,
+    "explicacao": "Cada projeto tem o seu ambiente virtual (python3 -m venv .venv e source .venv/bin/activate). As bibliotecas são instaladas com pip dentro dele, sem misturar com o sistema."
+  },
+  {
+    "id": "rf6",
+    "pergunta": "O ensaio gerou 2 GB de logs dentro da pasta do repositório. O que fazer antes do próximo commit?",
+    "opcoes": [
+      "Dar git add . e commitar tudo, para os dados não se perderem",
+      "Commitar os logs numa branch separada, só para os dados",
+      "Pôr a pasta no .gitignore e guardar os dados com o ensaio no Drive",
+      "Commitar normalmente e apagar os logs da pasta com rm, logo depois do push"
+    ],
+    "correta": 2,
+    "explicacao": "Dados grandes e arquivos gerados não vão para o Git: entram no .gitignore. Os arquivos do ensaio ficam guardados com o experimento, no Drive, pelo módulo Ensaios."
+  },
+  {
+    "id": "rf7",
+    "pergunta": "Ao dar git pull, o Git avisa um conflito no arquivo de parâmetros que você e um colega mudaram. Como resolver?",
+    "opcoes": [
+      "Apagar a sua branch local e recomeçar o trabalho a partir da principal",
+      "Forçar o push para que a sua versão prevaleça",
+      "Desfazer o pull e esperar o colega resolver sozinho",
+      "Escolher com o colega o resultado certo e commitar a resolução"
+    ],
+    "correta": 3,
+    "explicacao": "Conflito acontece quando duas pessoas mudam a mesma linha. O Git pede que alguém escolha o resultado; o certo é decidir junto com quem fez a outra mudança e commitar."
+  },
+  {
+    "id": "rf8",
+    "pergunta": "Uma colega quer treinar uma rede neural para achar corrosão nas imagens das inspeções. Com qual grupo ela deve falar?",
+    "opcoes": [
+      "Autonomia, que cuida do software embarcado",
+      "Inspeção e Monitoramento, que cuida da visão",
+      "Prototipação, que monta a câmera e a eletrônica",
+      "Coordenação, que aprova os novos experimentos"
+    ],
+    "correta": 1,
+    "explicacao": "Visão computacional, deep learning e percepção subaquática ficam com o grupo de Inspeção e Monitoramento."
+  },
+  {
+    "id": "rf9",
+    "pergunta": "Você terminou na quarta-feira uma tarefa da sprint. O que fazer no Taiga?",
+    "opcoes": [
+      "Apagar a tarefa do backlog, para a lista da sprint ficar mais limpa",
+      "Abrir uma issue avisando o time que a tarefa acabou",
+      "Mover o cartão para \"concluído\" e comentar o que foi feito",
+      "Esperar o fim da sprint para atualizar tudo de uma vez"
+    ],
+    "correta": 2,
+    "explicacao": "O status muda arrastando o cartão no Kanban, e o comentário deixa registrado o que foi feito. Atualizar toda semana mantém o quadro confiável para o time."
+  },
+  {
+    "id": "rf10",
+    "pergunta": "Qual sensor do Hydrone mede a altura até a superfície logo abaixo, ajudando no voo baixo e no pouso?",
+    "opcoes": [
+      "O rangefinder",
+      "O sonar Ping 1D",
+      "O DVL A50",
+      "O GPS"
+    ],
+    "correta": 0,
+    "explicacao": "O rangefinder mede a distância do veículo até a superfície abaixo dele. O Ping 1D e o DVL trabalham embaixo d'água, e o GPS dá a posição, mas não com a precisão necessária para o pouso."
+  },
+  {
+    "id": "rf11",
+    "pergunta": "Por que o Hydrone tem duas controladoras Pixhawk na cápsula?",
+    "opcoes": [
+      "Uma é reserva e assume o controle se a outra falhar",
+      "Uma comanda os motores e a outra só lê os sensores",
+      "Uma roda o ArduCopter, para o voo, e a outra o ArduSub",
+      "Uma fica no Hydrone e a outra repete os dados no WhiteBoat"
+    ],
+    "correta": 2,
+    "explicacao": "As duas rodam ArduPilot: o ArduCopter cuida do voo e o ArduSub da operação embaixo d'água."
+  },
+  {
+    "id": "rf12",
+    "pergunta": "No Hydrone, onde roda o ROS 2 e como ele conversa com as controladoras?",
+    "opcoes": [
+      "Na Pixhawk, junto com o próprio ArduPilot",
+      "Na Raspberry Pi 5, por mensagens MAVLink",
+      "No notebook da estação, pelo cabo umbilical",
+      "Na Raspberry Pi 5, por Wi-Fi com o QGroundControl"
+    ],
+    "correta": 1,
+    "explicacao": "O Raspberry Pi 5 é o computador de bordo: roda o software de alto nível, como o ROS 2, e fala com as controladoras pelo protocolo MAVLink."
+  },
+  {
+    "id": "rf13",
+    "pergunta": "Na inspeção de um navio, o Hydrone filma um grupo de cracas no casco. Avaliar, pelas imagens, o quão grave está a situação do casco é tarefa de qual grupo?",
+    "opcoes": [
+      "Autonomia, que leva o veículo até a área das cracas",
+      "Prototipação, que montou a câmera e a iluminação",
+      "Inspeção e Monitoramento, que interpreta as imagens",
+      "Coordenação, que decide se o navio volta ao porto"
+    ],
+    "correta": 2,
+    "explicacao": "Interpretar as imagens (detectar, segmentar e medir as cracas) é percepção, trabalho de Inspeção e Monitoramento. A Autonomia leva o veículo até lá, e a Prototipação garante que a câmera funcione embaixo d'água."
+  },
+  {
+    "id": "rf14",
+    "pergunta": "Para filmar o casco, o Hydrone precisa ficar parado a 1 m dele, mesmo com correnteza. Quem cuida disso?",
+    "opcoes": [
+      "Autonomia, com o controle e a estimativa de posição",
+      "Inspeção, que mede a distância do casco pela imagem",
+      "Prototipação, que escolhe propulsores mais fortes",
+      "O piloto na estação, com o joystick do QGroundControl"
+    ],
+    "correta": 0,
+    "explicacao": "Manter posição contra perturbações é controle: Autonomia. A Inspeção pode fornecer a distância pela imagem, e a Prototipação, propulsores adequados, mas é o controlador que fecha a malha."
+  },
+  {
+    "id": "rf15",
+    "pergunta": "Depois do mergulho, a cápsula voltou com gotas de água por dentro. Quem investiga?",
+    "opcoes": [
+      "Prototipação, que cuida da vedação e dos penetrators",
+      "Autonomia, que definiu a profundidade do mergulho",
+      "Inspeção, que avalia o estado do veículo pelas fotos",
+      "A equipe do WhiteBoat, que recolheu o veículo da água"
+    ],
+    "correta": 0,
+    "explicacao": "Estanqueidade é projeto mecânico: o-rings, tampas e penetrators. A Prototipação refaz o teste de estanqueidade antes do próximo mergulho."
+  },
+  {
+    "id": "rf16",
+    "pergunta": "O detector de cracas foi treinado com fotos de piscina e erra muito no mar. O que a Inspeção pode fazer?",
+    "opcoes": [
+      "Juntar imagens do mar, reais ou sintéticas, e retreinar o modelo",
+      "Treinar por mais épocas com as mesmas fotos de piscina usadas antes",
+      "Usar o mesmo modelo, só baixando o limiar de confiança",
+      "Trocar a câmera por uma de resolução maior, sem retreinar"
+    ],
+    "correta": 0,
+    "explicacao": "O problema é a diferença entre os dados de treino e os do mar (domain gap). A saída é treinar com dados parecidos com os reais: imagens do mar ou sintéticas do BiguaSim. Mais épocas nos mesmos dados só aumenta o overfitting."
+  },
+  {
+    "id": "rf17",
+    "pergunta": "No mergulho, a posição estimada pelo DVL vai acumulando erro. Como o WhiteBoat pode ajudar?",
+    "opcoes": [
+      "Servindo de base para um GPS acústico (USBL) que localiza o Hydrone",
+      "Repassando o sinal do GPS por rádio até o Hydrone, lá embaixo d'água",
+      "Seguindo o Hydrone de perto, para os dois terem a mesma posição",
+      "Iluminando o fundo, para o DVL enxergar melhor a superfície"
+    ],
+    "correta": 0,
+    "explicacao": "O DVL mede velocidade, e somar velocidades acumula erro (deriva). Um USBL com a base no WhiteBoat localiza o Hydrone por som e corrige essa deriva. Na comparação de sensores, é uma proposta para a fase 2."
+  },
+  {
+    "id": "rf18",
+    "pergunta": "O Hydrone sai do WhiteBoat, voa até a boia, mergulha e volta para pousar no barco, que balança com as ondas. Planejar a trajetória e o pouso é tarefa de qual grupo?",
+    "opcoes": [
+      "Autonomia, com planejamento de trajetória e controle",
+      "Prototipação, que projeta o trem de pouso e a base",
+      "Inspeção, que reconhece o barco nas imagens da câmera",
+      "O piloto do WhiteBoat, que alinha o barco com o vento"
+    ],
+    "correta": 0,
+    "explicacao": "Planejar o caminho e controlar o pouso numa base que se mexe é Autonomia. A visão pode ajudar como sensor (achar o barco na imagem), mas quem planeja e controla é a Autonomia."
+  },
+  {
+    "id": "rf19",
+    "pergunta": "Ao entrar na água, o Hydrone precisa ter certeza de que está submerso para passar do ArduCopter ao ArduSub. Que combinação dá mais segurança?",
+    "opcoes": [
+      "Sensor de contato com a água junto com o de pressão e a IMU",
+      "O GPS sozinho, que perde o sinal assim que o veículo toca a água",
+      "O rangefinder, que marca zero quando chega na superfície",
+      "A câmera, que muda de cor quando a lente entra na água"
+    ],
+    "correta": 0,
+    "explicacao": "Um sensor sozinho engana: respingo dispara o sensor de contato e o GPS cai por outros motivos. Juntar contato, pressão (profundidade) e IMU (o movimento) confirma a transição com segurança."
+  },
+  {
+    "id": "rf20",
+    "pergunta": "No meio da inspeção, a bateria chega ao limite configurado. O que deve acontecer?",
+    "opcoes": [
+      "O failsafe age sozinho e leva o veículo de volta em segurança",
+      "O ArduPilot desarma os motores na hora, para preservar as células",
+      "O Hydrone termina a missão e só então avisa a estação",
+      "A Pixhawk troca para a bateria reserva do WhiteBoat"
+    ],
+    "correta": 0,
+    "explicacao": "O failsafe de bateria existe para isso: ao passar do limite, o veículo volta ou sobe à superfície sozinho. Desarmar no ar ou embaixo d'água seria perder o veículo."
+  },
+  {
+    "id": "rf21",
+    "pergunta": "Embaixo d'água, um propulsor gira para um lado só e o Hydrone não consegue dar ré. Qual a causa mais provável?",
+    "opcoes": [
+      "O ESC dele é unidirecional, e o propulsor precisa de um bidirecional",
+      "A hélice do propulsor foi montada de cabeça para baixo no eixo",
+      "O ArduCopter continua ativo e bloqueia o giro de todos os motores para trás",
+      "Dois dos três fios do motor estão invertidos no conector"
+    ],
+    "correta": 0,
+    "explicacao": "Para ir e voltar, o propulsor precisa de um ESC bidirecional. Inverter dois fios troca o sentido, mas o motor continua girando para um lado só."
+  },
+  {
+    "id": "rf22",
+    "pergunta": "A Inspeção quer detectar cracas ao vivo durante o mergulho, e a Raspberry não dá conta. O que propor à Prototipação?",
+    "opcoes": [
+      "Embarcar uma Jetson, com GPU, e prever espaço e energia para ela",
+      "Trocar a Raspberry por uma segunda Pixhawk, dedicada só à câmera",
+      "Ligar a câmera direto na Pixhawk, que já processa os sensores",
+      "Gravar o vídeo e rodar a detecção depois, no WhiteBoat"
+    ],
+    "correta": 0,
+    "explicacao": "Para IA a bordo e em tempo real, a Jetson, com GPU, é a escolha. A Prototipação entra com espaço na cápsula, energia e calor. Gravar e processar depois funciona, mas não é ao vivo."
+  }
+]
