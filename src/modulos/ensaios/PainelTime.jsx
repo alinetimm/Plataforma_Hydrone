@@ -20,7 +20,7 @@ const dataBr = (iso) => { const [a, m, d] = String(iso || "").split("-"); return
 
 function Tile({ rotulo, valor, detalhe }) {
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-3">
+    <div className="bg-white rounded-3xl border border-[#dbe3f5] p-3">
       <div className="text-xs text-slate-500">{rotulo}</div>
       <div className="text-2xl font-bold text-slate-800 leading-tight">{valor}</div>
       {detalhe && <div className="text-[11px] text-slate-400 mt-0.5">{detalhe}</div>}
@@ -59,7 +59,7 @@ export default function PainelTime({ blocos }) {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs text-slate-500">Tudo aqui vem dos experimentos já salvos no app ({resumo.total}). Nada precisa ser digitado de novo.</p>
-        <button onClick={carregar} className="text-xs text-blue-700 font-medium flex items-center gap-1 shrink-0"><RefreshCw size={12} /> Atualizar</button>
+        <button onClick={carregar} className="text-xs text-[#3a3ad8] font-medium flex items-center gap-1 shrink-0"><RefreshCw size={12} /> Atualizar</button>
       </div>
 
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -70,8 +70,8 @@ export default function PainelTime({ blocos }) {
       </section>
 
       {resumo.proximos.length > 0 && (
-        <section className="bg-white rounded-xl border border-slate-200 p-4">
-          <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><CalendarClock size={15} className="text-blue-700" /> Próximos ensaios</h2>
+        <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+          <h2 className="font-titulo text-lg text-[#12185a] mb-2 flex items-center gap-1.5"><CalendarClock size={15} className="text-[#3a3ad8]" /> Próximos ensaios</h2>
           <ul className="divide-y divide-slate-100">
             {resumo.proximos.map(p => (<li key={p.id} className="py-1.5 flex flex-wrap items-baseline gap-x-3 text-sm">
               <span className="font-semibold text-slate-800 w-24 shrink-0">{dataBr(p.data)} {p.hora}</span>
@@ -83,7 +83,7 @@ export default function PainelTime({ blocos }) {
       )}
 
       <section className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-slate-200 p-4">
+        <div className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
           <h2 className="text-sm font-semibold text-slate-700 mb-0.5">Ensaios por mês</h2>
           <p className="text-xs text-slate-500 mb-2">Pela data do ensaio, últimos 12 meses.</p>
           <ResponsiveContainer width="100%" height={220}>
@@ -97,7 +97,7 @@ export default function PainelTime({ blocos }) {
           </ResponsiveContainer>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-4">
+        <div className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
           <h2 className="text-sm font-semibold text-slate-700 mb-0.5">Itens que mais falham</h2>
           <p className="text-xs text-slate-500 mb-2">Respostas Falhou / Não / Refazer no checklist, somadas entre experimentos.</p>
           {topFalhas.length === 0 ? (
@@ -122,8 +122,8 @@ export default function PainelTime({ blocos }) {
       </section>
 
       {resumo.falhas.length > 0 && (
-        <section className="bg-white rounded-xl border border-slate-200 p-4">
-          <button onClick={() => setVerTabela(v => !v)} className="text-sm font-semibold text-blue-700">{verTabela ? "Esconder" : "Ver"} a tabela de falhas ({resumo.falhas.length} itens)</button>
+        <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+          <button onClick={() => setVerTabela(v => !v)} className="text-sm font-semibold text-[#3a3ad8]">{verTabela ? "Esconder" : "Ver"} a tabela de falhas ({resumo.falhas.length} itens)</button>
           {verTabela && (<div className="overflow-auto mt-2 rounded-lg border border-slate-200"><table className="w-full text-sm">
             <thead className="bg-slate-50 text-xs text-slate-500"><tr><th className="text-left px-2 py-1.5">Item</th><th className="text-right px-2 py-1.5">Falhas</th><th className="text-right px-2 py-1.5">Verificações</th><th className="text-right px-2 py-1.5">Taxa</th><th className="text-left px-2 py-1.5">Experimentos</th></tr></thead>
             <tbody>{resumo.falhas.map(f => (<tr key={f.id} className="border-t border-slate-100"><td className="px-2 py-1.5 text-slate-700">{f.titulo}</td><td className="px-2 py-1.5 text-right font-semibold">{f.falhas}</td><td className="px-2 py-1.5 text-right">{f.verificacoes}</td><td className="px-2 py-1.5 text-right">{(100 * f.taxa).toFixed(0)}%</td><td className="px-2 py-1.5 text-xs text-slate-500">{f.experimentos.join(", ")}</td></tr>))}</tbody>
@@ -131,8 +131,8 @@ export default function PainelTime({ blocos }) {
         </section>
       )}
 
-      <section className="bg-white rounded-xl border border-slate-200 p-4">
-        <h2 className="text-sm font-semibold text-slate-700 mb-2 flex items-center gap-1.5"><ShieldAlert size={15} className="text-blue-700" /> Teste de vácuo da cápsula</h2>
+      <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+        <h2 className="text-sm font-semibold text-slate-700 mb-2 flex items-center gap-1.5"><ShieldAlert size={15} className="text-[#3a3ad8]" /> Teste de vácuo da cápsula</h2>
         <div className="flex flex-wrap gap-2 text-sm">
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 px-3 py-1.5"><CheckCircle2 size={14} /> Aprovado: <b>{resumo.vacuo.aprovado}</b></span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-800 px-3 py-1.5"><AlertTriangle size={14} /> Reprovado: <b>{resumo.vacuo.reprovado}</b></span>

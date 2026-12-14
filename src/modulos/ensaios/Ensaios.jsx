@@ -4,7 +4,7 @@ import SemAcesso from "../../auth/SemAcesso";
 import {
   Waves, Gauge, Rocket, ClipboardList, ClipboardCheck, Plus, Trash2, ChevronDown,
   User, Save, FolderOpen, RotateCcw, AlertTriangle, X, FileText,
-  DownloadCloud, FunctionSquare, Pencil, ArrowLeft, Users, Share2, Lock, Copy, CloudUpload, Menu,
+  DownloadCloud, FunctionSquare, Pencil, ArrowLeft, Users, Share2, Lock, Copy, CloudUpload,
   Megaphone, CalendarClock, ExternalLink, UserPlus, Loader2, Send, CheckCircle2, Circle,
   Monitor, Cpu, Bot, Crosshair, ScanSearch, Link2, MessageSquare,
 } from "lucide-react";
@@ -58,7 +58,7 @@ function ItemCompacto({ item, aberto, tecAberto, onToggleExplicacao, onToggleDet
       {aberto && (<div className="px-2.5 pb-2.5" onClick={e => e.stopPropagation()}>
         <div className="text-xs bg-slate-50 border border-slate-100 rounded-lg p-2 space-y-1.5">
           <p className="text-slate-600">{item.simples || "—"}</p>
-          <button onClick={onToggleDetalhe} className="text-[11px] text-blue-700 font-medium flex items-center gap-1"><ChevronDown size={12} className={`transition-transform ${tecAberto ? "rotate-180" : ""}`} /> detalhe técnico</button>
+          <button onClick={onToggleDetalhe} className="text-[11px] text-[#3a3ad8] font-medium flex items-center gap-1"><ChevronDown size={12} className={`transition-transform ${tecAberto ? "rotate-180" : ""}`} /> detalhe técnico</button>
           {tecAberto && (<div className="pt-1 space-y-1">
             <p><b className="text-slate-600">O que isso gera:</b> <span className="text-slate-500">{item.gera || "—"}</span></p>
             <p><b className="text-slate-600">Por que isso é importante?</b> <span className="text-slate-500">{item.porque || "—"}</span></p>
@@ -97,13 +97,6 @@ export default function Ensaios() {
   const [enviandoTeste, setEnviandoTeste] = useState(false);
   const [testeEnviado, setTesteEnviado] = useState(null);   // { email, link }
   const [busy, setBusy] = useState(false);
-  const [menuAberto, setMenuAberto] = useState(false);
-  useEffect(() => {
-    if (!menuAberto) return;
-    const fechar = (e) => { if (e.key === "Escape") setMenuAberto(false); };
-    window.addEventListener("keydown", fechar);
-    return () => window.removeEventListener("keydown", fechar);
-  }, [menuAberto]);
   const [listFilter, setListFilter] = useState("todos");
   const [showSaves, setShowSaves] = useState(false);
   const [showSaveDlg, setShowSaveDlg] = useState(false);
@@ -485,7 +478,7 @@ export default function Ensaios() {
     if (!ativo) return "bg-slate-100 text-slate-600 hover:bg-slate-200";
     if (["Falhou", "Não", "Refazer"].includes(opcao)) return "bg-rose-600 text-white";
     if (opcao === "Ajustar") return "bg-amber-500 text-white";
-    return "bg-blue-700 text-white";
+    return "bg-[#3a3ad8] text-white";
   };
   const autoGrow = (e) => { e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + "px"; };
   const sessaoPorBloco = useMemo(() => {
@@ -567,40 +560,68 @@ export default function Ensaios() {
     } catch { flash("Não foi possível gerar o PDF"); }
   };
 
-  const avatar = (tamanho) => currentUser?.photoURL
-    ? <img src={currentUser.photoURL} alt="" className={`${tamanho} rounded-full shrink-0 object-cover`} referrerPolicy="no-referrer" />
-    : <span className={`${tamanho} rounded-full shrink-0 bg-blue-100 text-blue-800 flex items-center justify-center`}><User size={16} /></span>;
-  const itemMenu = (Icone, rotulo, onClick, { disabled = false, extra = null, perigo = false } = {}) => (
-    <button onClick={() => { setMenuAberto(false); onClick(); }} disabled={disabled}
-      className={`w-full flex items-center gap-3 px-5 py-3 text-sm text-left transition disabled:opacity-50 ${perigo ? "text-rose-700 hover:bg-rose-50" : "text-slate-700 hover:bg-slate-50"}`}>
-      <Icone size={17} className={perigo ? "text-rose-600 shrink-0" : "text-blue-700 shrink-0"} />
-      <span className="flex-1">{rotulo}</span>
-      {extra}
-    </button>
+  // Ações do módulo (antes num menu próprio). No computador ficam numa coluna à direita;
+  // no celular, numa faixa de botões logo abaixo das etapas.
+  const ACOES = [
+    { id: "salvar", Icone: readOnly ? Lock : Save, rotulo: readOnly ? "Somente leitura" : "Salvar", onClick: onSaveClick, disabled: busy || readOnly, principal: true },
+    { id: "time", Icone: FolderOpen, rotulo: "Experimentos do time", onClick: () => setShowSaves(true), contador: cloudList.length || null },
+    { id: "analisar", Icone: FunctionSquare, rotulo: "Analisar dados", onClick: () => setShowAnalise(true) },
+    { id: "novo", Icone: RotateCcw, rotulo: "Novo rascunho", onClick: resetForm },
+    gestorMembros && { id: "membros", Icone: UserPlus, rotulo: "Membros do projeto", onClick: () => setShowMembros(true), contador: membros.length || null },
+    deferred && { id: "instalar", Icone: DownloadCloud, rotulo: "Instalar app", onClick: installApp },
+  ].filter(Boolean);
+  const contadorAcao = (n) => n ? <span className="ml-auto bg-[#ffb020] text-[#5a3a00] text-[11px] font-extrabold rounded-full min-w-5 h-5 px-1.5 flex items-center justify-center">{n}</span> : null;
+  const estiloAcao = (principal) => principal
+    ? "bg-[#3a3ad8] hover:bg-[#2f2fb8] text-white shadow-[0_3px_0_#1e1b78] border-2 border-transparent"
+    : "bg-white hover:bg-[#f1f4fb] text-[#12185a] border-2 border-[#e3e8f5]";
+
+  const ETAPAS = [[1, "Sobre o ensaio"], [2, "Experimento"], [3, "Finalizar e enviar"]];
+  const passos = (
+    <nav aria-label="Etapas do ensaio" className="mb-4">
+      <ol className="flex items-center gap-1.5 sm:gap-2">
+        {ETAPAS.map(([n, rotulo], i) => {
+          const atual = step === n, feita = step > n;
+          return (
+            <li key={n} className={`flex items-center gap-1.5 sm:gap-2 ${i < ETAPAS.length - 1 ? "flex-1" : ""}`}>
+              <button type="button" onClick={() => setStep(n)} aria-current={atual ? "step" : undefined}
+                className="min-h-11 flex items-center gap-2 rounded-2xl pr-1 sm:pr-2 text-left">
+                <span className={`w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full flex items-center justify-center font-extrabold border-2 transition-colors ${
+                  atual ? "bg-[#3a3ad8] border-[#3a3ad8] text-white shadow-[0_3px_0_#1e1b78]"
+                  : feita ? "bg-[#eef1ff] border-[#c7d0ff] text-[#2f2fb8]" : "bg-white border-[#dbe3f5] text-[#4a5280]"}`}>{n}</span>
+                <span className={`font-extrabold text-sm sm:text-base leading-tight ${atual ? "text-[#12185a]" : "text-[#4a5280]"} ${atual ? "" : "sr-only sm:not-sr-only"}`}>{rotulo}</span>
+              </button>
+              {i < ETAPAS.length - 1 && <span aria-hidden="true" className={`flex-1 h-1 rounded-full min-w-3 ${feita ? "bg-[#c7d0ff]" : "bg-[#e3e8f5]"}`} />}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
-  const menuUsuario = menuAberto && (
-    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Menu do usuário">
-      <div className="absolute inset-0 bg-black/40" onClick={() => setMenuAberto(false)} />
-      <aside className="absolute right-0 top-0 h-full w-72 max-w-[85vw] bg-white shadow-2xl flex flex-col">
-        <div className="bg-gradient-to-r from-[#12185a] via-[#1e1b78] to-[#3a3ad8] text-white px-5 pt-5 pb-4" style={{ paddingTop: "calc(1.25rem + env(safe-area-inset-top, 0px))" }}>
-          <div className="flex items-start justify-between gap-2">
-            {avatar("w-12 h-12 ring-2 ring-white/40")}
-            <button onClick={() => setMenuAberto(false)} aria-label="Fechar menu" className="text-white/70 hover:text-white p-1 -mr-1"><X size={20} /></button>
-          </div>
-          <div className="mt-3 font-semibold truncate">{currentUser?.name}</div>
-          {currentUser?.email && <div className="text-xs text-blue-100 truncate">{currentUser.email}</div>}
-          {isAdmin && <span className="inline-block mt-2 text-[10px] font-bold bg-amber-400 text-blue-950 rounded px-1.5 py-0.5">ADMIN</span>}
-        </div>
-        <nav className="flex-1 overflow-y-auto py-2">
-          {itemMenu(readOnly ? Lock : Save, readOnly ? "Somente leitura" : "Salvar", onSaveClick, { disabled: busy || readOnly })}
-          {itemMenu(FolderOpen, "Experimentos do time", () => setShowSaves(true), { extra: cloudList.length > 0 && <span className="bg-amber-400 text-blue-950 text-[11px] font-bold rounded-full min-w-5 h-5 px-1.5 flex items-center justify-center">{cloudList.length}</span> })}
-          {itemMenu(FunctionSquare, "Analisar dados", () => setShowAnalise(true))}
-          {itemMenu(RotateCcw, "Novo rascunho", resetForm)}
-          {gestorMembros && itemMenu(UserPlus, "Membros do projeto", () => setShowMembros(true), { extra: <span className="text-xs text-slate-400">{membros.length}</span> })}
-          {deferred && itemMenu(DownloadCloud, "Instalar app", installApp)}
-        </nav>
-      </aside>
+  const faixaAcoes = (
+    <div className="lg:hidden -mx-4 sm:-mx-6 px-4 sm:px-6 mb-5 flex gap-2 overflow-x-auto [scrollbar-width:none]" aria-label="Ações dos ensaios" role="toolbar">
+      {ACOES.map(({ id, Icone, rotulo, onClick, disabled, principal, contador }) => (
+        <button key={id} type="button" onClick={onClick} disabled={disabled}
+          className={`shrink-0 min-h-11 flex items-center gap-2 rounded-xl px-3.5 font-extrabold text-sm whitespace-nowrap disabled:opacity-60 ${estiloAcao(principal)}`}>
+          <Icone size={18} aria-hidden="true" />{rotulo}{contadorAcao(contador)}
+        </button>
+      ))}
     </div>
+  );
+  const colunaAcoes = (
+    <aside aria-label="Ações dos ensaios" className="hidden lg:flex flex-col gap-3 w-[260px] shrink-0 sticky top-20">
+      <div className="bg-white rounded-3xl border border-[#dbe3f5] p-4 flex flex-col gap-2">
+        <div className="flex items-center justify-between mb-1">
+          <h2 className="font-titulo text-xl text-[#12185a]">Ações</h2>
+          {isAdmin && <span className="text-[11px] font-extrabold bg-[#fff6e0] text-[#8a5300] border border-[#ffe1a1] rounded-full px-2 py-0.5">Gestor</span>}
+        </div>
+        {ACOES.map(({ id, Icone, rotulo, onClick, disabled, principal, contador }) => (
+          <button key={id} type="button" onClick={onClick} disabled={disabled}
+            className={`w-full min-h-11 flex items-center gap-2.5 rounded-xl px-3.5 font-extrabold text-sm text-left disabled:opacity-60 ${estiloAcao(principal)}`}>
+            <Icone size={18} aria-hidden="true" className="shrink-0" /><span className="flex-1">{rotulo}</span>{contadorAcao(contador)}
+          </button>
+        ))}
+      </div>
+    </aside>
   );
 
   if (showAnalise) return <AnalisarDados blocos={blocos} onClose={() => setShowAnalise(false)} dadosIniciais={ensaioItems.length && ensaioRows.length ? { headers: ensaioItems.map(i => i.titulo), rows: ensaioRows.map(r => Object.fromEntries(ensaioItems.map(i => [i.titulo, r[i.id] ?? ""]))) } : null} />;
@@ -609,37 +630,20 @@ export default function Ensaios() {
   if (semAcesso && !gestorMembros) return <SemAcesso />;
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-50 text-slate-800" style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
-      {/* Barra do módulo: etapas do experimento e menu de ações (salvar, abrir, analisar...). */}
-      <div className="bg-white border-b border-slate-200">
-        <h1 className="sr-only">Ensaios</h1>
-        <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-2">
-          <nav aria-label="Etapas" className="flex flex-wrap gap-2 flex-1 min-w-0">
-            {[[1, "Sobre"], [2, "Experimento"], [3, "Finalizar e enviar para o drive"]].map(([n, rotulo]) => (
-              <button key={n} onClick={() => setStep(n)} aria-current={step === n ? "step" : undefined}
-                className={`font-titulo whitespace-nowrap text-sm sm:text-lg leading-none px-4 sm:px-6 min-h-11 rounded-full transition shadow-sm ${step === n ? "bg-red-600 text-white" : "bg-slate-100 text-slate-900 hover:bg-sky-100"}`}>
-                {rotulo}
-              </button>
-            ))}
-          </nav>
-          <button onClick={() => setMenuAberto(true)} aria-label="Abrir menu dos ensaios" aria-expanded={menuAberto}
-            className="shrink-0 min-h-11 flex items-center gap-2 bg-[#12185a] hover:bg-[#1e1b78] text-white rounded-full pl-1.5 pr-4 transition relative">
-            {avatar("w-8 h-8")}
-            <Menu size={20} /> <span className="text-sm font-semibold">Menu</span>
-            {cloudList.length > 0 && <span className="absolute -top-1 -right-1 bg-amber-400 text-blue-950 text-[10px] font-bold rounded-full min-w-4 h-4 px-1 flex items-center justify-center">{cloudList.length}</span>}
-          </button>
-        </div>
-      </div>
-
-      <main className="w-full flex-1 max-w-6xl mx-auto px-4 py-6">
+    <div className="flex-1 flex flex-col text-[#12185a]">
+      <h1 className="sr-only">Ensaios</h1>
+      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 py-5 sm:py-6 flex gap-6 items-start">
+      <div className="flex-1 min-w-0">
+        {passos}
+        {faixaAcoes}
         {currentExp?.id && (
           <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 bg-white border border-slate-200 rounded-lg px-3 py-2">
             <span className="text-slate-700 font-semibold truncate max-w-[60%]">{currentExp.title}</span>
             <span>dono: {currentExp.ownerId === currentUser?.uid ? "você" : currentExp.ownerName}</span>
-            {!readOnly && currentExp.ownerId !== currentUser?.uid && <span className="text-blue-700 font-medium">você pode editar</span>}
+            {!readOnly && currentExp.ownerId !== currentUser?.uid && <span className="text-[#3a3ad8] font-medium">você pode editar</span>}
             <span className="ml-auto flex items-center gap-3">
-              <button onClick={() => { setStep(3); setTimeout(() => document.getElementById("secao-comentarios")?.scrollIntoView({ behavior: "smooth" }), 50); }} className="flex items-center gap-1 text-blue-700 font-medium"><MessageSquare size={13} /> Comentários</button>
-              <button onClick={() => copiarLink(currentExp.id)} className="flex items-center gap-1 text-blue-700 font-medium"><Link2 size={13} /> Copiar link</button>
+              <button onClick={() => { setStep(3); setTimeout(() => document.getElementById("secao-comentarios")?.scrollIntoView({ behavior: "smooth" }), 50); }} className="flex items-center gap-1 text-[#3a3ad8] font-medium"><MessageSquare size={13} /> Comentários</button>
+              <button onClick={() => copiarLink(currentExp.id)} className="flex items-center gap-1 text-[#3a3ad8] font-medium"><Link2 size={13} /> Copiar link</button>
             </span>
           </div>
         )}
@@ -648,29 +652,29 @@ export default function Ensaios() {
 
         {/* ETAPA 1 — SOBRE: configuração do ensaio e montagem do checklist */}
         {step === 1 && (<div className="space-y-6">
-          <section className="bg-white rounded-xl border border-slate-200 p-4">
-            <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">Equipe</h2>
+          <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+            <h2 className="font-titulo text-lg text-[#12185a] mb-3">Equipe</h2>
             <div className="inline-flex flex-wrap rounded-lg border border-slate-200 p-0.5 bg-slate-50 mb-1">
               {EQUIPES.map(eq => {
                 const ativa = equipeDaCategoria(categoriaAtiva) === eq.id;
                 const primeira = CATEGORIAS.find(c => c.equipe === eq.id && !c.oculta);
                 return (<button key={eq.id} disabled={!primeira} onClick={() => primeira && !ativa && setCategoriaAtiva(primeira.id)}
                   title={primeira ? eq.descricao : "Checklist desta equipe em preparação"}
-                  className={`px-3 py-1.5 text-sm font-medium rounded-md transition ${ativa ? "bg-blue-700 text-white shadow" : primeira ? "text-slate-600 hover:bg-slate-100" : "text-slate-400 cursor-not-allowed"}`}>
+                  className={`px-3 py-1.5 text-sm font-medium rounded-md transition ${ativa ? "bg-[#3a3ad8] text-white shadow" : primeira ? "text-slate-600 hover:bg-slate-100" : "text-slate-400 cursor-not-allowed"}`}>
                   {eq.label}{!primeira && <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide">em breve</span>}
                 </button>);
               })}
             </div>
             <p className="text-xs text-slate-500 mb-4">{equipeMeta(equipeDaCategoria(categoriaAtiva)).descricao}</p>
-            <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">Categoria do experimento</h2>
+            <h2 className="font-titulo text-lg text-[#12185a] mb-3">Categoria do experimento</h2>
             <div className="grid sm:grid-cols-2 gap-2">
               {CATEGORIAS.filter(cat => cat.equipe === equipeDaCategoria(categoriaAtiva) && (!cat.oculta || cat.id === categoriaAtiva)).map(cat => {
                 const Icone = ICONES_CATEGORIA[cat.icone] || Waves;
                 const ativo = categoriaAtiva === cat.id;
                 return (<button key={cat.id} onClick={() => setCategoriaAtiva(cat.id)}
-                  className={`text-left rounded-xl border-2 p-3 transition ${ativo ? "border-blue-600 bg-blue-50" : "border-slate-200 hover:border-blue-300"}`}>
+                  className={`text-left rounded-xl border-2 p-3 transition ${ativo ? "border-[#3a3ad8] bg-blue-50" : "border-slate-200 hover:border-blue-300"}`}>
                   <div className="flex items-center gap-2 mb-1">
-                    <Icone size={16} className={ativo ? "text-blue-700" : "text-slate-400"} />
+                    <Icone size={16} className={ativo ? "text-[#3a3ad8]" : "text-slate-400"} />
                     <span className={`text-sm font-bold ${ativo ? "text-blue-800" : "text-slate-700"}`}>{cat.label}</span>
                   </div>
                   <p className="text-xs text-slate-500">{cat.descricao}</p>
@@ -679,33 +683,33 @@ export default function Ensaios() {
             </div>
           </section>
 
-          <section className="bg-white rounded-xl border border-slate-200 p-4">
+          <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
             {categoriaAtiva === "veiculo" ? (<>
               <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
-                <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Fases da missão</h2>
-                <button onClick={() => setMeta({ ...meta, fases: (meta.fases || []).length === FASES_MISSAO.length ? [] : FASES_MISSAO.map(f => f.id) })} className="text-xs font-semibold text-blue-700 hover:text-blue-900">
+                <h2 className="font-titulo text-lg text-[#12185a]">Fases da missão</h2>
+                <button onClick={() => setMeta({ ...meta, fases: (meta.fases || []).length === FASES_MISSAO.length ? [] : FASES_MISSAO.map(f => f.id) })} className="text-xs font-semibold text-[#3a3ad8] hover:text-blue-900">
                   {(meta.fases || []).length === FASES_MISSAO.length ? "Limpar seleção" : "Missão completa"}
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
                 {FASES_MISSAO.map(f => { const on = (meta.fases || []).includes(f.id); return (
                   <button key={f.id} onClick={() => setMeta({ ...meta, fases: on ? meta.fases.filter(x => x !== f.id) : [...(meta.fases || []), f.id] })}
-                    className={`text-xs font-medium px-2.5 py-1.5 rounded-full border transition ${on ? "bg-blue-700 border-blue-700 text-white" : "bg-white border-slate-200 text-slate-600 hover:border-blue-300"}`}>{f.label}</button>
+                    className={`text-xs font-medium px-2.5 py-1.5 rounded-full border transition ${on ? "bg-[#3a3ad8] border-blue-700 text-white" : "bg-white border-slate-200 text-slate-600 hover:border-blue-300"}`}>{f.label}</button>
                 ); })}
               </div>
               <p className="text-xs text-slate-500 mt-2">Nenhuma fase marcada = missão completa (nada é escondido). O meio (aéreo/subaquático) de cada fase filtra os itens nas próximas telas e no impresso.</p>
             </>) : (<>
-              <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">Modo do ensaio</h2>
+              <h2 className="font-titulo text-lg text-[#12185a] mb-3">Modo do ensaio</h2>
               <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
                 {MODOS_ENSAIO.map(m => (<button key={m.id} onClick={() => setMeta({ ...meta, modoEnsaio: m.id })}
-                  className={`px-3 py-1.5 text-sm font-medium rounded-md transition ${meta.modoEnsaio === m.id ? "bg-blue-700 text-white shadow" : "text-slate-600 hover:bg-slate-100"}`}>{m.label}</button>))}
+                  className={`px-3 py-1.5 text-sm font-medium rounded-md transition ${meta.modoEnsaio === m.id ? "bg-[#3a3ad8] text-white shadow" : "text-slate-600 hover:bg-slate-100"}`}>{m.label}</button>))}
               </div>
               <p className="text-xs text-slate-500 mt-2">Esconde, nas próximas telas, o que não se aplica ao modo escolhido. Itens sem modo específico continuam aparecendo sempre.</p>
             </>)}
           </section>
 
-          <section className="bg-white rounded-xl border border-slate-200 p-4">
-            <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3 flex items-center gap-1.5"><Waves size={15} className="text-blue-700" /> Sobre o experimento</h2>
+          <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+            <h2 className="font-titulo text-lg text-[#12185a] mb-3 flex items-center gap-1.5"><Waves size={15} className="text-[#3a3ad8]" /> Sobre o experimento</h2>
             <label htmlFor="campo-nome-experimento" className="text-xs text-slate-500 font-medium">Nome do experimento <span className="text-rose-600">*</span></label>
             <input id="campo-nome-experimento" value={meta.nome} onChange={e => { setMeta({ ...meta, nome: e.target.value }); if (e.target.value.trim()) setNomeFaltando(false); }} placeholder="ex.: Resposta do casco ao pouso — série 1" className={`w-full mt-1 px-2 py-1.5 text-sm border rounded outline-none focus:border-blue-400 ${nomeFaltando && !meta.nome.trim() ? "border-rose-400 bg-rose-50/40" : "border-slate-200"}`} />
             <p className={`text-xs mt-1 mb-3 ${nomeFaltando && !meta.nome.trim() ? "text-rose-600" : "text-slate-400"}`}>Obrigatório para salvar. Também é o nome da pasta do experimento no Google Drive.</p>
@@ -750,15 +754,15 @@ export default function Ensaios() {
                 </button>
                 {camposFaltando.length > 0 && <p className="text-xs text-slate-500 text-center -mt-1">Preencha os campos em vermelho acima para liberar o envio (toque num deles para ir até o campo).</p>}
               </>)}
-              {avisoAtual && !avisoDesatualizado && avisoAtual.link && !avisoDeOutraPessoa && <a href={avisoAtual.link} target="_blank" rel="noreferrer" className="text-sm text-blue-700 font-medium inline-flex items-center gap-1">Ver o convite na agenda <ExternalLink size={13} /></a>}
+              {avisoAtual && !avisoDesatualizado && avisoAtual.link && !avisoDeOutraPessoa && <a href={avisoAtual.link} target="_blank" rel="noreferrer" className="text-sm text-[#3a3ad8] font-medium inline-flex items-center gap-1">Ver o convite na agenda <ExternalLink size={13} /></a>}
             </div>
           </section>
 
           <section>
             <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
-              <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5"><ClipboardList size={15} className="text-blue-700" /> Montar o checklist</h2>
+              <h2 className="font-titulo text-lg text-[#12185a] flex items-center gap-1.5"><ClipboardList size={15} className="text-[#3a3ad8]" /> Montar o checklist</h2>
               <div className="flex items-center gap-2 flex-wrap">
-                {podeEditarBiblioteca && <button onClick={() => setLibEditMode(v => !v)} className={`text-sm px-3 py-1.5 rounded-lg font-medium flex items-center gap-1.5 ${libEditMode ? "bg-blue-700 text-white" : "bg-white border border-slate-200 text-slate-600"}`}><Pencil size={14} /> {libEditMode ? "Concluir edição" : "Editar biblioteca"}</button>}
+                {podeEditarBiblioteca && <button onClick={() => setLibEditMode(v => !v)} className={`text-sm px-3 py-1.5 rounded-lg font-medium flex items-center gap-1.5 ${libEditMode ? "bg-[#3a3ad8] text-white" : "bg-white border border-slate-200 text-slate-600"}`}><Pencil size={14} /> {libEditMode ? "Concluir edição" : "Editar biblioteca"}</button>}
                 {libEditMode && gestorMembros && <button onClick={restaurarPadrao} className="text-sm px-3 py-1.5 rounded-lg font-medium bg-white border border-slate-200 text-slate-600 flex items-center gap-1.5"><RotateCcw size={14} /> Restaurar padrão</button>}
               </div>
             </div>
@@ -778,19 +782,19 @@ export default function Ensaios() {
                 const todos = ids.length > 0 && ids.every(id => selecionados.has(id));
                 const marcados = ids.filter(id => selecionados.has(id)).length;
                 const aberto = grupoAberto(bloco.id, idx, blocosAtivos.length);
-                return (<div key={bloco.id} className="bg-white rounded-xl border border-slate-200 p-3">
+                return (<div key={bloco.id} className="bg-white rounded-3xl border border-[#dbe3f5] p-3">
                   <div className="flex items-start justify-between gap-2">
                     <button onClick={() => toggleGrupo(bloco.id)} className="flex items-start gap-2 text-left flex-1 min-w-0">
                       <ChevronDown size={15} className={`mt-1 text-slate-400 transition-transform shrink-0 ${aberto ? "rotate-180" : ""}`} />
                       <span className="min-w-0">
                         <span className="font-bold text-slate-800">{bloco.titulo}</span>
                         {bloco.fonte && <span className="text-[10px] uppercase tracking-wide text-slate-400 bg-slate-100 rounded px-1.5 py-0.5 ml-2">{bloco.fonte}</span>}
-                        <span className={`text-xs font-semibold ml-2 ${ids.length > 0 && todos ? "text-emerald-700" : "text-blue-700"}`}>{marcados}/{ids.length}</span>
+                        <span className={`text-xs font-semibold ml-2 ${ids.length > 0 && todos ? "text-emerald-700" : "text-[#3a3ad8]"}`}>{marcados}/{ids.length}</span>
                         <div className="text-xs text-slate-500 mt-0.5">{bloco.resumo}</div>
                       </span>
                     </button>
                     <div className="flex items-center gap-1 shrink-0">
-                      {ids.length > 0 && <button onClick={e => { e.stopPropagation(); toggleBlocoInteiro(bloco); }} className="text-[11px] font-medium text-blue-700 hover:text-blue-900 px-1.5 py-1 whitespace-nowrap">{todos ? "desmarcar tudo" : "marcar tudo"}</button>}
+                      {ids.length > 0 && <button onClick={e => { e.stopPropagation(); toggleBlocoInteiro(bloco); }} className="text-[11px] font-medium text-[#3a3ad8] hover:text-blue-900 px-1.5 py-1 whitespace-nowrap">{todos ? "desmarcar tudo" : "marcar tudo"}</button>}
                       {libEditMode && !bloco.virtual && <><button onClick={() => openEditBloco(bloco)} className="text-slate-400 hover:text-blue-600 p-1"><Pencil size={14} /></button><button onClick={() => removeBloco(bloco.id)} className="text-slate-400 hover:text-rose-500 p-1"><Trash2 size={14} /></button></>}
                     </div>
                   </div>
@@ -806,15 +810,15 @@ export default function Ensaios() {
                         right={libEditMode && !bloco.virtual && <div onClick={e => e.stopPropagation()} className="flex gap-1 shrink-0"><button onClick={() => openEditItem(bloco.id, item)} className="text-slate-400 hover:text-blue-600 p-1"><Pencil size={13} /></button><button onClick={() => removeItem(bloco.id, item.id)} className="text-slate-400 hover:text-rose-500 p-1"><Trash2 size={13} /></button></div>}
                       />);
                     })}
-                    {libEditMode && !bloco.virtual && <button onClick={() => openNewItem(bloco.id)} className="text-xs text-blue-700 font-medium flex items-center gap-1 mt-1"><Plus size={13} /> Novo requisito neste bloco</button>}
+                    {libEditMode && !bloco.virtual && <button onClick={() => openNewItem(bloco.id)} className="text-xs text-[#3a3ad8] font-medium flex items-center gap-1 mt-1"><Plus size={13} /> Novo requisito neste bloco</button>}
                   </div>)}
                 </div>);
               })}
             </div>
-            {libEditMode && <button onClick={openNewBloco} className="mt-3 text-sm text-blue-700 font-medium flex items-center gap-1"><Plus size={15} /> Novo bloco</button>}
+            {libEditMode && <button onClick={openNewBloco} className="mt-3 text-sm text-[#3a3ad8] font-medium flex items-center gap-1"><Plus size={15} /> Novo bloco</button>}
           </section>
 
-          <button onClick={() => setStep(2)} className="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 rounded-xl transition">Ir para o Experimento (Campo) →</button>
+          <button onClick={() => setStep(2)} className="w-full bg-[#3a3ad8] hover:bg-[#2f2fb8] text-white font-semibold py-3 rounded-xl transition">Ir para o Experimento (Campo) →</button>
         </div>)}
 
         {/* ETAPA 2 — EXPERIMENTO: execução em campo */}
@@ -840,13 +844,13 @@ export default function Ensaios() {
           )}
 
           {selectedFlat.length === 0 ? (
-            <div className="text-center bg-white rounded-xl border border-slate-200 p-8">
+            <div className="text-center bg-white rounded-3xl border border-[#dbe3f5] p-8">
               <ClipboardList size={28} className="text-slate-300 mx-auto mb-2" />
               <p className="text-sm text-slate-500 mb-4">Você ainda não montou o checklist deste experimento. Volte para <b>Sobre</b> e marque as variáveis do ensaio em <b>Montar o checklist</b>.</p>
-              <button onClick={() => setStep(1)} className="text-sm bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-medium">Montar o checklist</button>
+              <button onClick={() => setStep(1)} className="text-sm bg-[#3a3ad8] hover:bg-[#2f2fb8] text-white px-4 py-2 rounded-lg font-medium">Montar o checklist</button>
             </div>
           ) : (<>
-            {sessaoItems.length > 0 && (<section className="bg-white rounded-xl border border-slate-200 p-3">
+            {sessaoItems.length > 0 && (<section className="bg-white rounded-3xl border border-[#dbe3f5] p-3">
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="text-sm font-semibold text-slate-700">Prontidão</span>
                 <span className={`text-sm font-bold flex items-center gap-1.5 ${sessaoFalhas > 0 ? "text-rose-600" : "text-slate-700"}`}>
@@ -869,13 +873,13 @@ export default function Ensaios() {
             </section>
 
             {sessaoItems.length > 0 && (<section>
-              <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><ClipboardCheck size={15} className="text-blue-700" /> Preencher o checklist</h2>
+              <h2 className="font-titulo text-lg text-[#12185a] mb-2 flex items-center gap-1.5"><ClipboardCheck size={15} className="text-[#3a3ad8]" /> Preencher o checklist</h2>
               <p className="text-xs text-slate-500 -mt-1.5 mb-2">Preencha aqui, durante o ensaio.</p>
               <div className="space-y-3">
                 {sessaoPorBloco.map((grupo, idx) => {
                   const verificados = grupo.itens.filter(itemVerificado).length;
                   const aberto = grupoAberto(grupo.id, idx, sessaoPorBloco.length);
-                  return (<div key={grupo.id} className="bg-white rounded-xl border border-slate-200 p-3">
+                  return (<div key={grupo.id} className="bg-white rounded-3xl border border-[#dbe3f5] p-3">
                     <button onClick={() => toggleGrupo(grupo.id)} className="w-full flex items-center justify-between gap-2 text-left">
                       <span className="flex items-center gap-2 min-w-0"><ChevronDown size={15} className={`text-slate-400 transition-transform shrink-0 ${aberto ? "rotate-180" : ""}`} /><span className="font-bold text-slate-800 truncate">{grupo.titulo}</span>{grupo.fonte && <span className="text-[10px] uppercase tracking-wide text-slate-400 bg-slate-100 rounded px-1.5 py-0.5 shrink-0">{grupo.fonte}</span>}</span>
                       <span className={`text-xs font-semibold shrink-0 ${verificados === grupo.itens.length ? "text-emerald-700" : "text-slate-500"}`}>{verificados}/{grupo.itens.length}</span>
@@ -905,10 +909,10 @@ export default function Ensaios() {
             )}
 
             <div className="flex flex-wrap items-center gap-2 pt-2">
-              <button onClick={onSaveClick} disabled={busy || readOnly} title={readOnly ? "Somente leitura" : "Salvar o progresso na nuvem"} className="text-sm bg-white border border-slate-200 hover:border-blue-400 disabled:opacity-50 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5">{readOnly ? <Lock size={15} /> : <Save size={15} className="text-blue-700" />} Salvar progresso</button>
+              <button onClick={onSaveClick} disabled={busy || readOnly} title={readOnly ? "Somente leitura" : "Salvar o progresso na nuvem"} className="text-sm bg-white border border-slate-200 hover:border-blue-400 disabled:opacity-50 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5">{readOnly ? <Lock size={15} /> : <Save size={15} className="text-[#3a3ad8]" />} Salvar progresso</button>
               <span className="text-xs text-slate-500">Grava o que foi preenchido até aqui. O envio ao Drive fica na próxima etapa.</span>
             </div>
-            <button onClick={() => setStep(3)} className="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 rounded-xl transition">Finalizar ensaio e anexar arquivos →</button>
+            <button onClick={() => setStep(3)} className="w-full bg-[#3a3ad8] hover:bg-[#2f2fb8] text-white font-semibold py-3 rounded-xl transition">Finalizar ensaio e anexar arquivos →</button>
           </>)}
         </div>)}
         {/* ETAPA 3 — FINALIZAR: evidências e envio ao Drive */}
@@ -932,10 +936,10 @@ export default function Ensaios() {
 
           {/* Sempre visível no fim: sem salvar ainda não há experimento para compartilhar,
               e só o dono (ou gestor) concede edição — nos outros casos explica o porquê. */}
-          <section className="bg-white rounded-xl border border-slate-200 p-4">
+          <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
             <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
-              <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5"><Share2 size={13} className="text-blue-700" /> Compartilhar</h3>
-              {currentExp?.id && <button onClick={() => copiarLink(currentExp.id)} className="text-xs font-semibold text-blue-700 hover:text-blue-900 flex items-center gap-1"><Link2 size={13} /> Copiar link do experimento</button>}
+              <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5"><Share2 size={13} className="text-[#3a3ad8]" /> Compartilhar</h3>
+              {currentExp?.id && <button onClick={() => copiarLink(currentExp.id)} className="text-xs font-semibold text-[#3a3ad8] hover:text-blue-900 flex items-center gap-1"><Link2 size={13} /> Copiar link do experimento</button>}
             </div>
             {!currentExp?.id ? (
               <p className="text-xs text-slate-500">Salve o experimento para liberar o compartilhamento — pelo botão de envio acima ou em <b>Salvar</b>, no menu.</p>
@@ -948,7 +952,7 @@ export default function Ensaios() {
                   <datalist id="lista-membros-editor">
                     {membros.filter(m => !(currentExp.editoresEmail || []).includes(m.email)).map(m => <option key={m.email} value={m.email}>{m.nome || m.email}</option>)}
                   </datalist>
-                  <button onClick={() => darEdicao(emailEditor.match(/[^\s<>]+@[^\s<>]+/)?.[0])} disabled={!/@/.test(emailEditor)} className="text-sm bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white px-3 rounded-lg font-medium whitespace-nowrap">Dar edição</button>
+                  <button onClick={() => darEdicao(emailEditor.match(/[^\s<>]+@[^\s<>]+/)?.[0])} disabled={!/@/.test(emailEditor)} className="text-sm bg-[#3a3ad8] hover:bg-[#2f2fb8] disabled:opacity-50 text-white px-3 rounded-lg font-medium whitespace-nowrap">Dar edição</button>
                 </div>
               ) : (
                 <p className="text-xs text-slate-500">Só o dono do experimento ou um gestor pode dar edição a outras pessoas.</p>
@@ -970,10 +974,9 @@ export default function Ensaios() {
           <Historico expId={currentExp?.id} />
 
         </div>)}
-      </main>
-
-
-      {menuUsuario}
+      </div>
+      {colunaAcoes}
+      </div>
 
       {/* Modal: editar/adicionar requisito */}
       {itemDraft && (<div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50" onClick={() => setItemDraft(null)}><div className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-5 max-h-[88vh] overflow-auto" onClick={e => e.stopPropagation()}>
@@ -1002,7 +1005,7 @@ export default function Ensaios() {
             <p className="text-[11px] text-slate-400 mt-1">Sem marcar nada, o item aparece em qualquer modo.</p>
           </div>
         </div>
-        <div className="flex gap-2 mt-4"><button onClick={() => setItemDraft(null)} className="flex-1 text-sm py-2 rounded-lg border border-slate-200 text-slate-600">Cancelar</button><button onClick={saveItemDraft} className="flex-1 text-sm py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold">Salvar</button></div>
+        <div className="flex gap-2 mt-4"><button onClick={() => setItemDraft(null)} className="flex-1 text-sm py-2 rounded-lg border border-slate-200 text-slate-600">Cancelar</button><button onClick={saveItemDraft} className="flex-1 text-sm py-2 rounded-lg bg-[#3a3ad8] hover:bg-[#2f2fb8] text-white font-semibold">Salvar</button></div>
       </div></div>)}
 
       {/* Modal: editar/adicionar bloco */}
@@ -1013,12 +1016,12 @@ export default function Ensaios() {
           <div><label className="text-xs text-slate-500 font-medium">Resumo</label><textarea value={blocoDraft.resumo} onChange={e => setBlocoDraft({ ...blocoDraft, resumo: e.target.value })} className="w-full mt-1 px-2 py-1.5 text-sm border border-slate-200 rounded outline-none focus:border-blue-400 h-16" /></div>
           <div><label className="text-xs text-slate-500 font-medium">Fonte (opcional)</label><input value={blocoDraft.fonte} onChange={e => setBlocoDraft({ ...blocoDraft, fonte: e.target.value })} placeholder="ex.: Guia HAUV · M1" className="w-full mt-1 px-2 py-1.5 text-sm border border-slate-200 rounded outline-none focus:border-blue-400" /></div>
         </div>
-        <div className="flex gap-2 mt-4"><button onClick={() => setBlocoDraft(null)} className="flex-1 text-sm py-2 rounded-lg border border-slate-200 text-slate-600">Cancelar</button><button onClick={saveBlocoDraft} className="flex-1 text-sm py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold">Salvar</button></div>
+        <div className="flex gap-2 mt-4"><button onClick={() => setBlocoDraft(null)} className="flex-1 text-sm py-2 rounded-lg border border-slate-200 text-slate-600">Cancelar</button><button onClick={saveBlocoDraft} className="flex-1 text-sm py-2 rounded-lg bg-[#3a3ad8] hover:bg-[#2f2fb8] text-white font-semibold">Salvar</button></div>
       </div></div>)}
 
       {showSaves && (<div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50" onClick={() => setShowSaves(false)}><div className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-5 max-h-[82vh] flex flex-col" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between mb-3"><h3 className="font-bold text-slate-800 flex items-center gap-2"><Users size={18} className="text-blue-700" /> Experimentos do time</h3><button onClick={() => setShowSaves(false)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button></div>
-        <div className="flex gap-1.5 mb-3 text-xs">{[["todos", "Todos"], ["meus", "Meus"]].map(([k, lb]) => <button key={k} onClick={() => setListFilter(k)} className={`px-3 py-1 rounded-full font-medium ${listFilter === k ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-600"}`}>{lb}</button>)}</div>
+        <div className="flex items-center justify-between mb-3"><h3 className="font-bold text-slate-800 flex items-center gap-2"><Users size={18} className="text-[#3a3ad8]" /> Experimentos do time</h3><button onClick={() => setShowSaves(false)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button></div>
+        <div className="flex gap-1.5 mb-3 text-xs">{[["todos", "Todos"], ["meus", "Meus"]].map(([k, lb]) => <button key={k} onClick={() => setListFilter(k)} className={`px-3 py-1 rounded-full font-medium ${listFilter === k ? "bg-[#3a3ad8] text-white" : "bg-slate-100 text-slate-600"}`}>{lb}</button>)}</div>
         {(() => { const lst = cloudList.filter(x => listFilter === "meus" ? cloud.canEdit(x, currentUser?.uid, false) : true); return lst.length === 0 ? <p className="text-sm text-slate-500 py-6 text-center">Nenhum experimento ainda. Salve o primeiro pelo botão de salvar.</p> : (
           <ul className="space-y-2 overflow-auto">{lst.map(x => { const mine = x.ownerId === currentUser?.uid; const editable = cloud.canEdit(x, currentUser?.uid, isAdmin); const dt = x.updatedAt?.toDate ? x.updatedAt.toDate().toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : ""; return (
             <li key={x.id} className="flex items-center gap-2 border border-slate-200 rounded-lg p-2.5">
@@ -1026,7 +1029,7 @@ export default function Ensaios() {
                 <div className="text-sm font-medium text-slate-800 truncate">{x.title}</div>
                 <div className="text-xs text-slate-400 flex items-center gap-1.5"><User size={11} /> {mine ? "você" : x.ownerName} · {dt}{!editable && <span className="flex items-center gap-0.5 text-slate-400"><Lock size={10} /> leitura</span>}{editable && !mine && <span className="text-blue-600">editor</span>}</div>
                 <div className="flex flex-wrap items-center gap-1 mt-1">
-                  <span className="inline-block text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-100 rounded-full px-2 py-0.5">{categoriaMeta(x.modo).label}</span>
+                  <span className="inline-block text-[10px] font-semibold text-[#3a3ad8] bg-blue-50 border border-blue-100 rounded-full px-2 py-0.5">{categoriaMeta(x.modo).label}</span>
                   {x.resumoModo && <span className="inline-block text-[10px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-full px-2 py-0.5">{x.resumoModo}</span>}
                   {x.statusEstanqueidade && x.statusEstanqueidade !== "pendente" && (
                     <span className={`inline-block text-[10px] font-semibold rounded-full px-2 py-0.5 border ${x.statusEstanqueidade === "reprovado" ? "text-rose-700 bg-rose-50 border-rose-200" : x.statusEstanqueidade === "aprovado" ? "text-emerald-700 bg-emerald-50 border-emerald-200" : "text-amber-700 bg-amber-50 border-amber-200"}`}>
@@ -1046,10 +1049,10 @@ export default function Ensaios() {
             </li>); })}</ul>); })()}
       </div></div>)}
 
-      {showSaveDlg && (<div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50" onClick={() => setShowSaveDlg(false)}><div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5" onClick={e => e.stopPropagation()}><h3 className="font-bold text-slate-800 mb-1">Salvar experimento</h3><p className="text-xs text-slate-500 mb-3">O nome é obrigatório: identifica o experimento na lista do time e vira o nome da pasta dele no Google Drive.</p><input autoFocus value={saveTitle} onChange={e => setSaveTitle(e.target.value)} onKeyDown={e => e.key === "Enter" && saveTitle.trim() && persist(saveTitle)} placeholder="Nome do experimento" className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg outline-none focus:border-blue-400" autoFocus /><div className="flex gap-2 mt-4"><button onClick={() => setShowSaveDlg(false)} className="flex-1 text-sm py-2 rounded-lg border border-slate-200 text-slate-600">Cancelar</button><button onClick={() => persist(saveTitle)} disabled={busy || !saveTitle.trim()} className="flex-1 text-sm py-2 rounded-lg bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-semibold">Salvar</button></div></div></div>)}
+      {showSaveDlg && (<div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50" onClick={() => setShowSaveDlg(false)}><div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5" onClick={e => e.stopPropagation()}><h3 className="font-bold text-slate-800 mb-1">Salvar experimento</h3><p className="text-xs text-slate-500 mb-3">O nome é obrigatório: identifica o experimento na lista do time e vira o nome da pasta dele no Google Drive.</p><input autoFocus value={saveTitle} onChange={e => setSaveTitle(e.target.value)} onKeyDown={e => e.key === "Enter" && saveTitle.trim() && persist(saveTitle)} placeholder="Nome do experimento" className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg outline-none focus:border-blue-400" autoFocus /><div className="flex gap-2 mt-4"><button onClick={() => setShowSaveDlg(false)} className="flex-1 text-sm py-2 rounded-lg border border-slate-200 text-slate-600">Cancelar</button><button onClick={() => persist(saveTitle)} disabled={busy || !saveTitle.trim()} className="flex-1 text-sm py-2 rounded-lg bg-[#3a3ad8] hover:bg-[#2f2fb8] disabled:opacity-60 text-white font-semibold">Salvar</button></div></div></div>)}
 
       {showAviso && previaAviso && (<div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50" onClick={() => !publicandoAviso && setShowAviso(false)}><div className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-5 max-h-[88vh] flex flex-col" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between mb-1"><h3 className="font-bold text-slate-800 flex items-center gap-2"><Megaphone size={18} className="text-blue-700" /> {avisoAtual ? "Enviar atualização do convite" : "Enviar convite para os membros"}</h3><button onClick={() => setShowAviso(false)} disabled={publicandoAviso} className="text-slate-400 hover:text-slate-600"><X size={18} /></button></div>
+        <div className="flex items-center justify-between mb-1"><h3 className="font-bold text-slate-800 flex items-center gap-2"><Megaphone size={18} className="text-[#3a3ad8]" /> {avisoAtual ? "Enviar atualização do convite" : "Enviar convite para os membros"}</h3><button onClick={() => setShowAviso(false)} disabled={publicandoAviso} className="text-slate-400 hover:text-slate-600"><X size={18} /></button></div>
         <p className="text-xs text-slate-500 mb-3">Vai como convite da sua agenda Google para <b>{convidadosAviso.length} membros do projeto</b>. Ninguém vê o e-mail dos outros convidados. {avisoAtual ? "Quem já recebeu ganha um e-mail com a mudança." : "Na primeira vez o Google pede para liberar o acesso à agenda: marque a caixa do Google Agenda."}</p>
         <div className="border border-slate-200 rounded-lg overflow-auto text-sm">
           <div className="bg-slate-50 px-3 py-2 border-b border-slate-200"><div className="font-semibold text-slate-800">{previaAviso.titulo}</div><div className="text-xs text-slate-500">{previaAviso.local}</div></div>
@@ -1062,21 +1065,21 @@ export default function Ensaios() {
           <p className="text-[11px] text-slate-500 mb-2">Manda este mesmo convite, marcado [TESTE], só para o e-mail abaixo. Os membros não recebem nada e o experimento não fica como avisado. Use um endereço diferente do seu: o Google não manda e-mail para quem cria o evento, só o põe na agenda.</p>
           <div className="flex gap-2">
             <input type="email" value={emailTeste} onChange={e => { setEmailTeste(e.target.value); setTesteEnviado(null); }} onKeyDown={e => e.key === "Enter" && enviarTeste()} placeholder="outro e-mail seu ou de um colega" className="flex-1 min-w-0 px-2 py-1.5 text-sm border border-slate-200 rounded bg-white outline-none focus:border-blue-400" />
-            <button onClick={enviarTeste} disabled={!emailTesteValido || enviandoTeste || publicandoAviso} className="text-sm px-3 py-1.5 rounded-lg border border-blue-300 bg-white text-blue-700 hover:bg-blue-50 disabled:opacity-50 font-medium flex items-center gap-1.5 whitespace-nowrap">{enviandoTeste ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} Enviar teste</button>
+            <button onClick={enviarTeste} disabled={!emailTesteValido || enviandoTeste || publicandoAviso} className="text-sm px-3 py-1.5 rounded-lg border border-blue-300 bg-white text-[#3a3ad8] hover:bg-blue-50 disabled:opacity-50 font-medium flex items-center gap-1.5 whitespace-nowrap">{enviandoTeste ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} Enviar teste</button>
           </div>
-          {testeEnviado && <p className="text-xs text-emerald-700 mt-2 flex items-center gap-1.5 flex-wrap"><CheckCircle2 size={13} /> Teste enviado para {testeEnviado.email}.{testeEnviado.link && <a href={testeEnviado.link} target="_blank" rel="noreferrer" className="text-blue-700 font-medium inline-flex items-center gap-0.5">ver na sua agenda <ExternalLink size={11} /></a>} Depois de conferir, apague o evento de teste da sua agenda.</p>}
+          {testeEnviado && <p className="text-xs text-emerald-700 mt-2 flex items-center gap-1.5 flex-wrap"><CheckCircle2 size={13} /> Teste enviado para {testeEnviado.email}.{testeEnviado.link && <a href={testeEnviado.link} target="_blank" rel="noreferrer" className="text-[#3a3ad8] font-medium inline-flex items-center gap-0.5">ver na sua agenda <ExternalLink size={11} /></a>} Depois de conferir, apague o evento de teste da sua agenda.</p>}
         </div>
         </>)}
-        <div className="flex gap-2 mt-4"><button onClick={() => setShowAviso(false)} disabled={publicandoAviso} className="flex-1 text-sm py-2 rounded-lg border border-slate-200 text-slate-600">Cancelar</button><button onClick={publicarAviso} disabled={publicandoAviso || enviandoTeste} className="flex-1 text-sm py-2 rounded-lg bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-semibold flex items-center justify-center gap-1.5">{publicandoAviso ? <><Loader2 size={15} className="animate-spin" /> Enviando…</> : <>{avisoAtual ? "Enviar atualização" : `Enviar convite a ${convidadosAviso.length} membros`}</>}</button></div>
+        <div className="flex gap-2 mt-4"><button onClick={() => setShowAviso(false)} disabled={publicandoAviso} className="flex-1 text-sm py-2 rounded-lg border border-slate-200 text-slate-600">Cancelar</button><button onClick={publicarAviso} disabled={publicandoAviso || enviandoTeste} className="flex-1 text-sm py-2 rounded-lg bg-[#3a3ad8] hover:bg-[#2f2fb8] disabled:opacity-60 text-white font-semibold flex items-center justify-center gap-1.5">{publicandoAviso ? <><Loader2 size={15} className="animate-spin" /> Enviando…</> : <>{avisoAtual ? "Enviar atualização" : `Enviar convite a ${convidadosAviso.length} membros`}</>}</button></div>
       </div></div>)}
 
       {showMembros && (<div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50" onClick={() => setShowMembros(false)}><div className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-5 max-h-[88vh] flex flex-col" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between mb-1"><h3 className="font-bold text-slate-800 flex items-center gap-2"><UserPlus size={18} className="text-blue-700" /> Membros do projeto ({membros.length})</h3><button onClick={() => setShowMembros(false)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button></div>
+        <div className="flex items-center justify-between mb-1"><h3 className="font-bold text-slate-800 flex items-center gap-2"><UserPlus size={18} className="text-[#3a3ad8]" /> Membros do projeto ({membros.length})</h3><button onClick={() => setShowMembros(false)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button></div>
         <p className="text-xs text-slate-500 mb-3">Quem recebe o aviso de ensaio planejado. Cole a lista como ela sai do Gmail (<span className="font-mono">Nome &lt;email&gt;, email, …</span>); quem já está na lista só tem o nome atualizado.</p>
         <textarea value={listaColada} onChange={e => setListaColada(e.target.value)} placeholder={"Fulano <fulano@gmail.com>,\nciclano@ifsul.edu.br"} className="w-full h-24 p-2 text-sm font-mono border border-slate-200 rounded-lg outline-none focus:border-blue-400" />
         <div className="flex items-center justify-between gap-2 mt-2 mb-3">
           <span className="text-xs text-slate-500">{listaColada.trim() ? `${lidosDaLista.length} e-mails reconhecidos${lidosDaLista.filter(m => !membros.some(x => x.email === m.email)).length ? `, ${lidosDaLista.filter(m => !membros.some(x => x.email === m.email)).length} novos` : ""}` : ""}</span>
-          <button onClick={salvarMembrosColados} disabled={!lidosDaLista.length} className="text-sm bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white px-3 py-1.5 rounded-lg font-medium">Adicionar à lista</button>
+          <button onClick={salvarMembrosColados} disabled={!lidosDaLista.length} className="text-sm bg-[#3a3ad8] hover:bg-[#2f2fb8] disabled:opacity-50 text-white px-3 py-1.5 rounded-lg font-medium">Adicionar à lista</button>
         </div>
         {erroMembros && <p className="text-xs bg-amber-50 text-amber-800 rounded-lg px-3 py-2 mb-2 flex gap-1.5"><AlertTriangle size={14} className="mt-0.5 shrink-0" />O Firestore recusou a leitura da lista ({erroMembros}). Confira se as regras novas foram publicadas: <span className="font-mono">firebase deploy --only firestore:rules</span>.</p>}
         <ul className="overflow-auto divide-y divide-slate-100 border border-slate-200 rounded-lg">
@@ -1088,7 +1091,7 @@ export default function Ensaios() {
         </ul>
       </div></div>)}
 
-      {toast && <div className="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-sm px-4 py-2 rounded-lg shadow-lg z-50">{toast}</div>}
+      {toast && <div className="fixed bottom-24 md:bottom-4 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-sm px-4 py-2 rounded-lg shadow-lg z-50">{toast}</div>}
     </div>
   );
 }

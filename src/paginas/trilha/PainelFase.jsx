@@ -94,7 +94,7 @@ function Abas({ conteudo, quiz, estrelas }) {
   };
 
   return (
-    <div ref={topo} className="flex flex-col gap-4 scroll-mt-4">
+    <div ref={topo} className="flex flex-col gap-4 scroll-mt-20">
       <div role="tablist" aria-label="Partes da fase" onKeyDown={teclas} className="flex gap-1 bg-[#eef2fb] p-1 rounded-2xl">
         {abas.map((a) => {
           const ativa = aba === a.id;
@@ -199,7 +199,7 @@ const PainelFase = forwardRef(function PainelFase(
 
   return (
     <aside ref={ref} aria-label="Fase selecionada" tabIndex={-1}
-      className="bg-white rounded-3xl border border-[#dbe3f5] shadow-[0_12px_32px_-18px_rgba(18,24,90,0.35)] p-5 sm:p-7 scroll-mt-4 outline-none">
+      className="bg-white rounded-3xl border border-[#dbe3f5] shadow-[0_12px_32px_-18px_rgba(18,24,90,0.35)] p-5 sm:p-7 scroll-mt-20 outline-none">
       <div className="flex gap-2 flex-wrap mb-2.5">
         <span className="bg-[#e0e7ff] text-[#1e1b78] font-extrabold text-[13px] px-2.5 py-1 rounded-lg">{rotuloFase(trilha, etapa.id)}</span>
         <span className="bg-[#fff3d6] text-[#8a5300] font-extrabold text-[13px] px-2.5 py-1 rounded-lg">{ROTULO_TIPO[etapa.tipo]}</span>

@@ -35,14 +35,14 @@ function Miniatura({ arquivo, att, iconePadrao: IconePadrao }) {
 function CardArquivos({ titulo, descricao, Icone, accept, pendentes, onAdicionar, onRemoverPendente, progresso, enviados, onRemoverEnviado, bloqueado }) {
   const inputRef = useRef(null);
   return (
-    <section className="bg-white rounded-xl border border-slate-200 p-4">
+    <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
       <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
-        <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5">
-          <Icone size={15} className="text-blue-700" /> {titulo}
-          {pendentes.length + enviados.length > 0 && <span className="text-blue-700">({pendentes.length + enviados.length})</span>}
+        <h2 className="font-titulo text-lg text-[#12185a] flex items-center gap-1.5">
+          <Icone size={15} className="text-[#3a3ad8]" /> {titulo}
+          {pendentes.length + enviados.length > 0 && <span className="text-[#3a3ad8]">({pendentes.length + enviados.length})</span>}
         </h2>
         {!bloqueado && (
-          <button onClick={() => inputRef.current?.click()} className="text-sm bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+          <button onClick={() => inputRef.current?.click()} className="text-sm bg-white border border-blue-200 text-[#3a3ad8] hover:bg-blue-50 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
             <Plus size={15} /> Adicionar arquivos
           </button>
         )}
@@ -64,7 +64,7 @@ function CardArquivos({ titulo, descricao, Icone, accept, pendentes, onAdicionar
                   <div className="text-sm font-medium text-slate-800 truncate" title={f.name}>{f.name}</div>
                   <div className="text-xs text-slate-400">{tamanho(f.size)}</div>
                   {pct === undefined
-                    ? <div className="text-[11px] text-blue-700">aguardando envio</div>
+                    ? <div className="text-[11px] text-[#3a3ad8]">aguardando envio</div>
                     : <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden mt-1"><div className="h-full bg-blue-600 rounded-full transition-all" style={{ width: `${pct}%` }} /></div>}
                 </div>
                 {!bloqueado && (
@@ -253,8 +253,8 @@ export default function Finalizar({
         pendentes={pendentes.logs} onAdicionar={adicionar("logs")} onRemoverPendente={tirarPendente("logs")}
         progresso={progresso} enviados={logsEnviados} onRemoverEnviado={removerEnviado} bloqueado={enviando || readOnly} />
 
-      <section className="bg-white rounded-xl border border-slate-200 p-4">
-        <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3 flex items-center gap-1.5"><FileText size={15} className="text-blue-700" /> Folha de campo e exportação</h2>
+      <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+        <h2 className="font-titulo text-lg text-[#12185a] mb-3 flex items-center gap-1.5"><FileText size={15} className="text-[#3a3ad8]" /> Folha de campo e exportação</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4">
           {[
             ["Checklist verificado", `${resumo.verificados}/${resumo.totalChecklist}`, resumo.falhas ? `${resumo.falhas} ${resumo.falhas === 1 ? "falhou" : "falharam"}` : null],
@@ -265,25 +265,25 @@ export default function Finalizar({
             <div key={rotulo} className="bg-slate-50 rounded-lg px-3 py-2">
               <div className="text-xs text-slate-500">{rotulo}</div>
               <div className="text-lg font-bold text-slate-800 tabular-nums">{valor}</div>
-              {extra && <div className={`text-[11px] ${rotulo === "Checklist verificado" ? "text-rose-600" : "text-blue-700"}`}>{extra}</div>}
+              {extra && <div className={`text-[11px] ${rotulo === "Checklist verificado" ? "text-rose-600" : "text-[#3a3ad8]"}`}>{extra}</div>}
             </div>
           ))}
         </div>
         <div className="flex flex-wrap gap-2">
-          <button onClick={onBaixarPdf} className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><FileText size={15} className="text-blue-700" /> Baixar folha de campo (PDF)</button>
-          {onBaixarCsv && <button onClick={onBaixarCsv} className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><Download size={15} className="text-blue-700" /> Baixar CSV</button>}
-          <button onClick={onExportarJson} className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><FileJson size={15} className="text-blue-700" /> Exportar (.json)</button>
-          <label className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5 cursor-pointer"><Upload size={15} className="text-blue-700" /> Importar (.json)<input type="file" accept=".json" onChange={onImportarJson} className="hidden" /></label>
-          {folhaPdf?.webViewLink && <a href={folhaPdf.webViewLink} target="_blank" rel="noreferrer" className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><ExternalLink size={15} className="text-blue-700" /> Folha no Drive</a>}
+          <button onClick={onBaixarPdf} className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><FileText size={15} className="text-[#3a3ad8]" /> Baixar folha de campo (PDF)</button>
+          {onBaixarCsv && <button onClick={onBaixarCsv} className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><Download size={15} className="text-[#3a3ad8]" /> Baixar CSV</button>}
+          <button onClick={onExportarJson} className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><FileJson size={15} className="text-[#3a3ad8]" /> Exportar (.json)</button>
+          <label className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5 cursor-pointer"><Upload size={15} className="text-[#3a3ad8]" /> Importar (.json)<input type="file" accept=".json" onChange={onImportarJson} className="hidden" /></label>
+          {folhaPdf?.webViewLink && <a href={folhaPdf.webViewLink} target="_blank" rel="noreferrer" className="text-sm bg-white border border-slate-200 hover:border-blue-400 text-slate-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><ExternalLink size={15} className="text-[#3a3ad8]" /> Folha no Drive</a>}
         </div>
       </section>
 
       <section className="bg-white rounded-xl border-2 border-blue-200 p-4">
-        <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3 flex items-center gap-1.5"><CloudUpload size={15} className="text-blue-700" /> Envio para o Google Drive</h2>
+        <h2 className="font-titulo text-lg text-[#12185a] mb-3 flex items-center gap-1.5"><CloudUpload size={15} className="text-[#3a3ad8]" /> Envio para o Google Drive</h2>
         <div className="text-sm bg-slate-50 rounded-lg p-3 mb-4 font-mono leading-7 overflow-x-auto">
-          <div className="flex items-center gap-1.5 whitespace-nowrap"><Folder size={15} className="text-blue-700 shrink-0" /> Hydrone</div>
-          <div className="flex items-center gap-1.5 whitespace-nowrap pl-5"><Folder size={15} className="text-blue-700 shrink-0" /> {nomeData}</div>
-          <div className="flex items-center gap-1.5 whitespace-nowrap pl-10"><FolderOpen size={15} className="text-blue-700 shrink-0" /> {nomeExperimento || <span className="text-rose-600 font-sans">(sem nome — obrigatório)</span>}</div>
+          <div className="flex items-center gap-1.5 whitespace-nowrap"><Folder size={15} className="text-[#3a3ad8] shrink-0" /> Hydrone</div>
+          <div className="flex items-center gap-1.5 whitespace-nowrap pl-5"><Folder size={15} className="text-[#3a3ad8] shrink-0" /> {nomeData}</div>
+          <div className="flex items-center gap-1.5 whitespace-nowrap pl-10"><FolderOpen size={15} className="text-[#3a3ad8] shrink-0" /> {nomeExperimento || <span className="text-rose-600 font-sans">(sem nome — obrigatório)</span>}</div>
           <div className="flex items-center gap-1.5 whitespace-nowrap pl-15"><FileText size={15} className="text-slate-500 shrink-0" /> {NOME_PDF}</div>
           <div className="flex items-center gap-1.5 whitespace-nowrap pl-15"><Folder size={15} className="text-slate-500 shrink-0" /> Fotos <span className="text-slate-400 font-sans text-xs">({totalFotos})</span></div>
           <div className="flex items-center gap-1.5 whitespace-nowrap pl-15"><Folder size={15} className="text-slate-500 shrink-0" /> Logs <span className="text-slate-400 font-sans text-xs">({totalLogs})</span></div>
@@ -331,14 +331,14 @@ export default function Finalizar({
         )}
 
         <button onClick={enviarTudo} disabled={!podeEnviar || enviando}
-          className="w-full bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2">
+          className="w-full bg-[#3a3ad8] hover:bg-[#2f2fb8] disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2">
           {enviando ? <Loader2 size={18} className="animate-spin" /> : <CloudUpload size={18} />}
           {enviando ? "Enviando…" : "Salvar tudo e enviar para o Google Drive"}
         </button>
 
         {pastaLink && !enviando && (
           <a href={cloud.linkPastaDrive(pastaLink)} target="_blank" rel="noreferrer"
-            className="mt-3 w-full text-sm text-blue-700 hover:text-blue-900 border border-blue-200 hover:bg-blue-50 rounded-xl py-2.5 flex items-center justify-center gap-1.5">
+            className="mt-3 w-full text-sm text-[#3a3ad8] hover:text-blue-900 border border-blue-200 hover:bg-blue-50 rounded-xl py-2.5 flex items-center justify-center gap-1.5">
             <FolderOpen size={15} /> Abrir a pasta {pastaEnviada?.nome || nomeExperimento ? `"${pastaEnviada?.nome || nomeExperimento}"` : "do experimento"} no Google Drive
           </a>
         )}
