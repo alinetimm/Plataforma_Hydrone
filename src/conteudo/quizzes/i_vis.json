@@ -8,7 +8,8 @@
       "Peixes rápidos demais",
       "Não existem datasets"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "Embaixo d'água a luz é absorvida e espalhada: falta luz, as cores somem com a distância, partículas geram ruído e a refração distorce a imagem."
   },
   {
     "id": "iv2",
@@ -19,7 +20,8 @@
       "controle PID",
       "comunicação MAVLink"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O Canny encontra bordas em etapas: suaviza a imagem, calcula o gradiente, afina as bordas e aplica dois limiares (histerese)."
   },
   {
     "id": "iv3",
@@ -30,7 +32,8 @@
       "CSV",
       "NED"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "No HSV a cor (H, matiz) fica separada da iluminação (V, brilho), então um intervalo de cor funciona melhor quando a luz muda."
   },
   {
     "id": "iv4",
@@ -41,7 +44,8 @@
       "O vermelho reflete no fundo",
       "A câmera não grava vermelho embaixo d'água"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "A água absorve primeiro os comprimentos de onda longos. O vermelho some nos primeiros metros e as imagens ficam azuladas ou esverdeadas."
   },
   {
     "id": "iv5",
@@ -52,7 +56,8 @@
       "Sincronizar a câmera com o GPS",
       "Ajustar o brilho da tela"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "A calibração estima os parâmetros intrínsecos (distância focal, centro óptico) e a distorção da lente, para corrigir a imagem e medir coisas nela."
   },
   {
     "id": "iv6",
@@ -63,7 +68,8 @@
       "Nenhum filtro faz isso",
       "Bilateral"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "O filtro bilateral faz a média só entre vizinhos parecidos em cor, então suaviza o ruído sem borrar as bordas. O gaussiano borra tudo por igual."
   },
   {
     "id": "iv7",
@@ -74,7 +80,8 @@
       "HSV",
       "BGR"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "O OpenCV usa BGR por herança histórica. Para mostrar no Matplotlib, converta com cv2.cvtColor(img, cv2.COLOR_BGR2RGB)."
   },
   {
     "id": "iv8",
@@ -85,7 +92,8 @@
       "A contagem de pixels por nível de intensidade",
       "A lista de arquivos da pasta"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O histograma conta quantos pixels há em cada nível de intensidade. Ajuda a ver contraste e exposição e é a base da equalização."
   },
   {
     "id": "iv9",
@@ -96,6 +104,7 @@
       "A câmera",
       "A Raspberry Pi 5"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O Ping 1D, da Blue Robotics, é um sonar (ecobatímetro): mede o tempo de ida e volta de um pulso de som para estimar a distância até o fundo."
   }
 ]

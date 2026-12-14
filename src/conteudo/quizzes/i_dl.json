@@ -8,7 +8,8 @@
       "A segmentação é sempre mais rápida",
       "A detecção usa deep learning e a segmentação usa só filtros"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "A detecção desenha uma caixa e dá uma classe para cada objeto. A segmentação semântica dá uma classe para cada pixel, com o contorno exato."
   },
   {
     "id": "id2",
@@ -19,7 +20,8 @@
       "O tamanho máximo da imagem",
       "A quantidade de parâmetros"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "mAP é a média, entre as classes, da área sob a curva precisão-recall. O mAP50-95 ainda faz a média em vários limiares de IoU, de 0,5 a 0,95."
   },
   {
     "id": "id3",
@@ -30,7 +32,8 @@
       "Copiar o modelo entre computadores",
       "Usar o mesmo modelo em duas tarefas sem retreinar"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "No transfer learning a gente parte de pesos já treinados num conjunto grande (como o COCO) e ajusta (fine-tuning) para as nossas imagens, com bem menos dados."
   },
   {
     "id": "id4",
@@ -41,7 +44,8 @@
       "Guardar as imagens ruins",
       "Aumentar o dataset"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "A validação mostra como o modelo vai em dados que ele não usou para treinar e guia os ajustes. O teste fica guardado para a avaliação final."
   },
   {
     "id": "id5",
@@ -52,7 +56,8 @@
       "O modelo roda rápido demais",
       "O dataset tem imagens demais"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "No overfitting o erro no treino cai e o erro na validação sobe: o modelo decorou os exemplos em vez de aprender o padrão."
   },
   {
     "id": "id6",
@@ -63,7 +68,8 @@
       "A velocidade de inferência",
       "A sobreposição entre a caixa (ou máscara) prevista e a real"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "IoU é a área da interseção dividida pela área da união entre a previsão e a anotação. 1 é sobreposição perfeita e 0 é nenhuma."
   },
   {
     "id": "id7",
@@ -74,7 +80,8 @@
       "Criar variações das imagens de treino (rotação, brilho, ruído) para generalizar melhor",
       "Treinar por mais épocas"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "Data augmentation cria variações das imagens de treino. O modelo vê mais situações e generaliza melhor, sem ninguém precisar anotar imagens novas."
   },
   {
     "id": "id8",
@@ -85,7 +92,8 @@
       "Encontra a maioria dos objetos que existem na imagem",
       "Precisa de poucas imagens"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "Recall é a fração dos objetos reais que o modelo encontrou. Precisão é a fração das detecções que estão certas."
   },
   {
     "id": "id9",
@@ -96,6 +104,7 @@
       "Excel",
       "ROS 2"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O grupo usa PyTorch, inclusive por baixo dos modelos YOLO da Ultralytics."
   }
 ]

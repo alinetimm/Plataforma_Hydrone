@@ -8,7 +8,8 @@
       "Submarinos de carga",
       "Satélites e boias oceânicas"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O projeto tem dois veículos que trabalham juntos: o Hydrone, que voa e mergulha, e o WhiteBoat, a base móvel de superfície."
   },
   {
     "id": "b2",
@@ -19,7 +20,8 @@
       "Pixhawk",
       "QGroundControl"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O WhiteBoat é um catamarã de superfície (USV) que serve de base e de plataforma de pouso para o Hydrone."
   },
   {
     "id": "b3",
@@ -30,7 +32,8 @@
       "Inspeção e Monitoramento",
       "Financeiro"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O grupo de Inspeção e Monitoramento cuida de visão computacional, deep learning e percepção subaquática."
   },
   {
     "id": "b4",
@@ -41,7 +44,8 @@
       "FINEP",
       "CNPq"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "A FINEP (Financiadora de Estudos e Projetos) financia o Hydrone."
   },
   {
     "id": "b5",
@@ -52,7 +56,8 @@
       "UFMG",
       "IFSul"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "A FURG executa o projeto, pelo NAUTEC. UFMG, UFPel e IFSul são parceiras."
   },
   {
     "id": "b6",
@@ -63,7 +68,8 @@
       "Inspeção subsea e monitoramento ambiental offshore",
       "Corrida de drones"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O foco do Hydrone são missões offshore: inspecionar estruturas submersas (subsea) e monitorar o ambiente marinho."
   },
   {
     "id": "b7",
@@ -74,7 +80,8 @@
       "Ele tem rodas e hélices",
       "Ele pode ser pilotado por duas pessoas ao mesmo tempo"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Híbrido aqui quer dizer que o mesmo veículo opera em dois meios: voa até o ponto de interesse e mergulha para a inspeção."
   },
   {
     "id": "b8",
@@ -85,7 +92,8 @@
       "Estação de recarga fixa no laboratório",
       "Simulador do Hydrone"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O WhiteBoat leva o Hydrone mais longe e serve de plataforma de pouso, o que amplia o alcance e o tempo das missões."
   },
   {
     "id": "b9",
@@ -96,6 +104,7 @@
       "No Restaurante Universitário",
       "Na Biblioteca Central"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "A base da equipe é o NAUTEC (Núcleo de Automação e Tecnologia) da FURG, em Rio Grande (RS), onde os veículos são montados e testados."
   }
 ]

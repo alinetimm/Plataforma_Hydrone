@@ -113,7 +113,7 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 
 ## Trilha: regras do jogo
 
-**Conteúdo.** `src/conteudo/trilha.json` define as três fases, a ordem das etapas e as mensagens. Cada etapa tem um arquivo `src/conteudo/trilha/<id>.md`: frontmatter YAML (`id`, `titulo`, `tipo`, `piada` e, quando houver, `video`, `link` ou `fotoEquipe`), seguido do corpo em Markdown (parágrafo de introdução e lista de pontos). Os quizzes ficam em `src/conteudo/quizzes/<id>.json`, com `{ id, pergunta, opcoes[4], correta }`. A foto interativa fica em `src/conteudo/anatomia.json`. Carregue tudo com `import.meta.glob` (`eager`, `query: "?raw"` para os `.md`). Editar a trilha é editar esses arquivos e abrir um pull request.
+**Conteúdo.** `src/conteudo/trilha.json` define as três fases, a ordem das etapas e as mensagens. Cada etapa tem um arquivo `src/conteudo/trilha/<id>.md`: frontmatter YAML (`id`, `titulo`, `tipo`, `piada` e, quando houver, `video`, `link`, `fotoEquipe` ou `materiais`), seguido do corpo em Markdown (introdução que explica o porquê do assunto, subtítulos `###` e listas com os pontos principais). `materiais` é a lista "Para saber mais" do painel: `{ tipo: "video" | "leitura" | "pratica", titulo, fonte, url, idioma? }` (`idioma: "en"` mostra "em inglês"; sem ele, vale português). Os quizzes ficam em `src/conteudo/quizzes/<id>.json`, com `{ id, pergunta, opcoes[4], correta, explicacao }` (`explicacao` é opcional, mas toda pergunta deve ter uma). A foto interativa fica em `src/conteudo/anatomia.json`. Carregue tudo com `import.meta.glob` (`eager`, `query: "?raw"` para os `.md`). Editar a trilha é editar esses arquivos e abrir um pull request.
 
 **Tipos de etapa.** `leitura` (texto e mini-quiz), `video` (texto, cartão do YouTube que abre em nova aba e mini-quiz), `foto` (foto interativa e desafio) e `selo` (botão "Resgatar selo").
 
@@ -124,10 +124,12 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 - Clicar numa etapa travada abre o painel com a mensagem `mensagens.bloqueado`.
 - A próxima etapa disponível ganha o balão "Começar".
 
+**Painel em abas.** Etapas com quiz (`leitura` e `video`) mostram duas abas no painel: "Conteúdo" (piada, texto, vídeo ou link e "Para saber mais") e "Mini-quiz". A aba do quiz mostra as estrelas quando a etapa já foi concluída. O fim do conteúdo tem o botão "Ir para o mini-quiz", e o quiz, depois de um erro, tem "Rever o conteúdo". As duas abas ficam montadas, então trocar de aba não perde as respostas. Etapas `foto` e `selo` não têm abas.
+
 **Mini-quiz.**
 - Cada `quizzes/<id>.json` é um banco de perguntas (hoje, 9). Cada rodada mostra `PERGUNTAS_POR_RODADA` (3, em `regras.js`), sorteadas por `sortearRodada`: dá preferência às que a pessoa ainda não viu naquela etapa, nesta sessão, e nunca repete exatamente o conjunto da rodada anterior. A ordem das 4 opções é embaralhada a cada rodada (`embaralharOpcoes`), com o índice da correta recalculado. O aviso `mensagens.avisoQuiz` fica sempre visível no topo.
 - "Conferir respostas" com pergunta em branco mostra `mensagens.faltando` e não conta tentativa. Cada "Conferir" com tudo respondido conta uma tentativa.
-- Só passa quem acerta todas. Depois de conferir, a opção escolhida fica verde se está certa e vermelha se está errada. A resposta certa nunca é revelada.
+- Só passa quem acerta todas. Depois de conferir, a opção escolhida fica verde se está certa e vermelha se está errada. Quando erra, a resposta certa é revelada (verde, com borda tracejada) e aparece a `explicacao` da pergunta. Decisão da Aline em 14/12/2026: o quiz é material de estudo, então errar tem que ensinar.
 - Ao errar, as opções da rodada travam, aparece `mensagens.erro[(tentativa - 1) % 3]` e o botão "Tentar de novo", que abre uma rodada nova, com outras perguntas.
 - Ao passar, mostra `mensagens.acerto[...]`, registra as estrelas (3 na 1ª tentativa, 2 na 2ª, 1 depois disso) e aparece o botão "Próxima fase".
 - Etapa concluída mostra "Fase concluída com N estrelas" e o botão "Refazer quiz". Refazer zera as tentativas, guarda a melhor nota e começa com uma rodada nova.
@@ -139,7 +141,7 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 - Os pontos ficam em coordenadas percentuais (`x`, `y`) sobre a imagem, como botões de 44 px, numerados de forma global (1 a N, na ordem do JSON).
 - Modo Explorar: tocar num ponto mostra nome e explicação no painel. Trocar de vista limpa o ponto selecionado.
 - Modo Desafio: cada vez que começa, sorteia `desafio.quantidade` pontos distintos entre todas as vistas (Fisher–Yates em `regras.js`), sem repetir exatamente o conjunto da vez anterior, e pede um por vez, sem mostrar nomes nos pontos. A foto troca sozinha para a vista da peça pedida. Acertar pinta o ponto de verde. Errar mostra "Aí é: <nome>. Tenta de novo!". Estrelas por erros: 0 dá 3, até 2 dá 2, mais que isso dá 1.
-- No computador, a foto abre grande no lugar do mapa, com o botão "Voltar ao mapa". No celular, fica no painel e rola de lado (largura mínima de 640 px) para os alvos de 44 px não se sobreporem.
+- A foto fica sempre dentro do painel da etapa. No computador o painel é largo e a foto cabe inteira; no celular, ela rola de lado (largura mínima de 640 px) para os alvos de 44 px não se sobreporem.
 
 **Placar (HUD).** No cabeçalho: total de estrelas e de selos. No topo da trilha: barra "N de M fases" do caminho atual (base, grupo escolhido e final).
 
@@ -152,10 +154,11 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html`. Eles estão no formato do canvas de design do Claude: leia o markup e os estilos para tirar layout, cores, textos e comportamento, mas não copie o formato nem o runtime.
 
 **Trilha (estilo jogo).**
-- Fundo `#0f1650`; cabeçalho `#12185a`; bordas e sombras `#0a0f3d`; destaque `#3a3ad8`; dourado `#ffb020` com sombra `#c77d00`; anel de seleção `#ff5a36`.
+- Visual leve (decisão da Aline em 14/12/2026, revisando o protótipo): fundo da página em degradê azul-claro (`#e6eefc` → `#f4f7fd`), títulos `#12185a`, texto de apoio `slate-600`. Mapa e painel são cartões com borda fina e sombra difusa, sem borda grossa escura. O cabeçalho continua `#12185a`.
+- Cores: destaque `#3a3ad8`; dourado `#ffb020` com sombra `#c77d00`; anel de seleção `#ff5a36`; sombras sólidas dos botões em `#0a0f3d` ou na cor escura do próprio botão.
 - Faixas do mapa: céu `#8fd3ff`, superfície `#1f78c2`, fundo `#12306b`, separadas por ondas em SVG.
 - Fontes: Contrail One nos títulos e Nunito no texto.
-- Botões "grossos", com sombra sólida deslocada (`0 5px 0` a `0 7px 0`).
+- Botões com sombra sólida deslocada, mais fina que no protótipo: `0 3px 0` nos botões e `0 4px 0` nas etapas do mapa.
 - Etapas são círculos de 76×72 px em zigue-zague, com deslocamentos `[0, 90, 150, 90, 0, -90, -150, -90]` px.
 - Estados das etapas: concluída (dourado com ✓ ou medalha), disponível (branca com número), travada (cinza com cadeado).
 - Contraste de texto de pelo menos 4,5:1.
@@ -164,7 +167,9 @@ Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html
 - Ordem das seções: abertura, "O que desenvolvemos", "Do ar para a água" (`/img/do-ar-para-a-agua.webp`), "Veja o Hydrone em ação", "Como nos organizamos", equipe, instituições e marcos.
 - "Veja o Hydrone em ação" lê `src/conteudo/videos.json` (`titulo`, `descricao`, `tipo`) e some quando a lista está vazia. `tipo: "arquivo"` usa `arquivo` e `poster` em `public/video/`, com `<video controls playsinline preload="none">`, sem autoplay; o arquivo fica abaixo de 25 MB (comprimido com ffmpeg em 720p). Vídeo mais longo ou maior vai para o YouTube (pode ser "não listado") com `tipo: "youtube"` e `youtubeId`: aparece uma fachada com a miniatura, e o `<iframe>` do `youtube-nocookie.com` só carrega depois do clique. Uma coluna no celular, até duas no computador.
 
-**Celular.** O painel da fase desce para baixo do mapa, o menu quebra linha e todo alvo de toque tem pelo menos 44 px.
+**Layout da trilha.** No computador (a partir de 1024 px), o mapa é uma coluna estreita (400 a 440 px), fixa na tela e com rolagem própria, que acompanha a etapa aberta; o painel da etapa é a coluna larga e rola com a página. Abaixo de 1024 px, o painel desce para baixo do mapa.
+
+**Celular.** O painel da fase desce para baixo do mapa. O cabeçalho fica em duas linhas: marca, placar (só ícone e número) e "Sair" em cima, sem a foto da conta; o menu das três áreas numa linha embaixo. No quiz, a etiqueta "Sua resposta" ou "Resposta certa" desce para baixo do texto da opção. Todo alvo de toque tem pelo menos 44 px.
 
 ## Migração do planejador (módulo Ensaios)
 
@@ -189,7 +194,8 @@ Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html
 
 O validador de conteúdo confere:
 - toda etapa de `trilha.json` tem o seu `.md`;
-- toda etapa de tipo `leitura` ou `video` tem um banco de pelo menos 6 perguntas (e pelo menos `PERGUNTAS_POR_RODADA + 3`), sem ids repetidos, com 4 opções distintas e `correta` entre 0 e 3;
+- toda etapa de tipo `leitura` ou `video` tem um banco de pelo menos 6 perguntas (e pelo menos `PERGUNTAS_POR_RODADA + 3`), sem ids repetidos, com 4 opções distintas, `correta` entre 0 e 3 e, quando houver, `explicacao` em texto;
+- todo item de `materiais` tem `tipo` válido, `titulo` e `url` com https://;
 - toda vista da anatomia tem `id`, `nome`, `imagem`, `largura`, `altura` e `alt`, e a imagem existe em `public/`;
 - todo ponto aponta para uma vista que existe e tem `x` e `y` entre 0 e 100, sem ids repetidos;
 - `desafio.quantidade` é um inteiro entre 1 e o número de pontos;

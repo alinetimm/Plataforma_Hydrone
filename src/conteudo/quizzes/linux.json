@@ -8,7 +8,8 @@
       "telnet usuario@ip",
       "ping usuario@ip"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "ssh usuario@ip abre um terminal na outra máquina, como a Raspberry ou a Jetson do veículo."
   },
   {
     "id": "l2",
@@ -19,7 +20,8 @@
       "mv",
       "cat"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "chmod muda as permissões de leitura, escrita e execução. Por exemplo, chmod +x script.sh deixa o script executável."
   },
   {
     "id": "l3",
@@ -30,7 +32,8 @@
       "ls -la",
       "pip list"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "ip a (ou ip addr) lista as interfaces de rede e os endereços IP de cada uma. O ifconfig é a versão antiga."
   },
   {
     "id": "l4",
@@ -41,7 +44,8 @@
       "pwd",
       "ls"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "pwd quer dizer print working directory: mostra o caminho completo da pasta atual."
   },
   {
     "id": "l5",
@@ -52,7 +56,8 @@
       "git add nome-do-pacote",
       "chmod nome-do-pacote"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O apt é o gerenciador de pacotes do Ubuntu. Rode sudo apt update antes, para atualizar a lista de pacotes."
   },
   {
     "id": "l6",
@@ -63,7 +68,8 @@
       "Copia a pasta",
       "Renomeia a pasta"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "rm -r apaga a pasta e todo o conteúdo, sem lixeira. Confira o caminho duas vezes antes de apertar Enter."
   },
   {
     "id": "l7",
@@ -74,7 +80,8 @@
       "scp",
       "mv"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "scp copia arquivos por SSH: scp arquivo.txt usuario@ip:/caminho/destino."
   },
   {
     "id": "l8",
@@ -85,7 +92,8 @@
       "nano",
       "ping"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O nano é o editor de terminal mais simples: Ctrl+O salva e Ctrl+X sai. O vim também serve, mas tem mais curva de aprendizado."
   },
   {
     "id": "l9",
@@ -96,6 +104,7 @@
       "Mudar o IP da sua máquina",
       "Medir a carga da bateria"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O ping manda pacotes de teste e mede se e em quanto tempo a outra máquina responde. É o primeiro teste quando a rede não funciona."
   }
 ]

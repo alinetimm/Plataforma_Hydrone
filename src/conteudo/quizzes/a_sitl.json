@@ -8,7 +8,8 @@
       "O nome do frame",
       "Um editor de vídeo"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "No SITL (Software-in-the-Loop) o mesmo código do ArduPilot que roda na Pixhawk roda no PC, com um modelo físico simulado no lugar do veículo."
   },
   {
     "id": "as2",
@@ -19,7 +20,8 @@
       "Um simulador de ondas",
       "Um conector elétrico"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O pymavlink lê e escreve mensagens MAVLink em Python: dá para ler telemetria, mandar comandos, trocar modo e armar o veículo por código."
   },
   {
     "id": "as3",
@@ -30,7 +32,8 @@
       "Para gastar bateria",
       "Não precisa testar"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "No SITL um erro de código derruba só um drone virtual. Achar o problema ali é muito mais barato e seguro do que no campo."
   },
   {
     "id": "as4",
@@ -41,7 +44,8 @@
       "Um simulador 3D",
       "Um tipo de bateria"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "MAVLink é um protocolo leve de mensagens binárias, usado entre a controladora, a estação de solo e o computador de bordo."
   },
   {
     "id": "as5",
@@ -52,7 +56,8 @@
       "Compila o firmware",
       "Abre a conexão com mavutil.mavlink_connection e espera o heartbeat"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "mavutil.mavlink_connection abre a porta (serial, UDP ou TCP) e wait_heartbeat() espera o veículo se apresentar; só depois disso você manda comandos."
   },
   {
     "id": "as6",
@@ -63,7 +68,8 @@
       "O batimento cardíaco do piloto",
       "Uma mensagem periódica que mostra que o sistema está vivo"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "O heartbeat é enviado mais ou menos uma vez por segundo. Ele diz que o sistema está vivo e informa o tipo do veículo e o modo atual."
   },
   {
     "id": "as7",
@@ -74,7 +80,8 @@
       "Acro",
       "AltHold"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "No Loiter o ArduCopter usa o GPS para segurar a posição e a altitude; os sticks movem o veículo e, ao soltar, ele para onde está."
   },
   {
     "id": "as8",
@@ -85,7 +92,8 @@
       "Atualizar o firmware",
       "Medir a profundidade"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "A controladora tem poucas portas. O mavlink-router recebe a conexão e a repassa para vários destinos (estação de solo, scripts, ROS) ao mesmo tempo."
   },
   {
     "id": "as9",
@@ -96,6 +104,7 @@
       "CARLA",
       "BiguaSim"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "O BiguaSim é um simulador desenvolvido na FURG para veículos aéreo-subaquáticos e está sendo integrado ao Hydrone."
   }
 ]

@@ -8,7 +8,8 @@
       "O ROS 2 só funciona no Windows",
       "O ROS 2 não suporta simulação"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "No ROS 1 tudo dependia de um nó central, o ROS Master. O ROS 2 usa o DDS, em que os nós se descobrem sozinhos na rede, sem ponto único de falha."
   },
   {
     "id": "ar2",
@@ -19,7 +20,8 @@
       "catkin_make",
       "pip install ros"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O colcon é a ferramenta de build do ROS 2: rode colcon build na raiz do workspace (a pasta que contém src/)."
   },
   {
     "id": "ar3",
@@ -30,7 +32,8 @@
       "git log",
       "nano"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O rqt_graph desenha os nós como caixas e os tópicos como setas, ótimo para ver quem publica e quem assina cada coisa."
   },
   {
     "id": "ar4",
@@ -41,7 +44,8 @@
       "Publicando num tópico",
       "Salvando um CSV"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "Tópicos são o canal de dados contínuo do ROS 2: um nó publica e qualquer nó interessado assina, sem precisar saber quem está do outro lado."
   },
   {
     "id": "ar5",
@@ -52,7 +56,8 @@
       "ros2 node kill",
       "colcon test"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "ros2 topic echo imprime no terminal cada mensagem que passa no tópico. Para listar os tópicos que existem, use ros2 topic list."
   },
   {
     "id": "ar6",
@@ -63,7 +68,8 @@
       "um launch file",
       "um parâmetro"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "Serviço é pergunta e resposta: o cliente faz um pedido e espera a resposta do servidor. Serve para coisas rápidas, como ler ou mudar uma configuração."
   },
   {
     "id": "ar7",
@@ -74,7 +80,8 @@
       "uma ação",
       "um tópico"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "Ação é para tarefa longa: tem objetivo, retorno parcial (feedback) durante a execução e pode ser cancelada no meio."
   },
   {
     "id": "ar8",
@@ -85,7 +92,8 @@
       "Compilar o workspace",
       "Instalar o ROS 2"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O launch file (em Python, XML ou YAML) sobe vários nós de uma vez, com parâmetros, remapeamentos e namespaces, num comando só: ros2 launch."
   },
   {
     "id": "ar9",
@@ -96,6 +104,7 @@
       "source install/setup.bash",
       "git push"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O source install/setup.bash avisa ao terminal onde estão os pacotes que você acabou de compilar. Sem ele, o ros2 run não encontra os seus nós."
   }
 ]

@@ -8,7 +8,8 @@
       "ROS 2",
       "Android"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O ArduPilot é um firmware de código aberto para veículos autônomos. O Hydrone usa o ArduCopter para voar e o ArduSub para operar embaixo d'água."
   },
   {
     "id": "pv2",
@@ -19,7 +20,8 @@
       "Medir a profundidade",
       "Gravar o vídeo da câmera"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "A telemetria é o enlace de rádio que manda, em tempo real, posição, atitude, bateria e modo para a estação de solo, e leva comandos de volta."
   },
   {
     "id": "pv3",
@@ -30,7 +32,8 @@
       "A temperatura da água",
       "A posição por satélite"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "A IMU junta acelerômetro (acelerações) e giroscópio (velocidades angulares). Fundindo os dois, a controladora estima a atitude do veículo."
   },
   {
     "id": "pv4",
@@ -41,7 +44,8 @@
       "Blender",
       "QGroundControl ou Mission Planner"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "QGroundControl e Mission Planner calibram sensores, configuram parâmetros, planejam missões e mostram a telemetria."
   },
   {
     "id": "pv5",
@@ -52,7 +56,8 @@
       "O metal bloqueia o Wi-Fi",
       "Não faz diferença"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "A bússola mede o campo magnético da Terra. Metal e correntes elétricas por perto distorcem esse campo, e o veículo passa a achar que o norte está em outro lugar."
   },
   {
     "id": "pv6",
@@ -63,7 +68,8 @@
       "Montar os braços no frame",
       "Ligar o GPS"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "Armar libera os motores para girar. Antes disso, a controladora confere sensores, GPS e bateria (as verificações de pré-arme)."
   },
   {
     "id": "pv7",
@@ -74,7 +80,8 @@
       "ArduPlane",
       "ArduRover"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O ArduSub é a versão do ArduPilot para veículos subaquáticos, como os ROVs da Blue Robotics."
   },
   {
     "id": "pv8",
@@ -85,7 +92,8 @@
       "MAVLink",
       "HTTP"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "A Pixhawk fala MAVLink com a estação de solo (pela telemetria) e com o computador de bordo (pela serial ou pela rede)."
   },
   {
     "id": "pv9",
@@ -96,6 +104,7 @@
       "A cápsula desliga o GPS",
       "A água descalibra o GPS para sempre"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O sinal de GPS é de rádio de alta frequência e não atravessa a água. Submerso, o veículo precisa de outros sensores, como IMU, sonar e DVL."
   }
 ]

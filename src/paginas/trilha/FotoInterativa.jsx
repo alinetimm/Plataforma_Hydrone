@@ -69,7 +69,7 @@ export function FotoComPontos({ foto }) {
   const v = anatomia.vistas.find((x) => x.id === vista) || anatomia.vistas[0];
   const dica = explorando
     ? "Toque nos números para ver o que é cada peça."
-    : alvo ? `Desafio: encontre ${alvo.nome}.` : "Desafio completo! Volte ao mapa para seguir a trilha.";
+    : alvo ? `Desafio: encontre ${alvo.nome}.` : "Desafio completo! Pode seguir para a próxima fase.";
 
   return (
     <div>
@@ -79,14 +79,14 @@ export function FotoComPontos({ foto }) {
           return (
             <button key={x.id} type="button" onClick={() => trocarVista(x.id)} aria-pressed={ativa}
               className="min-h-11 rounded-xl px-3.5 py-2 font-extrabold text-sm"
-              style={{ background: ativa ? "#ffb020" : "#1f6fb5", color: ativa ? "#12185a" : "#ffffff", boxShadow: `0 4px 0 ${ativa ? "#c77d00" : "#0a0f3d"}` }}>
+              style={{ background: ativa ? "#ffb020" : "#1f6fb5", color: ativa ? "#12185a" : "#ffffff", boxShadow: `0 3px 0 ${ativa ? "#c77d00" : "#0a0f3d"}` }}>
               {x.nome}
             </button>
           );
         })}
       </div>
       {/* No celular a foto rola de lado: com 640 px os alvos de 44 px não se sobrepõem. */}
-      <div className="overflow-x-auto rounded-2xl border-4 border-[#0a0f3d] bg-white">
+      <div className="overflow-x-auto rounded-2xl bg-white">
         <div className="relative min-w-[640px]">
           <img src={v.imagem} alt={v.alt} width={v.largura} height={v.altura} className="block w-full h-auto" />
           {anatomia.pontos.map((p, i) => {
@@ -97,7 +97,7 @@ export function FotoComPontos({ foto }) {
               <button key={p.id} type="button" onClick={() => tocar(p.id)}
                 aria-label={explorando ? p.nome : `Peça ${i + 1}${achado ? " (encontrada)" : ""}`}
                 aria-pressed={explorando ? ponto === p.id : undefined}
-                className="absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full border-[3px] border-white text-white font-titulo text-lg p-0 shadow-[0_4px_0_#0a0f3d]"
+                className="absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full border-[3px] border-white text-white font-titulo text-lg p-0 shadow-[0_3px_0_#0a0f3d]"
                 style={{ left: `${p.x}%`, top: `${p.y}%`, background: cor }}>
                 {i + 1}
               </button>
@@ -121,9 +121,9 @@ export function ControlesFoto({ foto, onAbrirPalco }) {
     <div className="flex flex-col gap-3">
       <div role="group" aria-label="Modo da foto" className="flex gap-2">
         <button type="button" onClick={explorar} aria-pressed={explorando}
-          className={`flex-1 min-h-11 border-[3px] border-[#12185a] rounded-xl p-2.5 font-extrabold text-[15px] ${estilo(explorando)}`}>Explorar</button>
+          className={`flex-1 min-h-11 border-2 border-[#12185a] rounded-xl p-2.5 font-extrabold text-[15px] ${estilo(explorando)}`}>Explorar</button>
         <button type="button" onClick={() => { desafiar(); onAbrirPalco?.(); }} aria-pressed={!explorando}
-          className={`flex-1 min-h-11 border-[3px] border-[#12185a] rounded-xl p-2.5 font-extrabold text-[15px] ${estilo(!explorando)}`}>Desafio</button>
+          className={`flex-1 min-h-11 border-2 border-[#12185a] rounded-xl p-2.5 font-extrabold text-[15px] ${estilo(!explorando)}`}>Desafio</button>
       </div>
 
       {explorando ? (

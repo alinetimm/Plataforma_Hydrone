@@ -8,7 +8,8 @@
       "É impermeável e transparente",
       "Conduz eletricidade melhor que cobre"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "A fibra de carbono é leve, rígida e resistente, e amortece vibração: tudo o que um veículo que voa precisa."
   },
   {
     "id": "pe2",
@@ -19,7 +20,8 @@
       "Aumentar a flutuabilidade",
       "Conectar o GPS à antena"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O penetrator passa o cabo pela tampa da cápsula com vedação, para os fios saírem sem deixar a água entrar."
   },
   {
     "id": "pe3",
@@ -30,7 +32,8 @@
       "O cabo umbilical inteiro",
       "A bateria do notebook"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "A plate é a base onde a eletrônica embarcada (controladora, computador, ESCs) é fixada."
   },
   {
     "id": "pe4",
@@ -41,7 +44,8 @@
       "A pintura azul",
       "A fibra de carbono dos braços"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "Os o-rings das tampas são comprimidos contra o tubo e fecham a passagem da água. Eles precisam estar limpos, inteiros e com graxa."
   },
   {
     "id": "pe5",
@@ -52,7 +56,8 @@
       "Vedar a cápsula sozinha",
       "Fabricar a bateria"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "A impressão 3D permite fazer suportes e peças sob medida rapidinho, e testar e ajustar antes de partir para outro material."
   },
   {
     "id": "pe6",
@@ -63,7 +68,8 @@
       "O teste de peso das hélices",
       "O teste de velocidade do GPS"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O teste de vácuo tira ar da cápsula e acompanha a pressão. Se ela se mantém, a vedação está boa; se sobe, tem vazamento. É obrigatório antes de qualquer mergulho."
   },
   {
     "id": "pe7",
@@ -74,7 +80,8 @@
       "Para o GPS funcionar",
       "Para refletir a luz do sol"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "Com a cápsula transparente dá para ver a eletrônica e notar logo qualquer gota de água que tenha entrado."
   },
   {
     "id": "pe8",
@@ -85,7 +92,8 @@
       "A hélice",
       "A estrutura central"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "A estrutura central é o miolo do veículo: liga os braços, a cápsula e o trem de pouso."
   },
   {
     "id": "pe9",
@@ -96,6 +104,7 @@
       "Nada, é só estético",
       "Entrar água na cápsula"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "Um penetrator frouxo deixa a água passar pelo cabo, e água dentro da cápsula significa eletrônica queimada."
   }
 ]

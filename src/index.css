@@ -13,3 +13,6 @@
 .no-trilha { transition: transform .15s; }
 .no-trilha:hover { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { .no-trilha, .no-trilha:hover { transition: none; transform: none; } }
+
+/* Coluna do mapa (computador): rolagem própria, com barra discreta. */
+.rolagem-fina { scrollbar-width: thin; scrollbar-color: #3a3ad8 transparent; }

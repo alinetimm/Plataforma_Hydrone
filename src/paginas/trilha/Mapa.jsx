@@ -11,7 +11,7 @@ const escala = (largura) => Math.max(0, Math.min(1, (largura - 40 - LARGURA_ROTU
 function Etiqueta({ numero, titulo, corTitulo, sombra }) {
   return (
     <div className="relative flex items-center gap-2.5 flex-wrap mb-4">
-      <span className="bg-white text-[#12185a] font-titulo text-base px-3 py-1.5 rounded-[10px]" style={{ boxShadow: `0 4px 0 ${sombra}` }}>
+      <span className="bg-white text-[#12185a] font-titulo text-base px-3 py-1.5 rounded-[10px]" style={{ boxShadow: `0 3px 0 ${sombra}` }}>
         Fase {numero}
       </span>
       <h2 className="font-titulo text-[26px] sm:text-[30px] leading-tight" style={{ color: corTitulo }}>{titulo}</h2>
@@ -52,10 +52,10 @@ export default function Mapa({ trilha, progresso, grupo, selecionada, proxima, m
     <div>
       {/* Céu */}
       <section aria-labelledby="fase-ceu" className="bg-[#8fd3ff] px-5 pt-7 pb-9 relative overflow-hidden">
-        <div aria-hidden="true" className="absolute left-[6%] top-[90px] w-[140px] h-11 bg-white rounded-[22px] opacity-85" />
-        <div aria-hidden="true" className="absolute right-[8%] top-[260px] w-[180px] h-[52px] bg-white rounded-[26px] opacity-85" />
-        <div aria-hidden="true" className="absolute left-[10%] top-[520px] w-[120px] h-10 bg-white rounded-[20px] opacity-85" />
-        <div aria-hidden="true" className="absolute right-[12%] top-[700px] w-[150px] h-[46px] bg-white rounded-[23px] opacity-85" />
+        <div aria-hidden="true" className="hidden sm:block absolute left-[6%] top-[90px] w-[140px] h-11 bg-white rounded-[22px] opacity-50" />
+        <div aria-hidden="true" className="hidden sm:block absolute right-[8%] top-[260px] w-[180px] h-[52px] bg-white rounded-[26px] opacity-50" />
+        <div aria-hidden="true" className="hidden sm:block absolute left-[10%] top-[520px] w-[120px] h-10 bg-white rounded-[20px] opacity-50" />
+        <div aria-hidden="true" className="hidden sm:block absolute right-[12%] top-[700px] w-[150px] h-[46px] bg-white rounded-[23px] opacity-50" />
         <div id="fase-ceu"><Etiqueta numero={trilha.ceu.numero} titulo={trilha.ceu.titulo} corTitulo="#12185a" sombra="#5aa9de" /></div>
         <ol className="relative flex flex-col items-center gap-3.5">{botoes(trilha.ceu.nos)}</ol>
       </section>
@@ -71,7 +71,7 @@ export default function Mapa({ trilha, progresso, grupo, selecionada, proxima, m
             return (
               <button key={x.id} type="button" onClick={() => onEscolherGrupo(x.id)} aria-pressed={ativo}
                 className="min-h-11 rounded-[14px] px-[18px] py-3 font-extrabold text-base"
-                style={{ background: ativo ? "#ffb020" : "#1f6fb5", color: ativo ? "#12185a" : "#ffffff", boxShadow: `0 5px 0 ${ativo ? "#c77d00" : "#155289"}` }}>
+                style={{ background: ativo ? "#ffb020" : "#1f6fb5", color: ativo ? "#12185a" : "#ffffff", boxShadow: `0 3px 0 ${ativo ? "#c77d00" : "#155289"}` }}>
                 {x.label}
               </button>
             );
