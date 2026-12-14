@@ -21,7 +21,7 @@ export function localizar(trilha, id) {
 }
 
 /** Último nó do grupo: o selo dele. */
-const seloDoGrupo = (trilha, grupoId) => {
+export const seloDoGrupo = (trilha, grupoId) => {
   const g = trilha.superficie.grupos.find((x) => x.id === grupoId);
   return g ? g.nos[g.nos.length - 1] : null;
 };
@@ -174,3 +174,32 @@ export function sortearRodada(banco, n, vistas, aleatorio, anterior = []) {
   ].slice(0, n);
   return embaralhar(escolhidas, aleatorio).map((p) => embaralharOpcoes(p, aleatorio));
 }
+
+/** Data de uma etapa concluída (Timestamp do Firestore, Date ou nada). */
+const dataDe = (v) => (v?.toDate ? v.toDate() : v instanceof Date ? v : null);
+
+/**
+ * Resumo para o certificado. Só vale com a etapa `final` concluída.
+ * - grupo: o escolhido, se o selo dele foi conquistado; senão, o primeiro grupo com selo.
+ * - nota: estrelas das etapas (sem selos) do caminho base + grupo + final, de 0 a 10, uma casa.
+ * - tempo: da primeira etapa concluída até a conclusão da `final`.
+ */
+export function resumoCertificado(trilha, progresso, grupoId) {
+  const idFinal = trilha.fundo.nos[trilha.fundo.nos.length - 1];
+  if (!feita(progresso, idFinal)) return { concluido: false };
+  const grupos = trilha.superficie.grupos;
+  const grupo = (grupos.find((g) => g.id === grupoId && feita(progresso, seloDoGrupo(trilha, g.id)))
+    || grupos.find((g) => feita(progresso, seloDoGrupo(trilha, g.id))) || grupos[0]);
+  const comNota = caminho(trilha, grupo.id).filter((id) => trilha.etapas[id]?.tipo !== "selo");
+  const estrelas = comNota.reduce((t, id) => t + (progresso[id]?.estrelas || 0), 0);
+  const maximo = comNota.length * 3;
+  const nota = maximo ? Math.round((estrelas / maximo) * 100) / 10 : 0;
+  const datas = Object.values(progresso).map((f) => dataDe(f?.concluidaEm)).filter(Boolean);
+  const fim = dataDe(progresso[idFinal]?.concluidaEm) || new Date();
+  const inicio = datas.length ? new Date(Math.min(...datas.map((d) => d.getTime()))) : fim;
+  const dias = (fim - inicio) / 86400000;
+  return { concluido: true, grupo, estrelas, maximo, nota, inicio, fim, dias };
+}
+
+/** "em menos de um dia", "1 dia", "12 dias". */
+export const textoTempo = (dias) => (dias < 1 ? "menos de um dia" : `${Math.round(dias)} ${Math.round(dias) === 1 ? "dia" : "dias"}`);

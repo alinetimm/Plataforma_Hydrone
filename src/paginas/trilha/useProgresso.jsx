@@ -10,7 +10,7 @@ import { useAuth } from "../../auth/AuthProvider";
 
 const ProgressoContext = createContext(null);
 
-const VAZIO = { carregado: false, existe: false, doServidor: false, fases: {}, grupo: null };
+const VAZIO = { carregado: false, existe: false, doServidor: false, fases: {}, grupo: null, nomeCompleto: "", fotoCertificado: null };
 
 export function ProgressoProvider({ children }) {
   const { usuario, membro } = useAuth();
@@ -27,13 +27,16 @@ export function ProgressoProvider({ children }) {
       doc(db, "progresso", uid),
       { includeMetadataChanges: true },
       (snap) => {
-        const d = snap.data() || {};
+        // "estimate": a data de uma etapa recém-concluída offline já vem preenchida (o certificado usa as datas).
+        const d = snap.data({ serverTimestamps: "estimate" }) || {};
         setEstado({
           carregado: true,
           existe: snap.exists(),
           doServidor: !snap.metadata.fromCache,
           fases: d.fases || {},
           grupo: d.grupo ?? null,
+          nomeCompleto: d.nomeCompleto || "",
+          fotoCertificado: d.fotoCertificado || null,
         });
       },
       (e) => { setErro(e?.code || "erro"); setEstado((s) => ({ ...s, carregado: true })); },
@@ -72,7 +75,13 @@ export function ProgressoProvider({ children }) {
     else if (estado.doServidor) gravar({ grupo, fases: {} });
   }, [estado.existe, estado.doServidor, estado.grupo, gravar]);
 
-  const valor = useMemo(() => ({ ...estado, erro, registrar, salvarGrupo }), [estado, erro, registrar, salvarGrupo]);
+  /** Dados do certificado: nome completo e foto escolhida (data URL pequena; null volta para a do Google). */
+  const salvarCertificado = useCallback((dados) => {
+    if (estado.existe) gravar(dados);
+  }, [estado.existe, gravar]);
+
+  const valor = useMemo(() => ({ ...estado, erro, registrar, salvarGrupo, salvarCertificado }),
+    [estado, erro, registrar, salvarGrupo, salvarCertificado]);
   return <ProgressoContext.Provider value={valor}>{children}</ProgressoContext.Provider>;
 }
 

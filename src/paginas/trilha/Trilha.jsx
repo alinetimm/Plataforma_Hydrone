@@ -3,7 +3,7 @@
 // onde se lê e responde, fica largo e rola com a página. A foto interativa abre dentro do painel.
 // A etapa aberta fica na URL (/trilha/:idDaFase); sem id, abre a próxima disponível.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router";
+import { Link, Navigate, useNavigate, useParams } from "react-router";
 import { TRILHA, mensagens, anatomia } from "./dados";
 import { useProgresso } from "./useProgresso";
 import { feita, liberada, localizar, proximaDisponivel, seguinte, andamento } from "./regras";
@@ -11,6 +11,7 @@ import Mapa from "./Mapa";
 import PainelFase from "./PainelFase";
 import { useFotoInterativa } from "./FotoInterativa";
 import Carregando from "../../layout/Carregando";
+import { Award } from "lucide-react";
 
 // "Computador": largura em que mapa e painel ficam lado a lado.
 const CONSULTA_COMPUTADOR = "(min-width: 1024px)";
@@ -118,6 +119,12 @@ export default function Trilha() {
             className="h-3.5 bg-[#d5def3] rounded-full overflow-hidden">
             <div className="h-full bg-[#ffb020] rounded-full transition-[width] duration-500" style={{ width: `${Math.round((feitas / total) * 100)}%` }} />
           </div>
+          {feitas === total && (
+            <Link to="/trilha/certificado"
+              className="mt-3 min-h-11 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffb020] text-[#12185a] font-extrabold shadow-[0_3px_0_#c77d00]">
+              <Award size={18} aria-hidden="true" /> Ver meu certificado
+            </Link>
+          )}
         </div>
       </div>
 

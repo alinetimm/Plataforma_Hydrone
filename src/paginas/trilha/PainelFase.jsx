@@ -180,6 +180,11 @@ const PainelFase = forwardRef(function PainelFase(
       {etapa.tipo === "selo" && (
         <Selo conquistado={concluida} onResgatar={() => onConcluir({ estrelas: 3, tentativas: 1 })}>
           {concluida && etapa.id === trilha.fundo.nos[trilha.fundo.nos.length - 1] && (
+            <Link to="/trilha/certificado" className="min-h-11 inline-flex items-center bg-[#ffb020] text-[#12185a] rounded-[14px] px-5 font-extrabold shadow-[0_3px_0_#c77d00]">
+              Ver meu certificado
+            </Link>
+          )}
+          {concluida && etapa.id === trilha.fundo.nos[trilha.fundo.nos.length - 1] && (
             <Link to="/ensaios" className="min-h-11 inline-flex items-center bg-white text-[#12185a] rounded-[14px] px-5 font-extrabold shadow-[0_3px_0_#8f9bd6]">
               Ir para os Ensaios
             </Link>
