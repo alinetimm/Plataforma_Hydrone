@@ -106,5 +106,41 @@
     ],
     "correta": 3,
     "explicacao": "Um penetrator frouxo deixa a água passar pelo cabo, e água dentro da cápsula significa eletrônica queimada."
+  },
+  {
+    "id": "pe10",
+    "pergunta": "Por que a comparação de sensores sugere um hub estanque externo, com switch Ethernet?",
+    "opcoes": [
+      "Para reduzir o número de penetrators na cápsula, que já está cheia",
+      "Para deixar os sensores mais perto do centro de gravidade do drone",
+      "Para os sensores funcionarem mesmo com a cápsula fora d'água",
+      "Para trocar o cabo umbilical por uma conexão sem fio na superfície"
+    ],
+    "correta": 0,
+    "explicacao": "Cada cabo que entra na cápsula precisa de um penetrator, e a tampa tem pouco espaço. O hub junta vários sensores e leva tudo por um único cabo Ethernet até a cápsula. Em troca, é mais um volume para vedar."
+  },
+  {
+    "id": "pe11",
+    "pergunta": "A antena do GPS fica fora da cápsula e também afunda a cada mergulho. Que cuidado ela exige?",
+    "opcoes": [
+      "Ir num domo estanque e refazer o fix ao emergir",
+      "Ficar desligada durante o voo, para não gastar a bateria",
+      "Ser trocada por uma antena maior, que receba sob a água",
+      "Ser coberta com fita isolante nos conectores expostos"
+    ],
+    "correta": 0,
+    "explicacao": "A antena precisa de proteção estanque (domo ou resina) e, como o sinal some embaixo d'água, o receptor tem que recuperar a posição (o fix) quando o veículo volta à superfície. Nenhuma antena recebe satélite embaixo d'água."
+  },
+  {
+    "id": "pe12",
+    "pergunta": "Para que serve o sensor de vazamento (SOS Leak) dentro da cápsula?",
+    "opcoes": [
+      "Detectar água entrando e acionar o failsafe do veículo",
+      "Medir a umidade do ar para evitar que a cápsula embace",
+      "Confirmar que o veículo entrou na água, na transição",
+      "Medir a pressão interna antes do teste de estanqueidade"
+    ],
+    "correta": 0,
+    "explicacao": "Ele fica no fundo da cápsula: se a água entra, o sensor avisa a controladora, que aciona o failsafe. Detectar a entrada na água, na transição, é trabalho de outro sensor, do lado de fora."
   }
 ]

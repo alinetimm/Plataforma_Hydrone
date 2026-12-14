@@ -76,7 +76,7 @@ export default function Certificado() {
         <div className="max-w-[640px] mx-auto bg-white rounded-3xl border border-[#dbe3f5] p-6 sm:p-8 text-center">
           <span className="mx-auto mb-4 w-16 h-16 rounded-full bg-[#fff6e0] text-[#c77d00] flex items-center justify-center"><Award size={32} aria-hidden="true" /></span>
           <h1 className="font-titulo text-3xl text-[#12185a]">Seu certificado está te esperando</h1>
-          <p className="mt-3 text-slate-600">Ele aparece aqui quando você concluir a trilha, com o selo final da fase 3. Você já fez {feitas} de {total} fases.</p>
+          <p className="mt-3 text-slate-600">Ele aparece aqui quando você passar na revisão final, na fase 3. Você já fez {feitas} de {total} fases.</p>
           <Link to="/trilha" className="mt-6 inline-flex min-h-11 items-center px-5 rounded-xl bg-[#3a3ad8] text-white font-extrabold shadow-[0_3px_0_#1e1b78]">Voltar para a trilha</Link>
         </div>
       </section>

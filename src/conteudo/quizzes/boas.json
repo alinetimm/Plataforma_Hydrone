@@ -106,5 +106,29 @@
     ],
     "correta": 0,
     "explicacao": "A base da equipe é o NAUTEC (Núcleo de Automação e Tecnologia) da FURG, em Rio Grande (RS), onde os veículos são montados e testados."
+  },
+  {
+    "id": "b10",
+    "pergunta": "Numa missão, por que o WhiteBoat fica perto do ponto de inspeção?",
+    "opcoes": [
+      "Para o Hydrone voar menos e ter onde pousar perto do trabalho",
+      "Para puxar o Hydrone por um cabo durante a inspeção submersa",
+      "Para iluminar a área com os faróis enquanto o Hydrone filma",
+      "Para levar as câmeras, já que o próprio Hydrone não leva sensores"
+    ],
+    "correta": 0,
+    "explicacao": "O voo é o que mais gasta bateria. Com a base móvel perto, o Hydrone voa trechos curtos, inspeciona e pousa no WhiteBoat, o que aumenta o alcance e o tempo das missões."
+  },
+  {
+    "id": "b11",
+    "pergunta": "Durante o mergulho, por que o Hydrone não fala com a estação por Wi-Fi ou rádio?",
+    "opcoes": [
+      "As ondas de rádio quase não atravessam a água",
+      "O ArduSub desliga a telemetria quando mergulha",
+      "A cápsula de acrílico bloqueia o sinal de rádio",
+      "O rádio interfere no sonar e no DVL embaixo d'água"
+    ],
+    "correta": 0,
+    "explicacao": "A água, ainda mais a salgada, absorve as ondas de rádio em poucos centímetros. Por isso, nos testes, a comunicação submersa vai pelo cabo umbilical; sem cabo, só por som (comunicação acústica)."
   }
 ]

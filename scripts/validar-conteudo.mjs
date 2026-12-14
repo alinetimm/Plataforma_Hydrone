@@ -4,10 +4,14 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lerEtapa, TIPOS, TIPOS_COM_QUIZ, TIPOS_MATERIAL } from "../src/conteudo/frontmatter.js";
-import { PERGUNTAS_POR_RODADA } from "../src/paginas/trilha/regras.js";
+import { PERGUNTAS_POR_RODADA, REVISAO } from "../src/paginas/trilha/regras.js";
 
-// Cada quiz é um banco: cada rodada sorteia PERGUNTAS_POR_RODADA perguntas dele.
-const MINIMO_NO_BANCO = Math.max(6, PERGUNTAS_POR_RODADA + 3);
+// Cada quiz é um banco: cada rodada sorteia N perguntas dele (perguntasPorRodada da etapa, ou
+// PERGUNTAS_POR_RODADA; na revisão final, REVISAO.cenarios). O banco precisa de pelo menos N + 3.
+const minimoNoBanco = (n) => Math.max(6, n + 3);
+// Alerta (não é erro) quando a resposta certa costuma ser a opção mais longa: é a pista mais comum.
+const LIMITE_CERTA_MAIS_LONGA = 0.4;
+const avisos = [];
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "conteudo");
 const erros = [];
@@ -73,7 +77,20 @@ for (const id of ids) {
   const quiz = lerJson(caminhoQuiz);
   if (!quiz) continue;
   if (!Array.isArray(quiz)) { erro(`quizzes/${id}.json: precisa ser uma lista de perguntas`); continue; }
-  if (quiz.length < MINIMO_NO_BANCO) erro(`quizzes/${id}.json: o banco tem ${quiz.length} perguntas, precisa de pelo menos ${MINIMO_NO_BANCO}`);
+  const porRodada = etapa.tipo === "revisao" ? REVISAO.cenarios : etapa.perguntasPorRodada ?? PERGUNTAS_POR_RODADA;
+  if (etapa.perguntasPorRodada != null && (!Number.isInteger(etapa.perguntasPorRodada) || etapa.perguntasPorRodada < 3 || etapa.perguntasPorRodada > 10)) {
+    erro(`trilha/${id}.md: "perguntasPorRodada" precisa ser um inteiro de 3 a 10`);
+  }
+  const minimo = minimoNoBanco(porRodada);
+  if (quiz.length < minimo) erro(`quizzes/${id}.json: o banco tem ${quiz.length} perguntas, precisa de pelo menos ${minimo} (rodada de ${porRodada})`);
+  const maisLonga = quiz.filter((p) => {
+    const tam = (p.opcoes || []).map((o) => String(o).length);
+    const max = Math.max(...tam);
+    return tam[p.correta] === max && tam.filter((t) => t === max).length === 1;
+  }).length;
+  if (quiz.length && maisLonga / quiz.length > LIMITE_CERTA_MAIS_LONGA) {
+    avisos.push(`quizzes/${id}.json: a certa é a opção mais longa em ${maisLonga} de ${quiz.length} perguntas (deixe as erradas do mesmo tamanho)`);
+  }
   quiz.forEach((p, i) => {
     const onde = `quizzes/${id}.json, pergunta ${i + 1}${p?.id ? ` (${p.id})` : ""}`;
     if (!p.id) erro(`${onde}: falta id`);
@@ -150,6 +167,11 @@ for (const [i, v] of (Array.isArray(videos) ? videos : []).entries()) {
   }
 }
 
+if (avisos.length) {
+  console.warn(`Atenção (${avisos.length}):`);
+  for (const a of avisos) console.warn(`  ! ${a}`);
+  console.warn("");
+}
 if (erros.length) {
   console.error(`Conteúdo com ${erros.length} problema(s):\n`);
   for (const e of erros) console.error(`  ✗ ${e}`);

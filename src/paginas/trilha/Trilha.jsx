@@ -144,7 +144,7 @@ export default function Trilha() {
         </div>
 
         <div className="w-full lg:flex-1 min-w-0">
-          <PainelFase ref={painel} trilha={TRILHA} etapa={etapa} liberada={aberta} registro={fases[selecionada]}
+          <PainelFase ref={painel} trilha={TRILHA} etapa={etapa} grupo={grupo} liberada={aberta} registro={fases[selecionada]}
             mensagens={mensagens} foto={foto}
             onConcluir={(r) => progresso.registrar(selecionada, r)}
             onProxima={idSeguinte ? () => abrir(idSeguinte) : null} />

@@ -117,27 +117,30 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 
 ## Trilha: regras do jogo
 
-**Conteúdo.** `src/conteudo/trilha.json` define as três fases, a ordem das etapas e as mensagens. Cada etapa tem um arquivo `src/conteudo/trilha/<id>.md`: frontmatter YAML (`id`, `titulo`, `tipo`, `piada` e, quando houver, `video`, `link`, `fotoEquipe` ou `materiais`), seguido do corpo em Markdown (introdução que explica o porquê do assunto, subtítulos `###` e listas com os pontos principais). `materiais` é a lista "Para saber mais" do painel: `{ tipo: "video" | "leitura" | "pratica", titulo, fonte, url, idioma? }` (`idioma: "en"` mostra "em inglês"; sem ele, vale português). Os quizzes ficam em `src/conteudo/quizzes/<id>.json`, com `{ id, pergunta, opcoes[4], correta, explicacao }` (`explicacao` é opcional, mas toda pergunta deve ter uma). A foto interativa fica em `src/conteudo/anatomia.json`. Carregue tudo com `import.meta.glob` (`eager`, `query: "?raw"` para os `.md`). Editar a trilha é editar esses arquivos e abrir um pull request.
+**Conteúdo.** `src/conteudo/trilha.json` define as três fases, a ordem das etapas e as mensagens. Cada etapa tem um arquivo `src/conteudo/trilha/<id>.md`: frontmatter YAML (`id`, `titulo`, `tipo`, `piada` e, quando houver, `video`, `link`, `fotoEquipe`, `materiais` ou `perguntasPorRodada`), seguido do corpo em Markdown (introdução que explica o porquê do assunto, subtítulos `###` e listas com os pontos principais). `materiais` é a lista "Para saber mais" do painel: `{ tipo: "video" | "leitura" | "pratica", titulo, fonte, url, idioma? }` (`idioma: "en"` mostra "em inglês"; sem ele, vale português). Os quizzes ficam em `src/conteudo/quizzes/<id>.json`, com `{ id, pergunta, opcoes[4], correta, explicacao }` (`explicacao` é opcional, mas toda pergunta deve ter uma). A foto interativa fica em `src/conteudo/anatomia.json`. Carregue tudo com `import.meta.glob` (`eager`, `query: "?raw"` para os `.md`). Editar a trilha é editar esses arquivos e abrir um pull request.
 
-**Tipos de etapa.** `leitura` (texto e mini-quiz), `video` (texto, cartão do YouTube que abre em nova aba e mini-quiz), `foto` (foto interativa e desafio) e `selo` (botão "Resgatar selo").
+**Tipos de etapa.** `leitura` (texto e mini-quiz), `video` (texto, cartão do YouTube que abre em nova aba e mini-quiz), `foto` (foto interativa e desafio), `selo` (botão "Resgatar selo") e `revisao` (só a etapa `final`: revisão geral, ver abaixo).
 
 **Fases e travas.**
 - Fase 1, Céu (base comum): etapas em sequência; cada uma libera a seguinte.
 - Fase 2, Superfície: três abas de grupo (Prototipação, Autonomia, Inspeção). Tudo fica travado até o Selo Tripulante (`trip`). Dentro do grupo, a sequência continua. O grupo escolhido vai para `progresso.grupo`. Trocar de grupo é permitido, e o progresso fica salvo por etapa.
-- Fase 3, Fundo: a etapa `final` libera com o selo do grupo escolhido.
+- Fase 3, Fundo: a etapa `final` (revisão final) libera com o selo do grupo escolhido. Passar nela libera o certificado.
 - Clicar numa etapa travada abre o painel com a mensagem `mensagens.bloqueado`.
 - A próxima etapa disponível ganha o balão "Começar".
 
-**Painel em abas.** Etapas com quiz (`leitura` e `video`) mostram duas abas no painel: "Conteúdo" (piada, texto, vídeo ou link e "Para saber mais") e "Mini-quiz". A aba do quiz mostra as estrelas quando a etapa já foi concluída. O fim do conteúdo tem o botão "Ir para o mini-quiz", e o quiz, depois de um erro, tem "Rever o conteúdo". As duas abas ficam montadas, então trocar de aba não perde as respostas. Etapas `foto` e `selo` não têm abas.
+**Painel em abas.** Etapas com quiz (`leitura`, `video` e `revisao`) mostram duas abas no painel: "Conteúdo" (piada, texto, vídeo ou link e "Para saber mais") e "Mini-quiz". A aba do quiz mostra as estrelas quando a etapa já foi concluída. O fim do conteúdo tem o botão "Ir para o mini-quiz", e o quiz, depois de um erro, tem "Rever o conteúdo". As duas abas ficam montadas, então trocar de aba não perde as respostas. Etapas `foto` e `selo` não têm abas.
 
 **Mini-quiz.**
-- Cada `quizzes/<id>.json` é um banco de perguntas (hoje, 9). Cada rodada mostra `PERGUNTAS_POR_RODADA` (3, em `regras.js`), sorteadas por `sortearRodada`: dá preferência às que a pessoa ainda não viu naquela etapa, nesta sessão, e nunca repete exatamente o conjunto da rodada anterior. A ordem das 4 opções é embaralhada a cada rodada (`embaralharOpcoes`), com o índice da correta recalculado. O aviso `mensagens.avisoQuiz` fica sempre visível no topo.
+- Cada `quizzes/<id>.json` é um banco de perguntas. Cada rodada mostra `perguntasPorRodada` (frontmatter da etapa: 5 nas etapas comuns, 6 nas de mais conteúdo; sem ele, vale `PERGUNTAS_POR_RODADA`, 5, em `regras.js`), sorteadas por `sortearRodada`: dá preferência às que a pessoa ainda não viu naquela etapa, nesta sessão, e nunca repete exatamente o conjunto da rodada anterior. A ordem das 4 opções é embaralhada a cada rodada (`embaralharOpcoes`), com o índice da correta recalculado. O aviso `mensagens.avisoQuiz` fica sempre visível no topo.
 - "Conferir respostas" com pergunta em branco mostra `mensagens.faltando` e não conta tentativa. Cada "Conferir" com tudo respondido conta uma tentativa.
-- Só passa quem acerta todas. Depois de conferir, a opção escolhida fica verde se está certa e vermelha se está errada. Quando erra, a resposta certa é revelada (verde, com borda tracejada) e aparece a `explicacao` da pergunta. Decisão da Aline em 14/12/2026: o quiz é material de estudo, então errar tem que ensinar.
-- Ao errar, as opções da rodada travam, aparece `mensagens.erro[(tentativa - 1) % 3]` e o botão "Tentar de novo", que abre uma rodada nova, com outras perguntas.
+- Regra de aprovação (decisão da Aline em 14/12/2026, `passou` em `regras.js`): nas etapas, passa com até 1 erro (`ERROS_PERMITIDOS`); na revisão final, com pelo menos 80% (8 de 10). A regra aparece acima das perguntas, e o resultado mostra "Você acertou X de Y". Depois de conferir, a opção escolhida fica verde se está certa e vermelha se está errada. Quando erra, a resposta certa é revelada (verde, com borda tracejada) e aparece a `explicacao` da pergunta. Decisão da Aline em 14/12/2026: o quiz é material de estudo, então errar tem que ensinar.
+- Ao não passar, as opções da rodada travam, aparece `mensagens.erro[(tentativa - 1) % 3]` e o botão "Tentar de novo", que abre uma rodada nova, com outras perguntas.
 - Ao passar, mostra `mensagens.acerto[...]`, registra as estrelas (3 na 1ª tentativa, 2 na 2ª, 1 depois disso) e aparece o botão "Próxima fase".
 - Etapa concluída mostra "Fase concluída com N estrelas" e o botão "Refazer quiz". Refazer zera as tentativas, guarda a melhor nota e começa com uma rodada nova.
-- `npm run testar-sorteio` roda o sorteio mil vezes por banco, com semente fixa.
+- `npm run testar-sorteio` roda o sorteio mil vezes por banco e mil rodadas da revisão final, com semente fixa.
+- Opções "menos óbvias" (decisão da Aline em 14/12/2026): as erradas devem ser plausíveis (erros comuns, conceitos vizinhos) e do mesmo tamanho da certa, sem "nunca", "sempre" ou "só" que denunciem o erro. O validador avisa quando a certa é a opção mais longa em mais de 40% do banco. Meta: bancos de 12 perguntas por etapa, para as rodadas de 5 ou 6 não se repetirem.
+
+**Revisão final (etapa `final`, tipo `revisao`).** Rodada de 10 perguntas (`REVISAO` em `regras.js`): 6 do banco de cenários `quizzes/final.json` (situações do dia a dia que juntam vários assuntos da base comum) e 4 sorteadas dos quizzes do caminho da pessoa (base + grupo), uma de cada etapa, sem repetir etapa (`sortearRevisao`). Passa com 8 de 10. Ao passar, aparecem "Ver meu certificado" e "Ir para os Ensaios". As estrelas da revisão entram na nota do certificado.
 
 **Foto interativa.**
 - `anatomia.json` tem `vistas` (`id`, `nome`, `imagem`, `largura`, `altura`, `alt`), `pontos` (`id`, `nome`, `vista`, `x`, `y`, `texto`) e `desafio: { quantidade }`. Nenhum id de ponto fica no código.
@@ -149,7 +152,7 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 
 **Placar (HUD).** Na barra superior, em todas as páginas: total de estrelas e de selos. No topo da trilha: barra "N de M fases" do caminho atual (base, grupo escolhido e final).
 
-**Certificado (decisão da Aline em 14/12/2026).** Quem conclui a etapa `final` ganha o certificado em `/trilha/certificado` (botão "Ver meu certificado" no painel do selo final e abaixo da barra "Sua trilha"). Antes disso, a página mostra quantas fases faltam.
+**Certificado (decisão da Aline em 14/12/2026).** Quem conclui a etapa `final` ganha o certificado em `/trilha/certificado` (botão "Ver meu certificado" ao passar na revisão final e abaixo da barra "Sua trilha"). Antes disso, a página mostra quantas fases faltam.
 - Mostra nome completo, foto, grupo, nota final, tempo, período, data e a assinatura "Coordenação do Projeto Hydrone · NAUTEC · FURG". Sem código de verificação por enquanto.
 - Nota de 0 a 10, com uma casa: estrelas das etapas com nota (sem os selos) do caminho base + grupo + final, divididas pelo máximo (3 por etapa).
 - Grupo: o escolhido, se o selo dele foi conquistado; senão, o primeiro grupo com selo.
@@ -216,7 +219,7 @@ Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html
 
 O validador de conteúdo confere:
 - toda etapa de `trilha.json` tem o seu `.md`;
-- toda etapa de tipo `leitura` ou `video` tem um banco de pelo menos 6 perguntas (e pelo menos `PERGUNTAS_POR_RODADA + 3`), sem ids repetidos, com 4 opções distintas, `correta` entre 0 e 3 e, quando houver, `explicacao` em texto;
+- toda etapa de tipo `leitura`, `video` ou `revisao` tem um banco de pelo menos 6 perguntas (e pelo menos o tamanho da rodada + 3; `perguntasPorRodada` entre 3 e 10), sem ids repetidos, com 4 opções distintas, `correta` entre 0 e 3 e, quando houver, `explicacao` em texto;
 - todo item de `materiais` tem `tipo` válido, `titulo` e `url` com https://;
 - toda vista da anatomia tem `id`, `nome`, `imagem`, `largura`, `altura` e `alt`, e a imagem existe em `public/`;
 - todo ponto aponta para uma vista que existe e tem `x` e `y` entre 0 e 100, sem ids repetidos;

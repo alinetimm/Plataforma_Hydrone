@@ -106,5 +106,65 @@
     ],
     "correta": 0,
     "explicacao": "O sinal de GPS é de rádio de alta frequência e não atravessa a água. Submerso, o veículo precisa de outros sensores, como IMU, sonar e DVL."
+  },
+  {
+    "id": "pv10",
+    "pergunta": "No ArduPilot, o que o modo RTL faz?",
+    "opcoes": [
+      "Volta ao ponto de decolagem (home) e pousa sozinho",
+      "Segura a posição atual usando o GPS e a bússola",
+      "Desarma os motores na hora, onde o veículo estiver",
+      "Repete a missão de waypoints desde o primeiro ponto"
+    ],
+    "correta": 0,
+    "explicacao": "RTL é Return to Launch: o veículo sobe até uma altura segura, volta ao ponto home e pousa. Segurar a posição é o Loiter, e repetir a missão é o modo Auto."
+  },
+  {
+    "id": "pv11",
+    "pergunta": "Qual a diferença entre os modos Auto e Guided do ArduPilot?",
+    "opcoes": [
+      "Auto segue a missão gravada na controladora; Guided segue alvos enviados na hora",
+      "Auto é para voar e Guided é o mesmo modo, mas para a operação embaixo d'água",
+      "Auto usa o GPS para navegar; Guided navega só com a IMU, sem precisar de GPS",
+      "Auto precisa de um piloto no rádio; Guided dispensa tanto o rádio quanto a estação"
+    ],
+    "correta": 0,
+    "explicacao": "No Auto, o veículo cumpre a lista de waypoints gravada. No Guided, ele vai para alvos enviados durante o voo, por exemplo pelo computador de bordo com pymavlink ou ROS 2. É assim que a Autonomia comanda o veículo."
+  },
+  {
+    "id": "pv12",
+    "pergunta": "Para que servem os failsafes do ArduPilot?",
+    "opcoes": [
+      "Para impedir que o veículo arme sem a bússola calibrada",
+      "Para agir sozinho, com RTL ou pouso, quando algo dá errado",
+      "Para gravar os logs do voo caso o cartão de memória falhe",
+      "Para trocar de controladora quando a principal trava no ar"
+    ],
+    "correta": 1,
+    "explicacao": "Failsafe é a reação automática a uma falha (bateria baixa, perda de rádio ou de telemetria, vazamento): o veículo volta, pousa ou sobe à superfície. Impedir de armar sem calibração é papel das verificações pré-arme."
+  },
+  {
+    "id": "pv13",
+    "pergunta": "Por que um sensor de altura a LiDAR é arriscado sobre água calma?",
+    "opcoes": [
+      "A água calma reflete o laser como espelho, e a leitura falha",
+      "O laser do LiDAR é absorvido pela umidade do ar sobre a água",
+      "O LiDAR pesa demais para ficar na parte de baixo do drone",
+      "O LiDAR mede apenas distâncias acima de 50 m, longe do voo"
+    ],
+    "correta": 0,
+    "explicacao": "Na água lisa, o laser bate e ricocheteia para longe (reflexão especular) e não volta ao sensor. Por isso a comparação de sensores do projeto prefere um radar de 24 GHz para medir a altura sobre a água."
+  },
+  {
+    "id": "pv14",
+    "pergunta": "No ArduSub, qual sensor o modo Depth Hold usa para manter a profundidade?",
+    "opcoes": [
+      "O sensor de pressão, como o Bar30",
+      "O sonar Ping, que mede até o fundo",
+      "O DVL, que mede a velocidade",
+      "O rangefinder, que mede a altura"
+    ],
+    "correta": 0,
+    "explicacao": "A profundidade vem da pressão da água: quanto mais fundo, maior a pressão. O Ping e o DVL medem a distância até o fundo, que muda com o relevo, e não a profundidade a partir da superfície."
   }
 ]

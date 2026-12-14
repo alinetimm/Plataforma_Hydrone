@@ -1,4 +1,4 @@
-// Painel da etapa selecionada: piada, texto, vídeo ou link, materiais, foto interativa, selo e mini-quiz
+// Painel da etapa selecionada: piada, texto, vídeo ou link, materiais, foto interativa, selo, mini-quiz e revisão final
 // (nas etapas com quiz, em abas "Conteúdo" e "Mini-quiz").
 import { forwardRef, useId, useRef, useState } from "react";
 import { Link } from "react-router";
@@ -7,7 +7,7 @@ import MiniQuiz from "./MiniQuiz";
 import Selo from "./Selo";
 import { FotoComPontos, ControlesFoto } from "./FotoInterativa";
 import { Cadeado, Play, Externo, Livro, Ferramenta, Estrela } from "./Icones";
-import { ROTULO_TIPO, rotuloFase } from "./regras";
+import { ROTULO_TIPO, rotuloFase, perguntasDaEtapa, sortearRodada, sortearRevisao, bancosDoCaminho } from "./regras";
 
 // O corpo vem do Markdown da etapa: introdução, subtítulos (###) e listas de pontos.
 const markdown = {
@@ -70,13 +70,13 @@ function Materiais({ itens }) {
 
 // Etapas com quiz ganham duas abas: "Conteúdo" (texto e materiais) e "Mini-quiz". As duas ficam
 // montadas (a inativa só fica escondida), então dá para voltar ao texto no meio do quiz sem perder as respostas.
-function Abas({ conteudo, quiz, estrelas }) {
+function Abas({ conteudo, quiz, estrelas, revisao = false }) {
   const [aba, setAba] = useState("conteudo");
   const topo = useRef(null);
   const id = useId();
   const abas = [
     { id: "conteudo", rotulo: "Conteúdo" },
-    { id: "quiz", rotulo: "Mini-quiz" },
+    { id: "quiz", rotulo: revisao ? "Revisão" : "Mini-quiz" },
   ];
   const trocar = (a, foco = false) => {
     setAba(a);
@@ -119,7 +119,7 @@ function Abas({ conteudo, quiz, estrelas }) {
         {conteudo}
         <button type="button" onClick={() => trocar("quiz")}
           className="min-h-11 bg-[#ffb020] text-[#12185a] rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_3px_0_#c77d00] active:translate-y-0.5">
-          {estrelas > 0 ? "Ver o mini-quiz" : "Ir para o mini-quiz"}
+          {revisao ? (estrelas > 0 ? "Ver a revisão" : "Começar a revisão") : estrelas > 0 ? "Ver o mini-quiz" : "Ir para o mini-quiz"}
         </button>
       </div>
 
@@ -131,7 +131,7 @@ function Abas({ conteudo, quiz, estrelas }) {
 }
 
 const PainelFase = forwardRef(function PainelFase(
-  { trilha, etapa, liberada, registro, mensagens, foto, onConcluir, onProxima },
+  { trilha, etapa, grupo, liberada, registro, mensagens, foto, onConcluir, onProxima },
   ref,
 ) {
   const concluida = !!registro?.estrelas;
@@ -179,16 +179,6 @@ const PainelFase = forwardRef(function PainelFase(
 
       {etapa.tipo === "selo" && (
         <Selo conquistado={concluida} onResgatar={() => onConcluir({ estrelas: 3, tentativas: 1 })}>
-          {concluida && etapa.id === trilha.fundo.nos[trilha.fundo.nos.length - 1] && (
-            <Link to="/trilha/certificado" className="min-h-11 inline-flex items-center bg-[#ffb020] text-[#12185a] rounded-[14px] px-5 font-extrabold shadow-[0_3px_0_#c77d00]">
-              Ver meu certificado
-            </Link>
-          )}
-          {concluida && etapa.id === trilha.fundo.nos[trilha.fundo.nos.length - 1] && (
-            <Link to="/ensaios" className="min-h-11 inline-flex items-center bg-white text-[#12185a] rounded-[14px] px-5 font-extrabold shadow-[0_3px_0_#8f9bd6]">
-              Ir para os Ensaios
-            </Link>
-          )}
           {concluida && onProxima && (
             <button type="button" onClick={onProxima}
               className="min-h-11 bg-white text-[#12185a] rounded-[14px] px-5 font-extrabold shadow-[0_3px_0_#8f9bd6]">
@@ -201,6 +191,12 @@ const PainelFase = forwardRef(function PainelFase(
       {etapa.materiais?.length > 0 && <Materiais itens={etapa.materiais} />}
     </>
   );
+
+  // Rodada da etapa: sorteio do próprio banco ou, na revisão final, cenários + perguntas do caminho.
+  const revisao = etapa.tipo === "revisao";
+  const sortear = (vistas, anterior) => (revisao
+    ? sortearRevisao(etapa.quiz, bancosDoCaminho(trilha, grupo), vistas, Math.random, anterior)
+    : sortearRodada(etapa.quiz, perguntasDaEtapa(etapa), vistas, Math.random, anterior));
 
   return (
     <aside ref={ref} aria-label="Fase selecionada" tabIndex={-1}
@@ -217,10 +213,20 @@ const PainelFase = forwardRef(function PainelFase(
           <p className="text-base font-bold text-slate-700">{mensagens.bloqueado}</p>
         </div>
       ) : etapa.quiz ? (
-        <Abas key={etapa.id} conteudo={conteudo} estrelas={registro?.estrelas || 0}
+        <Abas key={etapa.id} conteudo={conteudo} estrelas={registro?.estrelas || 0} revisao={revisao}
           quiz={(onRever) => (
-            <MiniQuiz etapaId={etapa.id} quiz={etapa.quiz} mensagens={mensagens} registro={registro}
-              onPassar={onConcluir} onProxima={onProxima} onRever={onRever} />
+            <MiniQuiz etapaId={etapa.id} tipo={etapa.tipo} sortear={sortear} mensagens={mensagens} registro={registro}
+              onPassar={onConcluir} onProxima={onProxima} onRever={onRever}
+              depois={revisao && (
+                <div className="flex flex-wrap gap-2.5">
+                  <Link to="/trilha/certificado" className="flex-1 min-h-11 inline-flex items-center justify-center bg-[#ffb020] text-[#12185a] rounded-[14px] px-5 font-extrabold shadow-[0_3px_0_#c77d00]">
+                    Ver meu certificado
+                  </Link>
+                  <Link to="/ensaios" className="flex-1 min-h-11 inline-flex items-center justify-center bg-white text-[#12185a] border-2 border-[#e3e8f5] rounded-[14px] px-5 font-extrabold">
+                    Ir para os Ensaios
+                  </Link>
+                </div>
+              )} />
           )} />
       ) : (
         <div className="flex flex-col gap-3.5">{conteudo}</div>

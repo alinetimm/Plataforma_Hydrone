@@ -106,5 +106,41 @@
     ],
     "correta": 1,
     "explicacao": "O grupo usa PyTorch, inclusive por baixo dos modelos YOLO da Ultralytics."
+  },
+  {
+    "id": "id10",
+    "pergunta": "O que é uma NVIDIA Jetson?",
+    "opcoes": [
+      "Uma câmera estéreo que calcula sozinha a profundidade de cada pixel da cena",
+      "Um computador de bordo com GPU, feito para rodar IA em tempo real",
+      "Um framework da NVIDIA para treinar redes neurais em Python",
+      "Uma controladora de voo da NVIDIA, alternativa à Pixhawk"
+    ],
+    "correta": 1,
+    "explicacao": "A Jetson é um computador embarcado com GPU, que acelera redes neurais. Ela roda Ubuntu, como a Raspberry, mas é a escolha quando a IA precisa rodar a bordo, em tempo real."
+  },
+  {
+    "id": "id11",
+    "pergunta": "O detector YOLO roda lento demais na Raspberry Pi 5. Qual troca faz mais sentido?",
+    "opcoes": [
+      "Rodar o detector numa Jetson, que tem GPU para acelerar a rede",
+      "Passar o detector para a Pixhawk, que já processa os sensores",
+      "Rodar o detector com sudo, para ganhar prioridade no processador",
+      "Trocar a câmera por uma de resolução maior, com mais detalhes"
+    ],
+    "correta": 0,
+    "explicacao": "Redes neurais fazem muitas contas em paralelo, que é o forte da GPU. Outras saídas também ajudam, como um modelo menor (YOLOv8n) ou imagens menores. A Pixhawk não roda redes neurais, e mais resolução deixa tudo mais lento."
+  },
+  {
+    "id": "id12",
+    "pergunta": "Para medir que parte do casco está coberta por cracas, qual tarefa de visão serve melhor?",
+    "opcoes": [
+      "Detecção de objetos, com uma caixa em volta de cada uma das cracas",
+      "Segmentação semântica, que classifica cada pixel da imagem",
+      "Classificação da imagem inteira entre com ou sem cracas",
+      "Estimativa de profundidade, com o Depth Anything v2"
+    ],
+    "correta": 1,
+    "explicacao": "Para saber a área coberta, é preciso marcar pixel a pixel o que é craca: isso é segmentação. A detecção conta as cracas, mas as caixas incluem casco limpo, e a classificação só diz se há cracas ou não."
   }
 ]
