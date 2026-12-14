@@ -13,3 +13,4 @@ export function lerEtapa(texto, arquivo = "") {
 
 export const TIPOS = ["leitura", "video", "foto", "selo"];
 export const TIPOS_COM_QUIZ = ["leitura", "video"];
+export const TIPOS_MATERIAL = ["video", "leitura", "pratica"];

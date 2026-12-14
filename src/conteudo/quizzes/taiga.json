@@ -8,7 +8,8 @@
       "páginas da Wiki",
       "épicos"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "No Taiga, uma história de usuário descreve uma entrega com valor e se divide em tarefas menores, cada uma com um responsável."
   },
   {
     "id": "t2",
@@ -19,7 +20,8 @@
       "Uma corrida em volta do laguinho",
       "O relatório semestral da FINEP"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Sprint é um ciclo curto (em geral, de 1 a 4 semanas). O time escolhe histórias do backlog e se compromete a entregá-las até o fim do ciclo."
   },
   {
     "id": "t3",
@@ -30,7 +32,8 @@
       "Mover para concluída e comentar o que foi feito",
       "Criar outra tarefa igual, por garantia"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "Mover o cartão mostra ao time que a tarefa acabou, e o comentário registra o que foi feito e onde está (o link do PR, do arquivo ou do resultado)."
   },
   {
     "id": "t4",
@@ -41,7 +44,8 @@
       "taigac3.furg.br",
       "trello.com"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O Taiga do projeto fica no servidor da FURG: taigac3.furg.br."
   },
   {
     "id": "t5",
@@ -52,7 +56,8 @@
       "Cria sua conta no Taiga da FURG e a Aline te adiciona ao projeto",
       "Pede a senha de um colega emprestada"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "Primeiro você cria a conta no taigac3.furg.br; depois a Aline te adiciona ao projeto do Hydrone."
   },
   {
     "id": "t6",
@@ -63,7 +68,8 @@
       "Só quando o líder cobrar",
       "Nunca, o Taiga se atualiza sozinho"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Atualizar pelo menos uma vez por semana mantém o quadro fiel à realidade e evita surpresas nas reuniões."
   },
   {
     "id": "t7",
@@ -74,7 +80,8 @@
       "No nome do sprint",
       "No seu perfil"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "Problemas e bugs vão nas issues. Elas ficam separadas das histórias e podem ser priorizadas e atribuídas."
   },
   {
     "id": "t8",
@@ -85,7 +92,8 @@
       "Escrevendo tudo em maiúsculas",
       "Marcando o nome dele com @"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "Marcar com @ envia uma notificação para a pessoa."
   },
   {
     "id": "t9",
@@ -96,6 +104,7 @@
       "Fazer deploy do código",
       "Guardar senhas"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "A Wiki guarda a documentação que precisa durar: guias, procedimentos, configurações e decisões do projeto."
   }
 ]

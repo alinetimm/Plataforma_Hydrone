@@ -8,7 +8,8 @@
       "O bidirecional é para motores menores",
       "O bidirecional é mais barato"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Os motores aéreos giram sempre no mesmo sentido, então o ESC unidirecional basta. Os aquáticos precisam inverter para ir e voltar, e por isso usam ESC bidirecional."
   },
   {
     "id": "pn2",
@@ -19,7 +20,8 @@
       "5 V",
       "12 V"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "Cada célula LiPo tem 3,7 V nominais, vai até 4,2 V cheia e não deve descer de cerca de 3,0 V a 3,3 V."
   },
   {
     "id": "pn3",
@@ -30,7 +32,8 @@
       "Serve para sinal de rádio",
       "Só funciona com bateria 4S"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O XT-90S tem um resistor que carrega os capacitores do ESC aos poucos na conexão, evitando a faísca que desgasta o conector."
   },
   {
     "id": "pn4",
@@ -41,7 +44,8 @@
       "Quarta geração",
       "Quatro amperes"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O número antes do S é o de células em série. Cada uma tem 3,7 V nominais, então uma 4S tem 14,8 V."
   },
   {
     "id": "pn5",
@@ -52,7 +56,8 @@
       "A cor do cabo",
       "A taxa máxima de descarga em relação à capacidade"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "O C multiplica a capacidade: uma bateria de 5000 mAh e 20C aguenta, em tese, 5 A × 20 = 100 A contínuos."
   },
   {
     "id": "pn6",
@@ -63,7 +68,8 @@
       "50 A",
       "5 A"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "1C é uma corrente igual à capacidade em uma hora: 5000 mAh = 5 Ah, então 1C dá 5 A."
   },
   {
     "id": "pn7",
@@ -74,7 +80,8 @@
       "48 V",
       "22,2 V"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "São 6 células × 3,7 V = 22,2 V nominais (25,2 V com a bateria cheia)."
   },
   {
     "id": "pn8",
@@ -85,7 +92,8 @@
       "Dentro da cápsula do drone",
       "Totalmente descarregada"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Guardar cheia ou vazia degrada a LiPo. O carregador tem o modo storage, que deixa cada célula perto de 3,8 V."
   },
   {
     "id": "pn9",
@@ -96,6 +104,7 @@
       "Carregar a bateria",
       "Receber o sinal do GPS"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O Power Module reduz a tensão da bateria para alimentar a Pixhawk e mede a tensão e a corrente, para a controladora saber o consumo e a carga restante."
   }
 ]

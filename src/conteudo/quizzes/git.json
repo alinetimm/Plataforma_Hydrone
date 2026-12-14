@@ -8,7 +8,8 @@
       "Dizer quais arquivos e pastas não devem ser versionados",
       "Configurar o usuário do Git"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O .gitignore lista o que o Git deve ignorar: arquivos gerados (build, __pycache__), dependências, dados grandes e segredos como senhas e chaves."
   },
   {
     "id": "g2",
@@ -19,7 +20,8 @@
       "git commit nova",
       "git push nova"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "git checkout -b nova cria a branch e já muda para ela. O comando mais novo que faz o mesmo é git switch -c nova."
   },
   {
     "id": "g3",
@@ -30,7 +32,8 @@
       "O Git escolhe a versão mais nova sozinho",
       "Nada, o Git junta tudo"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "Quando duas pessoas mudam a mesma linha, o Git não sabe qual versão vale e marca um conflito. Você escolhe o resultado, salva, faz git add e commit."
   },
   {
     "id": "g4",
@@ -41,7 +44,8 @@
       "git push",
       "git init"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "git status mostra o que mudou, o que já está no staging e quais arquivos o Git ainda não acompanha. Rode sempre antes de commitar."
   },
   {
     "id": "g5",
@@ -52,7 +56,8 @@
       "Baixar o repositório pela primeira vez",
       "Apagar uma branch remota"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O pull request abre uma conversa sobre as mudanças de uma branch: o time revisa, comenta, e só depois elas entram na branch principal."
   },
   {
     "id": "g6",
@@ -63,7 +68,8 @@
       "git log",
       "git push"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "git push envia os commits da sua branch local para o repositório remoto (o GitHub). Antes disso, eles só existem na sua máquina."
   },
   {
     "id": "g7",
@@ -74,7 +80,8 @@
       "git push",
       "git stash"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "git pull busca as mudanças do remoto (git fetch) e já as junta na sua branch (git merge)."
   },
   {
     "id": "g8",
@@ -85,7 +92,8 @@
       "commit final agora vai",
       "asdf"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Uma boa mensagem diz o que mudou e onde, em poucas palavras e no imperativo. \"ajustes\" ou \"teste\" não ajudam ninguém a entender o histórico."
   },
   {
     "id": "g9",
@@ -96,6 +104,7 @@
       "Cria uma branch nova",
       "Apaga os arquivos do .gitignore"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O git add escolhe quais mudanças vão no próximo commit, colocando-as na área de preparação (staging). O commit grava só o que está lá."
   }
 ]

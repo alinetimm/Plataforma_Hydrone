@@ -8,7 +8,8 @@
       "dicionário",
       "conjunto"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O dicionário guarda pares chave: valor, como {\"nome\": \"Hydrone\", \"motores\": 8}, e acha qualquer valor rápido pela chave."
   },
   {
     "id": "p2",
@@ -19,7 +20,8 @@
       "uma pasta chamada libs",
       "o .gitignore"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O ambiente virtual (python -m venv .venv) isola as bibliotecas de cada projeto, para versões diferentes não brigarem entre si."
   },
   {
     "id": "p3",
@@ -30,7 +32,8 @@
       "Requests",
       "Flask"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O NumPy traz o ndarray, um vetor ou matriz rápido. É a base do OpenCV, do pandas e de boa parte do código científico em Python."
   },
   {
     "id": "p4",
@@ -41,7 +44,8 @@
       "3",
       "[3, 5, 7]"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "len conta os elementos da lista: [3, 5, 7] tem 3 elementos."
   },
   {
     "id": "p5",
@@ -52,7 +56,8 @@
       "3",
       "1"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "// é a divisão inteira: 10 // 3 dá 3 e descarta o resto. 10 / 3 daria 3.333…, e 10 % 3 daria o resto, 1."
   },
   {
     "id": "p6",
@@ -63,7 +68,8 @@
       "f = close(\"dados.csv\")",
       "open(\"dados.csv\").close()"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "O with fecha o arquivo sozinho no fim do bloco, mesmo se der erro no meio."
   },
   {
     "id": "p7",
@@ -74,7 +80,8 @@
       "function soma(a, b) {",
       "soma = def(a, b)"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Em Python, uma função começa com def, nome, parâmetros entre parênteses e dois-pontos. O corpo vem indentado na linha de baixo."
   },
   {
     "id": "p8",
@@ -85,7 +92,8 @@
       "0",
       "depende da lista"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "Em Python os índices começam em 0: lista[0] é o primeiro elemento e lista[-1] é o último."
   },
   {
     "id": "p9",
@@ -96,6 +104,7 @@
       "NumPy",
       "venv"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "O Matplotlib é a biblioteca de gráficos padrão: import matplotlib.pyplot as plt; plt.plot(x, y); plt.show()."
   }
 ]

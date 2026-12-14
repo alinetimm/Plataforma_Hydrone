@@ -3,8 +3,8 @@
 //   da rodada anterior. A ordem das 4 opções é embaralhada a cada rodada (regras.js).
 // - Só passa quem acerta todas. Pergunta em branco: mostra `faltando` e não conta tentativa.
 // - Cada "Conferir" com tudo respondido conta uma tentativa. Com erro, as opções da rodada travam:
-//   a escolhida fica verde (certa) ou vermelha (errada), a certa nunca é revelada, e o botão
-//   "Tentar de novo" abre uma rodada nova, com outras perguntas.
+//   a escolhida fica verde (certa) ou vermelha (errada), a certa é revelada em verde e aparece a
+//   `explicacao` da pergunta (quando houver). O botão "Tentar de novo" abre uma rodada nova.
 // - Estrelas: 3 na 1ª tentativa, 2 na 2ª, 1 depois. "Refazer quiz" zera as tentativas, guarda a
 //   melhor nota e começa com uma rodada nova.
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +23,7 @@ const sortear = (etapaId, banco) => {
   return sortearRodada(banco, PERGUNTAS_POR_RODADA, [...m.vistas], Math.random, m.anterior);
 };
 
-export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar, onProxima }) {
+export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar, onProxima, onRever }) {
   const [rodada, setRodada] = useState(() => sortear(etapaId, quiz));
   const [respostas, setRespostas] = useState({});
   const [resultado, setResultado] = useState(null); // null | "faltando" | "erro" | "passou"
@@ -80,7 +80,7 @@ export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar,
   const n = registro?.estrelas || 0;
 
   return (
-    <div className="border-t-[3px] border-dashed border-slate-300 pt-4 flex flex-col gap-3.5">
+    <div className="flex flex-col gap-3.5">
       <div className="flex justify-between items-center gap-2 flex-wrap">
         <h3 ref={titulo} tabIndex={-1} className="font-titulo text-2xl text-[#12185a] outline-none">Mini-quiz</h3>
         <span className="bg-[#ffe4e0] text-[#9f1d10] font-extrabold text-[13px] px-2.5 py-1.5 rounded-[10px]">{mensagens.avisoQuiz}</span>
@@ -106,43 +106,70 @@ export default function MiniQuiz({ etapaId, quiz, mensagens, registro, onPassar,
                 <legend className="font-extrabold text-base text-[#12185a] mb-2">{qi + 1}. {p.pergunta}</legend>
                 {p.opcoes.map((texto, i) => {
                   const marcada = escolhida === i;
-                  let cls = "bg-white border-slate-300 hover:border-[#3a3ad8]";
-                  if (marcada) cls = "bg-[#e0e7ff] border-[#3a3ad8]";
+                  const certa = i === p.correta;
+                  // Depois de conferir: a escolhida fica verde ou vermelha, e a certa aparece em verde.
+                  const revelada = travada && !acertou && certa;
+                  let cls = "bg-white border-slate-200 hover:border-[#3a3ad8] hover:bg-[#f5f7ff]";
+                  if (marcada) cls = "bg-[#eef0ff] border-[#3a3ad8]";
+                  if (travada) cls = "bg-white border-slate-200 opacity-70";
                   if (travada && marcada) cls = acertou ? "bg-[#dcfce7] border-[#16a34a]" : "bg-[#fee2e2] border-[#dc2626]";
+                  if (revelada) cls = "bg-[#f0fdf4] border-[#16a34a] border-dashed";
                   return (
                     <button key={i} type="button" onClick={() => escolher(p.id, i)} aria-pressed={marcada} disabled={travada}
-                      className={`min-h-11 disabled:cursor-default text-left border-[3px] rounded-xl px-3 py-2.5 text-[15px] font-semibold text-slate-800 flex gap-2.5 items-start ${cls}`}>
+                      className={`min-h-11 disabled:cursor-default text-left border-2 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-slate-800 flex flex-wrap sm:flex-nowrap gap-x-2.5 gap-y-1 items-start transition-colors ${cls}`}>
                       <span className="font-titulo text-[#3a3ad8]" aria-hidden="true">{LETRAS[i]}</span>
-                      <span>{texto}</span>
+                      <span className="flex-1 min-w-0">{texto}</span>
+                      {travada && marcada && (
+                        <span className={`basis-full sm:basis-auto pl-5 sm:pl-0 shrink-0 text-xs font-extrabold uppercase tracking-wide ${acertou ? "text-[#15803d]" : "text-[#b91c1c]"}`}>
+                          {acertou ? "Sua resposta ✓" : "Sua resposta ✗"}
+                        </span>
+                      )}
+                      {revelada && <span className="basis-full sm:basis-auto pl-5 sm:pl-0 shrink-0 text-xs font-extrabold uppercase tracking-wide text-[#15803d]">Resposta certa</span>}
                     </button>
                   );
                 })}
                 {travada && escolhida != null && (
-                  <span className={`font-extrabold text-sm ${acertou ? "text-[#15803d]" : "text-[#b91c1c]"}`}>
-                    {acertou ? mensagens.respostaCerta : mensagens.respostaErrada}
-                  </span>
+                  <div className={`rounded-xl px-3.5 py-2.5 text-[15px] leading-relaxed ${acertou ? "bg-[#f0fdf4] text-[#14532d]" : "bg-[#fff7ed] text-[#7c2d12]"}`}>
+                    <p className="font-extrabold">
+                      {acertou ? mensagens.respostaCerta : `${mensagens.respostaErrada} A certa é a letra ${LETRAS[p.correta]}.`}
+                    </p>
+                    {p.explicacao && (!acertou || resultado === "erro") && <p className="mt-1">{p.explicacao}</p>}
+                  </div>
                 )}
               </fieldset>
             );
           })}
 
           {aviso && <p role="status" className={`rounded-xl px-3.5 py-3 font-extrabold text-[15px] ${aviso.cls}`}>{aviso.texto}</p>}
+          {resultado === "erro" && (
+            <div className="flex flex-wrap items-center justify-between gap-2 -mt-1.5">
+              <p className="text-sm text-slate-600 flex-[1_1_240px]">
+                Leia as explicações acima e, se precisar, reveja o conteúdo e os materiais da fase. A próxima rodada traz outras perguntas.
+              </p>
+              {onRever && (
+                <button type="button" onClick={onRever}
+                  className="min-h-11 bg-white text-[#3a3ad8] border-2 border-[#c7d2fe] hover:border-[#3a3ad8] rounded-xl px-3.5 font-extrabold text-sm">
+                  Rever o conteúdo
+                </button>
+              )}
+            </div>
+          )}
 
           {resultado === "erro" && (
             <button type="button" onClick={tentarDeNovo}
-              className="min-h-11 bg-[#3a3ad8] text-white rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_5px_0_#1e1b78] active:translate-y-0.5">
+              className="min-h-11 bg-[#3a3ad8] text-white rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_3px_0_#1e1b78] active:translate-y-0.5">
               Tentar de novo
             </button>
           )}
           {resultado !== "passou" && resultado !== "erro" && (
             <button type="button" onClick={conferir}
-              className="min-h-11 bg-[#3a3ad8] text-white rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_5px_0_#1e1b78] active:translate-y-0.5">
+              className="min-h-11 bg-[#3a3ad8] text-white rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_3px_0_#1e1b78] active:translate-y-0.5">
               Conferir respostas
             </button>
           )}
           {resultado === "passou" && onProxima && (
             <button type="button" onClick={onProxima}
-              className="min-h-11 bg-[#ffb020] text-[#12185a] rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_5px_0_#c77d00] active:translate-y-0.5">
+              className="min-h-11 bg-[#ffb020] text-[#12185a] rounded-[14px] p-3.5 font-extrabold text-[17px] shadow-[0_3px_0_#c77d00] active:translate-y-0.5">
               Próxima fase
             </button>
           )}

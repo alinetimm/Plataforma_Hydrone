@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { lerEtapa, TIPOS, TIPOS_COM_QUIZ } from "../src/conteudo/frontmatter.js";
+import { lerEtapa, TIPOS, TIPOS_COM_QUIZ, TIPOS_MATERIAL } from "../src/conteudo/frontmatter.js";
 import { PERGUNTAS_POR_RODADA } from "../src/paginas/trilha/regras.js";
 
 // Cada quiz é um banco: cada rodada sorteia PERGUNTAS_POR_RODADA perguntas dele.
@@ -56,6 +56,16 @@ for (const id of ids) {
   if (etapa.tipo === "video" && !etapa.video?.url) erro(`trilha/${id}.md: etapa de vídeo sem video.url`);
   if (etapa.video && !/^https:\/\//.test(etapa.video.url || "")) erro(`trilha/${id}.md: video.url precisa começar com https://`);
   if (etapa.link && !/^https:\/\//.test(etapa.link.url || "")) erro(`trilha/${id}.md: link.url precisa começar com https://`);
+  if (etapa.materiais != null) {
+    if (!Array.isArray(etapa.materiais)) erro(`trilha/${id}.md: "materiais" precisa ser uma lista`);
+    else etapa.materiais.forEach((m, i) => {
+      const onde = `trilha/${id}.md, material ${i + 1}`;
+      if (!TIPOS_MATERIAL.includes(m?.tipo)) erro(`${onde}: tipo "${m?.tipo}" inválido (use ${TIPOS_MATERIAL.join(", ")})`);
+      if (typeof m?.titulo !== "string" || !m.titulo.trim()) erro(`${onde}: falta titulo`);
+      if (!/^https:\/\//.test(m?.url || "")) erro(`${onde}: url precisa começar com https://`);
+      if (m?.idioma != null && !["pt", "en"].includes(m.idioma)) erro(`${onde}: idioma precisa ser "pt" ou "en"`);
+    });
+  }
 
   const caminhoQuiz = join(raiz, "quizzes", `${id}.json`);
   if (!TIPOS_COM_QUIZ.includes(etapa.tipo)) continue;
@@ -74,6 +84,7 @@ for (const id of ids) {
       erro(`${onde}: as 4 opções precisam ser diferentes`);
     }
     if (!Number.isInteger(p.correta) || p.correta < 0 || p.correta > 3) erro(`${onde}: "correta" precisa ser 0, 1, 2 ou 3`);
+    if (p.explicacao != null && (typeof p.explicacao !== "string" || !p.explicacao.trim())) erro(`${onde}: "explicacao" precisa ser um texto`);
   });
   const idsPerguntas = quiz.map((p) => p.id);
   if (new Set(idsPerguntas).size !== idsPerguntas.length) erro(`quizzes/${id}.json: ids de pergunta repetidos`);

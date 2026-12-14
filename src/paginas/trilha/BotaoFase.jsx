@@ -10,7 +10,7 @@ export default function BotaoFase({ etapa, numero, feita, liberada, estrelas, se
   const estado = feita ? "concluída" : liberada ? "disponível" : "bloqueada";
 
   return (
-    <div className="flex flex-col items-center gap-1.5" style={{ transform: `translateX(${deslocamento}px)` }}>
+    <div data-etapa={etapa.id} className="flex flex-col items-center gap-1.5" style={{ transform: `translateX(${deslocamento}px)` }}>
       {proxima && (
         <span className="bg-white text-[#3a3ad8] font-extrabold text-[13px] px-2.5 py-1 rounded-[10px] border-2 border-[#3a3ad8]">Começar</span>
       )}
@@ -23,7 +23,7 @@ export default function BotaoFase({ etapa, numero, feita, liberada, estrelas, se
         aria-label={`${etapa.titulo} (${estado}${feita && !selo ? `, ${estrelas} de 3 estrelas` : ""})`}
         aria-current={selecionada ? "step" : undefined}
         className={`no-trilha rounded-full flex items-center justify-center p-0 border-4 ${grande ? "w-[92px] h-[88px]" : "w-[76px] h-[72px]"}`}
-        style={{ background: fundo, borderColor: selecionada ? "#ff5a36" : fundo, boxShadow: `0 7px 0 ${sombra}` }}>
+        style={{ background: fundo, borderColor: selecionada ? "#ff5a36" : fundo, boxShadow: `0 4px 0 ${sombra}` }}>
         {feita && !selo && <Check />}
         {!feita && !liberada && <Cadeado tamanho={grande ? 30 : 28} />}
         {selo && (feita || liberada) && <Medalha tamanho={grande ? 42 : 36} cor={feita ? "#ffffff" : "#3a3ad8"} />}

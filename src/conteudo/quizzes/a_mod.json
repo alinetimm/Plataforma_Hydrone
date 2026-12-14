@@ -8,7 +8,8 @@
       "Programação Integrada de Drone",
       "Potência, Impedância, Descarga"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Cada termo olha o erro de um jeito: o P reage ao erro de agora, o I soma o erro do passado e o D olha a tendência (a taxa de variação) para antecipar."
   },
   {
     "id": "am2",
@@ -19,7 +20,8 @@
       "o norte",
       "o leste"
     ],
-    "correta": 1
+    "correta": 1,
+    "explicacao": "NED quer dizer North-East-Down: x aponta para o norte, y para o leste e z para baixo. Por isso a profundidade é positiva e a altitude é negativa nesse referencial."
   },
   {
     "id": "am3",
@@ -30,7 +32,8 @@
       "baterias LiPo",
       "conectores elétricos"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "A SNAME (Society of Naval Architects and Marine Engineers) padronizou os nomes de forças, momentos e velocidades de navios e veículos subaquáticos."
   },
   {
     "id": "am4",
@@ -41,7 +44,8 @@
       "Os ângulos de Euler",
       "As velocidades lineares no referencial do corpo"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "Na SNAME, u, v e w são as velocidades lineares (avanço, deriva e afundamento) e p, q e r são as velocidades angulares, todas no referencial do corpo."
   },
   {
     "id": "am5",
@@ -52,7 +56,8 @@
       "y, x e z, nessa ordem",
       "z, y e x, nessa ordem"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Roll (rolagem) gira em torno de x, pitch (arfagem) em torno de y e yaw (guinada) em torno de z, todos eixos do corpo."
   },
   {
     "id": "am6",
@@ -63,7 +68,8 @@
       "4",
       "12"
     ],
-    "correta": 0
+    "correta": 0,
+    "explicacao": "Um corpo rígido livre tem 6 graus de liberdade: 3 de translação (x, y, z) e 3 de rotação (roll, pitch, yaw)."
   },
   {
     "id": "am7",
@@ -74,7 +80,8 @@
       "O erro em regime permanente, acumulado ao longo do tempo",
       "O ruído de alta frequência"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "O termo integral soma o erro ao longo do tempo; enquanto sobrar erro, ele cresce e empurra a saída até zerar o erro em regime permanente."
   },
   {
     "id": "am8",
@@ -85,7 +92,8 @@
       "ISE",
       "IAE"
     ],
-    "correta": 3
+    "correta": 3,
+    "explicacao": "IAE é a Integral do Erro Absoluto. A ISE integra o erro ao quadrado e a ITAE multiplica o erro absoluto pelo tempo."
   },
   {
     "id": "am9",
@@ -96,6 +104,7 @@
       "Aparecem empuxo, arrasto e massa adicionada",
       "Os ângulos de Euler mudam de nome"
     ],
-    "correta": 2
+    "correta": 2,
+    "explicacao": "Na água entram forças que não existem no ar: empuxo (flutuação), arrasto hidrodinâmico muito maior e a massa adicionada, a água que o veículo precisa acelerar junto."
   }
 ]

@@ -6,7 +6,6 @@ const NUMEROS = [
   ["2", "veículos que operam juntos"],
   ["4", "instituições"],
   ["30+", "pesquisadores e estudantes"],
-  ["14", "artigos aceitos no SBR 2026"],
 ];
 
 const VEICULOS = [
@@ -36,7 +35,6 @@ const ANO_INICIO = null;
 
 const MARCOS = [
   ANO_INICIO && { quando: ANO_INICIO, oque: "Início do projeto com financiamento da FINEP." },
-  { quando: "2026", oque: "14 artigos aceitos no Simpósio Brasileiro de Robótica (SBR)." },
   { quando: "Fev. 2027", oque: "3º workshop do projeto, na FURG, Campus Carreiros (23 e 24 de fevereiro)." },
 ].filter(Boolean);
 
@@ -58,11 +56,11 @@ export default function Sobre() {
             ambiental em atividades offshore. O projeto é financiado pela FINEP, executado pela FURG e conduzido em
             parceria com UFMG, UFPel e IFSul.
           </p>
-          <dl className="mt-8 grid grid-cols-2 sm:flex sm:flex-wrap gap-x-8 gap-y-5">
+          <dl className="mt-8 grid grid-cols-3 sm:flex sm:flex-wrap gap-x-6 sm:gap-x-10 gap-y-5">
             {NUMEROS.map(([n, rotulo]) => (
               <div key={rotulo} className="flex flex-col-reverse">
                 <dt className="text-sm text-slate-600">{rotulo}</dt>
-                <dd className="text-[34px] font-bold leading-tight text-[#12185a]">{n}</dd>
+                <dd className="text-[28px] sm:text-[34px] font-bold leading-tight text-[#12185a]">{n}</dd>
               </div>
             ))}
           </dl>
