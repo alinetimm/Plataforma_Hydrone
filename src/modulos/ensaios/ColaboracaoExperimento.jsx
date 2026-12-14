@@ -30,8 +30,8 @@ export function Comentarios({ expId, uid, podeModerar }) {
   const apagar = (c) => { if (window.confirm("Apagar este comentário?")) cloud.apagarComentario(expId, c.id).catch(() => setErro("Sem permissão para apagar")); };
 
   return (
-    <section id="secao-comentarios" className="bg-white rounded-xl border border-slate-200 p-4">
-      <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><MessageSquare size={13} className="text-blue-700" /> Comentários {lista?.length ? `(${lista.length})` : ""}</h3>
+    <section id="secao-comentarios" className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+      <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><MessageSquare size={13} className="text-[#3a3ad8]" /> Comentários {lista?.length ? `(${lista.length})` : ""}</h3>
       {!expId ? <p className="text-xs text-slate-500">Salve o experimento para abrir os comentários.</p> : (<>
         {lista === null ? <p className="text-xs text-slate-400 flex items-center gap-1.5"><Loader2 size={12} className="animate-spin" /> carregando…</p>
           : lista.length === 0 ? <p className="text-xs text-slate-500 mb-2">Nenhum comentário ainda. Use para dúvidas, combinados e observações do ensaio.</p>
@@ -48,7 +48,7 @@ export function Comentarios({ expId, uid, podeModerar }) {
           <textarea value={texto} onChange={e => setTexto(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) enviar(); }}
             placeholder="Escreva um comentário… (Ctrl+Enter envia)" rows={2} maxLength={2000}
             className="flex-1 min-w-0 px-2 py-1.5 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-400 resize-none" />
-          <button onClick={enviar} disabled={enviando || !texto.trim()} aria-label="Enviar comentário" className="self-end bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white rounded-lg px-3 py-2">{enviando ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}</button>
+          <button onClick={enviar} disabled={enviando || !texto.trim()} aria-label="Enviar comentário" className="self-end bg-[#3a3ad8] hover:bg-[#2f2fb8] disabled:opacity-50 text-white rounded-lg px-3 py-2">{enviando ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}</button>
         </div>
         {erro && <p className="text-xs text-rose-600 mt-1">{erro}</p>}
       </>)}
@@ -62,8 +62,8 @@ export function Historico({ expId }) {
   useEffect(() => (expId && aberto ? cloud.watchHistorico(expId, setLista) : undefined), [expId, aberto]);
   if (!expId) return null;
   return (
-    <section className="bg-white rounded-xl border border-slate-200 p-4">
-      <button onClick={() => setAberto(v => !v)} className="w-full text-left text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5"><History size={13} className="text-blue-700" /> Histórico de alterações <span className="ml-auto normal-case font-medium text-blue-700">{aberto ? "esconder" : "mostrar"}</span></button>
+    <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+      <button onClick={() => setAberto(v => !v)} className="w-full text-left text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5"><History size={13} className="text-[#3a3ad8]" /> Histórico de alterações <span className="ml-auto normal-case font-medium text-[#3a3ad8]">{aberto ? "esconder" : "mostrar"}</span></button>
       {aberto && (lista === null ? <p className="text-xs text-slate-400 mt-2">carregando…</p>
         : lista.length === 0 ? <p className="text-xs text-slate-500 mt-2">Sem registros ainda — o histórico começa a partir desta versão do app.</p>
         : (<ol className="mt-2 border-l-2 border-slate-100 ml-1 space-y-2 max-h-96 overflow-auto">{lista.map(h => (

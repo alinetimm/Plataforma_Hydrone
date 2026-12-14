@@ -2,7 +2,7 @@
 
 Este repositório é a **Plataforma Hydrone**, a evolução do Planejador de Experimentos (`alinetimm/planejador-experimentos`). Ele começou como um clone do planejador, com o histórico preservado, e a plataforma é construída em cima desse código. A plataforma junta três áreas num app só:
 
-1. **Sobre nós**: página pública e sóbria sobre o projeto, os veículos, os grupos e a equipe.
+1. **Sobre nós**: página pública sobre o projeto, os veículos, os grupos e a equipe.
 2. **Primeiros passos**: trilha de aprendizado gamificada para novos membros, com mini-quizzes que liberam a fase seguinte.
 3. **Ensaios**: o Planejador de Experimentos atual, migrado para dentro da plataforma sem perder nenhuma função.
 
@@ -12,7 +12,8 @@ O projeto Hydrone é financiado pela FINEP e executado pela FURG (NAUTEC), em pa
 
 - Repositório novo, com o mesmo backend Firebase do planejador (`hydrone-6ca76`).
 - A trilha tem só conteúdo e mini-quizzes. Não há exercícios com entregável nem revisão de líder.
-- Visual de jogo na trilha. Visual sóbrio no Sobre nós.
+- Identidade única e lúdica em toda a plataforma (decisão da Aline em 14/12/2026, revendo o "Sobre nós sóbrio"). O Sobre nós fica mais visual, com fotos.
+- Sem ofensiva de dias seguidos nem metas da semana: não combinam com o uso do time.
 - Sobre nós é público (sem login). O direito de imagem de todas as pessoas das fotos já está garantido.
 - O conteúdo usa ROS 2 **Jazzy** e **pymavlink**. Não mencionar MAVROS.
 - Há uma fase de treinamento no Taiga do projeto (https://taigac3.furg.br/).
@@ -85,7 +86,7 @@ src/
   App.jsx                  rotas
   firebase.js, cloud.js    copiados do planejador
   auth/                    AuthProvider (contexto), RotaDeMembro, Entrar.jsx, SemAcesso.jsx
-  layout/                  Cabecalho.jsx, Rodape.jsx
+  layout/                  Layout.jsx, Navegacao.jsx, Placar.jsx, areas.js, Rodape.jsx
   paginas/
     Sobre.jsx
     trilha/                Trilha.jsx, Mapa.jsx, BotaoFase.jsx, PainelFase.jsx,
@@ -143,7 +144,7 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 - Modo Desafio: cada vez que começa, sorteia `desafio.quantidade` pontos distintos entre todas as vistas (Fisher–Yates em `regras.js`), sem repetir exatamente o conjunto da vez anterior, e pede um por vez, sem mostrar nomes nos pontos. A foto troca sozinha para a vista da peça pedida. Acertar pinta o ponto de verde. Errar mostra "Aí é: <nome>. Tenta de novo!". Estrelas por erros: 0 dá 3, até 2 dá 2, mais que isso dá 1.
 - A foto fica sempre dentro do painel da etapa. No computador o painel é largo e a foto cabe inteira; no celular, ela rola de lado (largura mínima de 640 px) para os alvos de 44 px não se sobreporem.
 
-**Placar (HUD).** No cabeçalho: total de estrelas e de selos. No topo da trilha: barra "N de M fases" do caminho atual (base, grupo escolhido e final).
+**Placar (HUD).** Na barra superior, em todas as páginas: total de estrelas e de selos. No topo da trilha: barra "N de M fases" do caminho atual (base, grupo escolhido e final).
 
 **Persistência.** O progresso fica em `progresso/{uid}` no Firestore, que já funciona offline pelo cache. Não use `localStorage` para o progresso.
 
@@ -154,22 +155,32 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html`. Eles estão no formato do canvas de design do Claude: leia o markup e os estilos para tirar layout, cores, textos e comportamento, mas não copie o formato nem o runtime.
 
 **Trilha (estilo jogo).**
-- Visual leve (decisão da Aline em 14/12/2026, revisando o protótipo): fundo da página em degradê azul-claro (`#e6eefc` → `#f4f7fd`), títulos `#12185a`, texto de apoio `slate-600`. Mapa e painel são cartões com borda fina e sombra difusa, sem borda grossa escura. O cabeçalho continua `#12185a`.
+- Visual leve (decisão da Aline em 14/12/2026, revisando o protótipo): fundo `#f4f7fd` da moldura, títulos `#12185a`, texto de apoio `slate-600`. Mapa e painel são cartões com borda fina e sombra difusa, sem borda grossa escura.
 - Cores: destaque `#3a3ad8`; dourado `#ffb020` com sombra `#c77d00`; anel de seleção `#ff5a36`; sombras sólidas dos botões em `#0a0f3d` ou na cor escura do próprio botão.
 - Faixas do mapa: céu `#8fd3ff`, superfície `#1f78c2`, fundo `#12306b`, separadas por ondas em SVG.
+- Cenário animado (`Cenario.jsx`, redesenho R3): ilustrações próprias em SVG, num traço só (formas chapadas e arredondadas). Céu: sol, nuvens e bandos de gaivotas. Superfície: peixes, algas e bolhas. Fundo: peixe-lanterna com a luz piscando, águas-vivas, plâncton, areia, algas e estrelas-do-mar. Tudo `aria-hidden`, atrás das etapas e sem receber cliques. As animações são CSS (`cena-*` em `index.css`) e param com "reduzir movimento". Não usar GIFs nem imagens de terceiros no cenário (repositório público, licença e peso).
 - Fontes: Contrail One nos títulos e Nunito no texto.
 - Botões com sombra sólida deslocada, mais fina que no protótipo: `0 3px 0` nos botões e `0 4px 0` nas etapas do mapa.
 - Etapas são círculos de 76×72 px em zigue-zague, com deslocamentos `[0, 90, 150, 90, 0, -90, -150, -90]` px.
 - Estados das etapas: concluída (dourado com ✓ ou medalha), disponível (branca com número), travada (cinza com cadeado).
 - Contraste de texto de pelo menos 4,5:1.
 
-**Sobre nós (sóbrio).** Fundo branco, Inter, títulos `#12185a`, destaque `#3a3ad8`, sem elementos de jogo. A Contrail One aparece só na marca "Plataforma Hydrone". Fotos em `public/img/`.
+**Sobre nós.** Mesma moldura, fonte (Nunito) e cores do resto da plataforma, com mais fotos (`public/img/`).
 - Ordem das seções: abertura, "O que desenvolvemos", "Do ar para a água" (`/img/do-ar-para-a-agua.webp`), "Veja o Hydrone em ação", "Como nos organizamos", equipe, instituições e marcos.
 - "Veja o Hydrone em ação" lê `src/conteudo/videos.json` (`titulo`, `descricao`, `tipo`) e some quando a lista está vazia. `tipo: "arquivo"` usa `arquivo` e `poster` em `public/video/`, com `<video controls playsinline preload="none">`, sem autoplay; o arquivo fica abaixo de 25 MB (comprimido com ffmpeg em 720p). Vídeo mais longo ou maior vai para o YouTube (pode ser "não listado") com `tipo: "youtube"` e `youtubeId`: aparece uma fachada com a miniatura, e o `<iframe>` do `youtube-nocookie.com` só carrega depois do clique. Uma coluna no celular, até duas no computador.
 
+**Moldura da plataforma (redesenho R1, 14/12/2026).** Todas as páginas usam a mesma moldura (`src/layout/`), inspirada no padrão de apps de aprendizado, mas com a identidade do Hydrone:
+- Menu lateral fixo à esquerda no computador (`MenuLateral`): marca, as áreas de `areas.js` (Trilha, Ensaios, Sobre nós) e, embaixo, a conta e "Sair" (ou "Entrar"). Entre 768 e 1279 px mostra só ícones com rótulo pequeno (88 px); a partir de 1280 px, completo (240 px).
+- Barra superior presa no topo (`BarraSuperior`, 64 px): título da área em Contrail One e o placar. Elementos presos dentro do conteúdo usam `top-20` e `scroll-mt-20` para não ficar atrás dela.
+- No celular (abaixo de 768 px), o menu lateral vira uma barra de ícones fixa embaixo (`MenuInferior`), com "Conta" abrindo um cartão com nome, e-mail e "Sair".
+- Fundo da página `#f4f7fd`, cartões brancos com borda `#e3e8f5` ou `#dbe3f5`, fonte Nunito em todo o texto (a Inter saiu).
+- Nenhuma área tem cabeçalho ou menu próprio.
+- Ensaios (R2): as três etapas viram um indicador de passos (1 Sobre o ensaio, 2 Experimento, 3 Finalizar e enviar) no topo do conteúdo. As ações que ficavam no menu do módulo (Salvar, Experimentos do time, Analisar dados, Novo rascunho, Membros do projeto para gestores e Instalar app) ficam numa coluna "Ações" à direita a partir de 1024 px e, abaixo disso, numa faixa de botões com rolagem lateral logo abaixo das etapas. "Analisar dados" abre dentro da moldura, com o botão "Voltar ao ensaio". Cartões `rounded-3xl` com borda `#dbe3f5`, títulos de seção em Contrail One, azul `#3a3ad8` no lugar do `blue-700`.
+- Próxima fase do redesenho: R4 (Sobre nós mais visual e seção de Publicações).
+
 **Layout da trilha.** No computador (a partir de 1024 px), o mapa é uma coluna estreita (400 a 440 px), fixa na tela e com rolagem própria, que acompanha a etapa aberta; o painel da etapa é a coluna larga e rola com a página. Abaixo de 1024 px, o painel desce para baixo do mapa.
 
-**Celular.** O painel da fase desce para baixo do mapa. O cabeçalho fica em duas linhas: marca, placar (só ícone e número) e "Sair" em cima, sem a foto da conta; o menu das três áreas numa linha embaixo. No quiz, a etiqueta "Sua resposta" ou "Resposta certa" desce para baixo do texto da opção. Todo alvo de toque tem pelo menos 44 px.
+**Celular.** O painel da fase desce para baixo do mapa. No quiz, a etiqueta "Sua resposta" ou "Resposta certa" desce para baixo do texto da opção. Todo alvo de toque tem pelo menos 44 px.
 
 ## Migração do planejador (módulo Ensaios)
 

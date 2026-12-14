@@ -23,7 +23,7 @@ function GraficoCurvas({ titulo, explicacao, arquivos, campoY, rotuloY, comAjust
   const series = arquivos.filter(a => a.analise.pontos.some(p => p[campoY] !== null));
   if (!series.length) return null;
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-4">
+    <div className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
       <h3 className="text-sm font-semibold text-slate-700">{titulo}</h3>
       <p className="text-xs text-slate-500 mb-2">{explicacao}</p>
       <ResponsiveContainer width="100%" height={280}>
@@ -84,10 +84,10 @@ export default function AnaliseBancada() {
 
   return (
     <div className="space-y-6">
-      <section className="bg-white rounded-xl border border-slate-200 p-4">
-        <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">CSVs da bancada</h2>
+      <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
+        <h2 className="font-titulo text-lg text-[#12185a] mb-1">CSVs da bancada</h2>
         <p className="text-xs text-slate-500 mb-3">Carregue o CSV gravado no cartão SD (até {MAX_ARQUIVOS}, para comparar propulsores ou rotações). As colunas são reconhecidas pelo nome; confira e corrija abaixo se precisar.</p>
-        <button onClick={() => inputRef.current?.click()} disabled={arquivos.length >= MAX_ARQUIVOS} className="bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2"><Upload size={15} /> Carregar CSV</button>
+        <button onClick={() => inputRef.current?.click()} disabled={arquivos.length >= MAX_ARQUIVOS} className="bg-[#3a3ad8] hover:bg-[#2f2fb8] disabled:opacity-50 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2"><Upload size={15} /> Carregar CSV</button>
         <input ref={inputRef} type="file" accept=".csv,text/csv" multiple className="hidden" onChange={e => { const lista = [...e.target.files]; e.target.value = ""; carregar(lista); }} />
         {erro && <p className="text-sm text-rose-600 mt-2">{erro}</p>}
 
@@ -120,7 +120,7 @@ export default function AnaliseBancada() {
       </section>
 
       {analisados.length > 0 && (<>
-        <section className="bg-white rounded-xl border border-slate-200 p-4">
+        <section className="bg-white rounded-3xl border border-[#dbe3f5] p-4">
           <h3 className="text-sm font-semibold text-slate-700 mb-2">Resumo por arquivo</h3>
           <div className="overflow-auto rounded-lg border border-slate-200"><table className="w-full text-sm">
             <thead className="bg-slate-50 text-xs text-slate-500"><tr>

@@ -43,7 +43,7 @@ const tituloSecao = "text-[26px] sm:text-[30px] font-bold leading-tight";
 
 export default function Sobre() {
   return (
-    <div className="font-inter text-slate-900">
+    <div className="font-nunito text-slate-900">
       {/* Abertura */}
       <section className={`${caixa} pt-10 sm:pt-16 pb-12 flex flex-wrap gap-10 lg:gap-12 items-center`}>
         <div className="flex-[1_1_440px] min-w-0">

@@ -102,11 +102,11 @@ export default function Trilha() {
   const { feitas, total } = andamento(TRILHA, fases, grupo);
 
   return (
-    <section className="flex-1 bg-gradient-to-b from-[#e6eefc] to-[#f4f7fd] font-nunito text-[#12185a]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-2 flex flex-wrap gap-x-8 gap-y-4 items-end justify-between">
+    <section className="flex-1 font-nunito text-[#12185a]">
+      <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-6 pb-2 flex flex-wrap gap-x-8 gap-y-4 items-end justify-between">
         <div className="flex-[1_1_520px] min-w-0">
-          <h1 className="font-titulo text-[34px] sm:text-[48px] leading-[1.05] text-[#12185a]">Primeiros passos</h1>
-          <p className="mt-2 text-slate-600 text-base sm:text-lg max-w-[640px]">
+          <h1 className="sr-only">Primeiros passos</h1>
+          <p className="text-slate-600 text-base sm:text-lg max-w-[640px]">
             Do céu ao fundo do mar: complete cada fase, passe no mini-quiz e ganhe seus selos. Sem pressa e sem cola.
           </p>
         </div>
@@ -129,9 +129,9 @@ export default function Trilha() {
         </div>
       )}
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-4 pb-12 flex flex-col lg:flex-row gap-6 items-start">
+      <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-4 pb-12 flex flex-col lg:flex-row gap-6 items-start">
         <div ref={caixaMapa}
-          className="rolagem-fina w-full lg:w-[400px] xl:w-[440px] lg:shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto overscroll-contain rounded-[28px] overflow-hidden ring-1 ring-[#12185a]/10 shadow-[0_12px_32px_-18px_rgba(18,24,90,0.45)]">
+          className="rolagem-fina w-full lg:w-[400px] xl:w-[440px] lg:shrink-0 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto overscroll-contain rounded-[28px] overflow-hidden ring-1 ring-[#12185a]/10 shadow-[0_12px_32px_-18px_rgba(18,24,90,0.45)]">
           <Mapa trilha={TRILHA} progresso={fases} grupo={grupo} selecionada={selecionada} proxima={proxima}
             mensagens={mensagens} largura={larguraMapa} onAbrir={abrir} onEscolherGrupo={escolherGrupo} />
         </div>

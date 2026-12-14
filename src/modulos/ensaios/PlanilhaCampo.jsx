@@ -26,7 +26,7 @@ export function CampoHora({ value, onChange, disabled, compacto = false }) {
         <button type="button" onClick={() => onChange(horaAgora())} title="Registrar agora" aria-label="Registrar agora"
           className={compacto
             ? "text-slate-400 hover:text-blue-600 p-1"
-            : "shrink-0 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-md border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100"}>
+            : "shrink-0 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-md border border-blue-200 bg-blue-50 text-[#3a3ad8] hover:bg-blue-100"}>
           <Clock size={compacto ? 14 : 16} />
         </button>
       )}
@@ -157,7 +157,7 @@ export default function PlanilhaCampo({ itens, rows, readOnly, onAdd, onSetCell,
   return (
     <section>
       <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
-        <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5"><Table2 size={15} className="text-blue-700" /> Planilha de campo</h2>
+        <h2 className="font-titulo text-lg text-[#12185a] flex items-center gap-1.5"><Table2 size={15} className="text-[#3a3ad8]" /> Planilha de campo</h2>
         <div className="flex gap-2 flex-wrap">
           {telaLarga && (
             <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5" role="group" aria-label="Visualização">
@@ -169,7 +169,7 @@ export default function PlanilhaCampo({ itens, rows, readOnly, onAdd, onSetCell,
               ))}
             </div>
           )}
-          {!readOnly && <button onClick={adicionar} className="text-sm bg-blue-700 hover:bg-blue-800 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5"><Plus size={15} /> Adicionar ensaio</button>}
+          {!readOnly && <button onClick={adicionar} className="text-sm bg-[#3a3ad8] hover:bg-[#2f2fb8] text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5"><Plus size={15} /> Adicionar ensaio</button>}
           {rows.length > 0 && <button onClick={onExport} className="text-sm bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5"><Download size={15} /> Baixar CSV</button>}
         </div>
       </div>
@@ -221,9 +221,9 @@ export default function PlanilhaCampo({ itens, rows, readOnly, onAdd, onSetCell,
               const resumo = resumoDaLinha(colunas, r);
               const idValor = idItem ? (r[idItem.id] ?? "").toString().trim() : "";
               return (
-                <div key={idx} ref={idx === rows.length - 1 ? ultimoCard : null} className="bg-white rounded-xl border border-slate-200">
+                <div key={idx} ref={idx === rows.length - 1 ? ultimoCard : null} className="bg-white rounded-3xl border border-[#dbe3f5]">
                   <div className="flex items-center gap-2 px-3 py-2.5 cursor-pointer" onClick={() => alternar(idx)}>
-                    <span className="shrink-0 text-xs font-bold text-blue-700 bg-blue-50 border border-blue-100 rounded-full px-2 py-0.5 tabular-nums">#{idx + 1}</span>
+                    <span className="shrink-0 text-xs font-bold text-[#3a3ad8] bg-blue-50 border border-blue-100 rounded-full px-2 py-0.5 tabular-nums">#{idx + 1}</span>
                     <div className="min-w-0 flex-1">
                       {idItem && <div className={`text-sm truncate ${idValor ? "font-semibold text-slate-800" : "text-slate-400"}`}>{idValor || `sem ${idItem.titulo}`}</div>}
                       {!aberto && resumo.length > 0 && <div className="text-xs text-slate-500 truncate tabular-nums">{resumo.join(" | ")}</div>}
@@ -254,7 +254,7 @@ export default function PlanilhaCampo({ itens, rows, readOnly, onAdd, onSetCell,
               );
             })}
             {!readOnly && (
-              <button onClick={adicionar} className="w-full text-sm text-blue-700 hover:bg-blue-50 border border-dashed border-blue-200 rounded-xl py-3 flex items-center justify-center gap-1.5">
+              <button onClick={adicionar} className="w-full text-sm text-[#3a3ad8] hover:bg-blue-50 border border-dashed border-blue-200 rounded-xl py-3 flex items-center justify-center gap-1.5">
                 <Plus size={15} /> Adicionar ensaio
               </button>
             )}

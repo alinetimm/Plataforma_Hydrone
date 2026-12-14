@@ -1,5 +1,7 @@
-// Mapa da trilha em três faixas (céu, superfície, fundo) separadas por ondas, com as etapas em zigue-zague.
+// Mapa da trilha em três faixas (céu, superfície, fundo) separadas por ondas, com as etapas em zigue-zague
+// e o cenário animado (Cenario.jsx) atrás delas.
 import BotaoFase from "./BotaoFase";
+import { CenaCeu, CenaSuperficie, CenaFundo } from "./Cenario";
 import { feita, liberada } from "./regras";
 
 const DESLOCAMENTOS = [0, 90, 150, 90, 0, -90, -150, -90];
@@ -52,20 +54,18 @@ export default function Mapa({ trilha, progresso, grupo, selecionada, proxima, m
     <div>
       {/* Céu */}
       <section aria-labelledby="fase-ceu" className="bg-[#8fd3ff] px-5 pt-7 pb-9 relative overflow-hidden">
-        <div aria-hidden="true" className="hidden sm:block absolute left-[6%] top-[90px] w-[140px] h-11 bg-white rounded-[22px] opacity-50" />
-        <div aria-hidden="true" className="hidden sm:block absolute right-[8%] top-[260px] w-[180px] h-[52px] bg-white rounded-[26px] opacity-50" />
-        <div aria-hidden="true" className="hidden sm:block absolute left-[10%] top-[520px] w-[120px] h-10 bg-white rounded-[20px] opacity-50" />
-        <div aria-hidden="true" className="hidden sm:block absolute right-[12%] top-[700px] w-[150px] h-[46px] bg-white rounded-[23px] opacity-50" />
-        <div id="fase-ceu"><Etiqueta numero={trilha.ceu.numero} titulo={trilha.ceu.titulo} corTitulo="#12185a" sombra="#5aa9de" /></div>
+        <CenaCeu />
+        <div id="fase-ceu" className="relative"><Etiqueta numero={trilha.ceu.numero} titulo={trilha.ceu.titulo} corTitulo="#12185a" sombra="#5aa9de" /></div>
         <ol className="relative flex flex-col items-center gap-3.5">{botoes(trilha.ceu.nos)}</ol>
       </section>
 
       <Onda de="#8fd3ff" para="#1f78c2" crista />
 
       {/* Superfície */}
-      <section aria-labelledby="fase-superficie" className="bg-[#1f78c2] px-5 pt-5 pb-9 relative">
-        <div id="fase-superficie"><Etiqueta numero={trilha.superficie.numero} titulo={trilha.superficie.titulo} corTitulo="#ffffff" sombra="#1b5f9e" /></div>
-        <div role="group" aria-label="Escolha o grupo" className="flex gap-2.5 flex-wrap mb-2.5">
+      <section aria-labelledby="fase-superficie" className="bg-[#1f78c2] px-5 pt-5 pb-28 relative overflow-hidden">
+        <CenaSuperficie />
+        <div id="fase-superficie" className="relative"><Etiqueta numero={trilha.superficie.numero} titulo={trilha.superficie.titulo} corTitulo="#ffffff" sombra="#1b5f9e" /></div>
+        <div role="group" aria-label="Escolha o grupo" className="relative flex gap-2.5 flex-wrap mb-2.5">
           {trilha.superficie.grupos.map((x) => {
             const ativo = x.id === g.id;
             return (
@@ -77,19 +77,16 @@ export default function Mapa({ trilha, progresso, grupo, selecionada, proxima, m
             );
           })}
         </div>
-        {!tripulante && <p className="mb-3 text-white font-bold text-[15px]">{mensagens.semTripulante}</p>}
-        <ol className="flex flex-col items-center gap-3.5 mt-3">{botoes(g.nos)}</ol>
+        {!tripulante && <p className="relative mb-3 text-white font-bold text-[15px]">{mensagens.semTripulante}</p>}
+        <ol className="relative flex flex-col items-center gap-3.5 mt-3">{botoes(g.nos)}</ol>
       </section>
 
       <Onda de="#1f78c2" para="#12306b" />
 
       {/* Fundo */}
-      <section aria-labelledby="fase-fundo" className="bg-[#12306b] px-5 pt-5 pb-9 relative overflow-hidden">
-        <div aria-hidden="true" className="absolute left-[12%] top-[70px] w-[18px] h-[18px] border-2 border-[#6f8fd8] rounded-full" />
-        <div aria-hidden="true" className="absolute left-[15%] top-[110px] w-2.5 h-2.5 border-2 border-[#6f8fd8] rounded-full" />
-        <div aria-hidden="true" className="absolute right-[14%] top-[90px] w-6 h-6 border-2 border-[#6f8fd8] rounded-full" />
-        <div aria-hidden="true" className="absolute right-[18%] top-[140px] w-3 h-3 border-2 border-[#6f8fd8] rounded-full" />
-        <div id="fase-fundo"><Etiqueta numero={trilha.fundo.numero} titulo={trilha.fundo.titulo} corTitulo="#ffffff" sombra="#0a1a44" /></div>
+      <section aria-labelledby="fase-fundo" className="bg-[#12306b] px-5 pt-5 pb-24 relative overflow-hidden">
+        <CenaFundo />
+        <div id="fase-fundo" className="relative"><Etiqueta numero={trilha.fundo.numero} titulo={trilha.fundo.titulo} corTitulo="#ffffff" sombra="#0a1a44" /></div>
         <ol className="relative flex flex-col items-center gap-3.5">{botoes(trilha.fundo.nos, { grande: true, zigue: false })}</ol>
       </section>
     </div>

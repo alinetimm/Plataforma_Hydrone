@@ -50,7 +50,7 @@ export default function TesteVacuo({ valor, onChange, readOnly = false }) {
     <section className={`rounded-xl border-2 p-4 transition ${card}`}>
       <div className="flex items-start justify-between gap-2 flex-wrap mb-1">
         <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-wide flex items-center gap-1.5">
-          <Droplets size={15} className="text-blue-700" />
+          <Droplets size={15} className="text-[#3a3ad8]" />
           Teste de vácuo da cápsula ({v.tempoDecorridoMinutos} min)
         </h2>
         <span className={`text-xs font-bold rounded-full px-2.5 py-1 flex items-center gap-1.5 ${pill}`}>
@@ -124,7 +124,7 @@ export default function TesteVacuo({ valor, onChange, readOnly = false }) {
           </span>
           {!rodando && !terminou && (
             <button disabled={readOnly} onClick={() => { setAgora(Date.now()); set({ cronometroIniciadoEm: Date.now() }); }}
-              className="text-sm bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              className="text-sm bg-[#3a3ad8] hover:bg-[#2f2fb8] disabled:opacity-50 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5">
               <Play size={14} /> Iniciar contagem
             </button>
           )}
