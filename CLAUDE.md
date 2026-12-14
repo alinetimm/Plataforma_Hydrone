@@ -59,6 +59,8 @@ Mesma do planejador, para a migração ser direta:
 {
   uid, nome,
   grupo: "prototipacao" | "autonomia" | "inspecao" | null,
+  nomeCompleto: String,           // opcional, para o certificado
+  fotoCertificado: String | null, // opcional: data URL JPEG de 320 px
   fases: { "<idDaFase>": { estrelas: 1 | 2 | 3, tentativas: Number, concluidaEm: Timestamp } },
   atualizadoEm: serverTimestamp(),
 }
@@ -108,6 +110,7 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 | `/sobre` | público | Sobre nós |
 | `/entrar` | público | login Google ou link por e-mail |
 | `/trilha` e `/trilha/:idDaFase` | membro | mapa da trilha e painel da fase aberta |
+| `/trilha/certificado` | membro | certificado de conclusão da trilha |
 | `/ensaios` | membro | planejador; `?exp=<id>` continua abrindo um experimento direto |
 
 "Membro" segue a regra que já existe: estar em `membros/{email}` ou ser gestor (`role: "admin"` ou claim `admin`). Quem entra com uma conta que não é membro vê a tela "Acesso só para membros", reaproveitada do planejador.
@@ -146,6 +149,14 @@ O conteúdo de `src/conteudo/` e as imagens de `public/img/` já vêm prontos no
 
 **Placar (HUD).** Na barra superior, em todas as páginas: total de estrelas e de selos. No topo da trilha: barra "N de M fases" do caminho atual (base, grupo escolhido e final).
 
+**Certificado (decisão da Aline em 14/12/2026).** Quem conclui a etapa `final` ganha o certificado em `/trilha/certificado` (botão "Ver meu certificado" no painel do selo final e abaixo da barra "Sua trilha"). Antes disso, a página mostra quantas fases faltam.
+- Mostra nome completo, foto, grupo, nota final, tempo, período, data e a assinatura "Coordenação do Projeto Hydrone · NAUTEC · FURG". Sem código de verificação por enquanto.
+- Nota de 0 a 10, com uma casa: estrelas das etapas com nota (sem os selos) do caminho base + grupo + final, divididas pelo máximo (3 por etapa).
+- Grupo: o escolhido, se o selo dele foi conquistado; senão, o primeiro grupo com selo.
+- Tempo: da primeira etapa concluída (`concluidaEm` mais antigo) até a conclusão da `final`. Abaixo de 24 h aparece "menos de um dia".
+- Nome e foto ficam em `progresso/{uid}`: `nomeCompleto` (texto) e `fotoCertificado` (JPEG quadrado de 320 px em data URL, ou `null` para usar a foto do Google). Sem Storage no plano Spark, por isso a foto vai reduzida no próprio documento.
+- O desenho é um `<canvas>` (`src/paginas/certificado/desenhar.js`), com as fontes e cores da plataforma. A mesma imagem vira a prévia, o PNG e o PDF (A4 deitado, jsPDF carregado só ao clicar).
+
 **Persistência.** O progresso fica em `progresso/{uid}` no Firestore, que já funciona offline pelo cache. Não use `localStorage` para o progresso.
 
 **Botões de protótipo** ("liberar todas as fases" e "zerar progresso") existem só no protótipo. Na versão real, o "zerar" fica disponível apenas para gestores, num painel futuro.
@@ -158,7 +169,7 @@ Abra `referencia/prototipo-trilha.dc.html` e `referencia/prototipo-sobre.dc.html
 - Visual leve (decisão da Aline em 14/12/2026, revisando o protótipo): fundo `#f4f7fd` da moldura, títulos `#12185a`, texto de apoio `slate-600`. Mapa e painel são cartões com borda fina e sombra difusa, sem borda grossa escura.
 - Cores: destaque `#3a3ad8`; dourado `#ffb020` com sombra `#c77d00`; anel de seleção `#ff5a36`; sombras sólidas dos botões em `#0a0f3d` ou na cor escura do próprio botão.
 - Faixas do mapa: céu `#8fd3ff`, superfície `#1f78c2`, fundo `#12306b`, separadas por ondas em SVG.
-- Cenário animado (`Cenario.jsx`, redesenho R3): ilustrações próprias em SVG, num traço só (formas chapadas e arredondadas). Céu: sol, nuvens e bandos de gaivotas. Superfície: peixes, algas e bolhas. Fundo: peixe-lanterna com a luz piscando, águas-vivas, plâncton, areia, algas e estrelas-do-mar. Tudo `aria-hidden`, atrás das etapas e sem receber cliques. As animações são CSS (`cena-*` em `index.css`) e param com "reduzir movimento". Não usar GIFs nem imagens de terceiros no cenário (repositório público, licença e peso).
+- Cenário animado (`Cenario.jsx`, redesenho R3): ilustrações próprias em SVG, num traço só (formas chapadas e arredondadas). Céu: sol, nuvens e bandos de gaivotas. Superfície: peixes, um tubarão, algas e bolhas. Fundo: peixe-lanterna com a luz piscando, águas-vivas, plâncton, areia, algas e estrelas-do-mar. Tudo `aria-hidden`, atrás das etapas e sem receber cliques. As animações são CSS (`cena-*` em `index.css`) e param com "reduzir movimento". Não usar GIFs nem imagens de terceiros no cenário (repositório público, licença e peso).
 - Fontes: Contrail One nos títulos e Nunito no texto.
 - Botões com sombra sólida deslocada, mais fina que no protótipo: `0 3px 0` nos botões e `0 4px 0` nas etapas do mapa.
 - Etapas são círculos de 76×72 px em zigue-zague, com deslocamentos `[0, 90, 150, 90, 0, -90, -150, -90]` px.

@@ -9,8 +9,24 @@
       "alt": "Hydrone visto de frente sobre fundo branco, com braços, cápsula, estrutura central e trem de pouso"
     },
     {
+      "id": "capsula-dentro",
+      "nome": "Cápsula por dentro",
+      "imagem": "/img/anatomia/capsula-dentro.webp",
+      "largura": 1280,
+      "altura": 939,
+      "alt": "Cápsula de acrílico vista de cima, com o Raspberry Pi 5 e a controladora Pixhawk 6X por dentro, entre muitos cabos"
+    },
+    {
+      "id": "tampa",
+      "nome": "Tampa e cabos",
+      "imagem": "/img/anatomia/tampa.webp",
+      "largura": 1280,
+      "altura": 996,
+      "alt": "Tampa de alumínio da cápsula com vários conectores vedados, por onde passam cabos pretos, vermelhos e amarelos"
+    },
+    {
       "id": "capsula",
-      "nome": "Cápsula de perto",
+      "nome": "Cápsula por fora",
       "imagem": "/img/anatomia/capsula.webp",
       "largura": 1185,
       "altura": 960,
@@ -69,26 +85,42 @@
     {
       "id": "controladoras",
       "nome": "Controladoras de voo",
-      "vista": "capsula",
-      "x": 34.8,
-      "y": 22.2,
+      "vista": "capsula-dentro",
+      "x": 38,
+      "y": 82,
       "texto": "Pixhawks com ArduPilot, dentro da cápsula: o ArduCopter cuida do voo e o ArduSub da operação na água."
     },
     {
       "id": "capsula",
       "nome": "Cápsula estanque",
-      "vista": "capsula",
-      "x": 45.4,
-      "y": 28.1,
-      "texto": "Tubo de acrílico com tampas de alumínio que mantém a eletrônica seca. Os cabos entram por penetrators vedados."
+      "vista": "capsula-dentro",
+      "x": 55,
+      "y": 30,
+      "texto": "Tubo de acrílico que mantém a eletrônica seca. As pontas são fechadas por tampas de alumínio com vedação."
     },
     {
       "id": "rpi",
       "nome": "Raspberry Pi 5",
-      "vista": "capsula",
-      "x": 65.1,
-      "y": 32.2,
+      "vista": "capsula-dentro",
+      "x": 36,
+      "y": 19,
       "texto": "Computador de bordo. Roda o software de alto nível, como o ROS 2, e conversa com as controladoras por MAVLink."
+    },
+    {
+      "id": "tampa",
+      "nome": "Tampa de alumínio",
+      "vista": "tampa",
+      "x": 20,
+      "y": 40,
+      "texto": "Fecha a ponta da cápsula. Os anéis de vedação (o-rings) entre a tampa e o tubo impedem a entrada de água."
+    },
+    {
+      "id": "penetrators",
+      "nome": "Penetrators",
+      "vista": "tampa",
+      "x": 40,
+      "y": 19,
+      "texto": "Conectores vedados na tampa. Cada cabo que entra ou sai da cápsula passa por um deles, para levar energia e sinal sem deixar a água entrar."
     },
     {
       "id": "rangefinder",

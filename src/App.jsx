@@ -8,6 +8,7 @@ import Layout from "./layout/Layout";
 import Carregando from "./layout/Carregando";
 import Sobre from "./paginas/Sobre";
 import Trilha from "./paginas/trilha/Trilha";
+import Certificado from "./paginas/certificado/Certificado";
 
 // O planejador carrega jsPDF, recharts e papaparse: fica num pedaço à parte,
 // para o Sobre nós (público) abrir rápido.
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/finishSignIn" element={<VoltaDoLinkPorEmail />} />
           <Route element={<RotaDeMembro />}>
             <Route path="/trilha" element={<Trilha />} />
+            <Route path="/trilha/certificado" element={<Certificado />} />
             <Route path="/trilha/:idDaFase" element={<Trilha />} />
             <Route path="/ensaios" element={<Suspense fallback={<Carregando />}><Ensaios /></Suspense>} />
           </Route>

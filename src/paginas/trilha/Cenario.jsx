@@ -91,6 +91,24 @@ function Peixe({ corpo, escuro, barriga, largura = 64 }) {
   );
 }
 
+function Tubarao({ largura = 130 }) {
+  return (
+    <svg viewBox="0 0 160 70" width={largura} style={{ overflow: "visible" }}>
+      <path className="cena-cauda" d="M26 38 L3 12 Q11 37 5 62Z" fill="#4f6a91" />
+      <path d="M78 18 L93 0 L101 21Z" fill="#4f6a91" />
+      <path d="M40 29 L45 21 L50 28Z" fill="#4f6a91" />
+      <path d="M20 37 C40 18 90 12 130 24 C146 29 156 34 158 38 C150 45 136 50 118 52 C86 56 46 52 20 41Z" fill="#6f8bb3" />
+      <path d="M38 45 C70 55 112 55 154 42 C142 49 128 53 112 54 C80 57 56 53 38 45Z" fill="#e8f0f8" />
+      <path d="M90 47 L76 66 L104 52Z" fill="#4f6a91" />
+      <path d="M112 30 Q109 37 112 44 M118 30 Q115 37 118 44 M124 31 Q121 37 124 43" stroke="#4f6a91" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <circle cx="136" cy="30" r="4" fill="#ffffff" />
+      <circle cx="137.2" cy="30" r="2.2" fill="#12185a" />
+      <path d="M140 44 Q147 46 153 41" stroke="#2c3f63" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M143 44.6 L144.5 47 L146 44.8 M147.5 44 L149 46.2 L150.4 43.6" stroke="#ffffff" strokeWidth="1.3" fill="none" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 // Nada de um lado ao outro do mapa; "volta" nada da direita para a esquerda (espelhado).
 function Nadador({ topo, duracao, atraso, volta = false, children }) {
   return (
@@ -136,6 +154,9 @@ export function CenaSuperficie() {
       </Nadador>
       <Nadador topo="330px" duracao={30} atraso={-15} volta>
         <Peixe corpo="#4fc3d9" escuro="#2a8fb5" barriga="#bdf0f5" largura={56} />
+      </Nadador>
+      <Nadador topo="250px" duracao={44} atraso={-30}>
+        <Tubarao />
       </Nadador>
       <Nadador topo="520px" duracao={20} atraso={-9}>
         <Peixe corpo="#ffd23f" escuro="#e0a81a" barriga="#fff1b0" largura={40} />
